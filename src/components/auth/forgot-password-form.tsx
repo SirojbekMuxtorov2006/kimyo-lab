@@ -3,7 +3,11 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { useTranslations } from "next-intl";
+import * as React from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { api, ApiError } from "@/lib/api/client";
+import { errorKey } from "./login-form";
+import { DevLinkNotice } from "./dev-link-notice";
 import { toast } from "sonner";
 import { Loader2Icon, KeyRoundIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -33,12 +37,22 @@ export function ForgotPasswordForm() {
   });
 
   const isSubmitting = form.formState.isSubmitting;
+  const locale = useLocale();
+  const [sent, setSent] = React.useState(false);
+  const [devLink, setDevLink] = React.useState<string | undefined>();
 
-  async function onSubmit() {
-    // Demo mode: reset email service connects in Phase 2.
-    await new Promise((resolve) => setTimeout(resolve, 500));
-    toast.success(t("forgotSuccess"));
-    form.reset();
+  async function onSubmit(values: ForgotValues) {
+    try {
+      const res = await api<{ sent: boolean; devLink?: string }>("/auth/forgot-password", {
+        body: { email: values.email, locale },
+      });
+      setSent(true);
+      setDevLink(res.devLink);
+      toast.success(t("forgotSuccess"));
+      form.reset();
+    } catch (error) {
+      toast.error(t(`errors.${errorKey(error instanceof ApiError ? error.code : "server_error")}`));
+    }
   }
 
   return (
@@ -65,6 +79,8 @@ export function ForgotPasswordForm() {
           )}
           {t("sendResetLink")}
         </Button>
+        {sent ? <p className="text-[13px] text-muted-foreground">{t("forgotSent")}</p> : null}
+        <DevLinkNotice link={devLink} />
       </form>
     </Form>
   );

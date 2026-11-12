@@ -16,6 +16,11 @@
   --blue-deep: #1d4ed8;
   --cyan: #06b6d4;
   --cyan-soft: #67e8f9;
+  --violet: #7c3aed;
+  --fuchsia: #c026d3;
+  --emerald: #10b981;
+  --amber: #f59e0b;
+  --brand-gradient: linear-gradient(115deg, #7c3aed 0%, #2563eb 48%, #06b6d4 100%);
 
   /* Semantic tokens — light */
   --background: #f8fafc;
@@ -108,6 +113,8 @@
   --color-navy-soft: var(--navy-soft);
   --color-brand: var(--blue);
   --color-cyan: var(--cyan);
+  --color-violet: var(--violet);
+  --color-brand-deep: var(--blue-deep);
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -128,6 +135,9 @@
   --animate-pulse-soft: pulse-soft 4.5s ease-in-out infinite;
   --animate-shimmer: shimmer 2.4s linear infinite;
   --animate-drift: drift 16s ease-in-out infinite;
+  --animate-rise-tilt: rise-tilt 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-fade-up: fade-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-marquee: marquee 38s linear infinite;
 
   @keyframes float {
     0%, 100% { transform: translateY(0) }
@@ -148,6 +158,18 @@
   @keyframes shimmer {
     from { background-position: 200% 0 }
     to { background-position: -200% 0 }
+  }
+  @keyframes rise-tilt {
+    from { opacity: 0; transform: perspective(1600px) rotateX(22deg) translateY(60px) scale(0.96) }
+    to { opacity: 1; transform: perspective(1600px) rotateX(0deg) translateY(0) scale(1) }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(18px) }
+    to { opacity: 1; transform: translateY(0) }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0) }
+    to { transform: translateX(-50%) }
   }
   @keyframes drift {
     0%, 100% { transform: translate3d(0, 0, 0) }
@@ -236,6 +258,90 @@
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+  }
+
+  .bg-brand-gradient {
+    background-image: var(--brand-gradient);
+  }
+
+  .btn-brand {
+    background-image: var(--brand-gradient);
+    background-size: 160% 100%;
+    background-position: 0% 0%;
+    color: #fff;
+    box-shadow: 0 10px 30px -10px rgba(91, 61, 237, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    transition: background-position 0.5s var(--ease-out-expo), box-shadow 0.3s, transform 0.2s;
+  }
+
+  .btn-brand:hover {
+    background-position: 100% 0%;
+    box-shadow: 0 14px 36px -10px rgba(6, 182, 212, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+
+  .text-brand-gradient {
+    background-image: var(--brand-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Soft colourful mesh used behind light sections */
+  .aurora {
+    background-color: #fbfaff;
+    background-image:
+      radial-gradient(42rem 28rem at 88% 8%, rgba(6, 182, 212, 0.18), transparent 70%),
+      radial-gradient(36rem 26rem at 8% 18%, rgba(124, 58, 237, 0.16), transparent 70%),
+      radial-gradient(40rem 30rem at 55% 100%, rgba(37, 99, 235, 0.12), transparent 70%);
+  }
+
+  .aurora-soft {
+    background-color: #f8f9ff;
+    background-image:
+      radial-gradient(30rem 20rem at 100% 0%, rgba(6, 182, 212, 0.10), transparent 70%),
+      radial-gradient(30rem 20rem at 0% 100%, rgba(124, 58, 237, 0.10), transparent 70%);
+  }
+
+  /* Deep night-lab band */
+  .night-lab {
+    background-color: #0b0a24;
+    background-image:
+      radial-gradient(40rem 26rem at 10% 0%, rgba(124, 58, 237, 0.55), transparent 70%),
+      radial-gradient(40rem 26rem at 95% 100%, rgba(6, 182, 212, 0.45), transparent 70%),
+      radial-gradient(30rem 20rem at 60% 40%, rgba(37, 99, 235, 0.35), transparent 70%);
+  }
+
+  /* Gradient hairline border for cards: wrap content in .gradient-border > * */
+  .gradient-border {
+    position: relative;
+    border-radius: 1.5rem;
+    padding: 1px;
+    background-image: linear-gradient(135deg, rgba(124, 58, 237, 0.55), rgba(37, 99, 235, 0.25), rgba(6, 182, 212, 0.55));
+  }
+
+  /* Animated conic glow behind product frames */
+  .glow-frame {
+    position: relative;
+    isolation: isolate;
+  }
+  .glow-frame::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    z-index: -1;
+    border-radius: inherit;
+    background: conic-gradient(from 180deg, #7c3aed, #2563eb, #06b6d4, #c026d3, #7c3aed);
+    filter: blur(0.5px);
+    opacity: 0.85;
+  }
+  .glow-frame::after {
+    content: "";
+    position: absolute;
+    inset: 6% 4% -6%;
+    z-index: -2;
+    border-radius: inherit;
+    background: conic-gradient(from 180deg, #7c3aed, #2563eb, #06b6d4, #c026d3, #7c3aed);
+    filter: blur(70px);
+    opacity: 0.45;
   }
 
   .text-gradient-brand {

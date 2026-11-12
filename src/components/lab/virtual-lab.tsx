@@ -47,12 +47,16 @@ import {
   type LabState,
   type Reaction,
   type ReactionRun,
+  type Scenario,
   type Substance,
   type Vessel,
 } from "@/lib/lab/chemistry";
 import { posterCells, type Block } from "@/lib/lab/periodic";
+import { Logo } from "@/components/shared/logo";
 import { LabVessel } from "./lab-vessel";
 import { LabDialogs, type LabDialog } from "./lab-dialogs";
+import { AccountLink } from "@/components/layout/account-link";
+import { api, useSession } from "@/lib/api/client";
 import { cn } from "@/lib/utils";
 
 type Mode = "demo" | "practice" | "free" | "exam";
@@ -61,6 +65,14 @@ type Tool = "select" | "pipette" | "spatula" | "tongs";
 type LeftTab = "equipment" | "reagents" | "heating" | "measure" | "notes";
 type RightTab = "guide" | "conditions" | "result" | "journal";
 type Selection = { kind: "reagent" | "content"; id: string } | { kind: "vessel"; id: Vessel } | null;
+
+interface UndoSnapshot {
+  vessel: Vessel | null;
+  contents: string[];
+  heated: boolean;
+  history: string[];
+  lastRun: { performed: Reaction[] } | null;
+}
 
 interface JournalEntry {
   at: string;
@@ -127,7 +139,9 @@ const wait = (ms: number) => new Promise((resolve) => window.setTimeout(resolve,
 
 export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
   const rootRef = React.useRef<HTMLDivElement>(null);
+  // Bumped on reset: pending reactions and demo steps check it and stop if stale.
   const demoToken = React.useRef(0);
+  const resultSaved = React.useRef(false);
 
   const [scenarioId, setScenarioId] = React.useState(
     scenarios.some((s) => s.id === initialScenario) ? initialScenario! : "reagents"
@@ -146,7 +160,7 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
 
   const [vessel, setVessel] = React.useState<Vessel | null>(null);
   const [contents, setContents] = React.useState<string[]>([]);
-  const [undoStack, setUndoStack] = React.useState<{ vessel: Vessel | null; contents: string[] }[]>([]);
+  const [undoStack, setUndoStack] = React.useState<UndoSnapshot[]>([]);
   const [heated, setHeated] = React.useState(false);
   const [warm, setWarm] = React.useState(false);
   const [history, setHistory] = React.useState<string[]>([]);
@@ -161,8 +175,10 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
   const [verdict, setVerdict] = React.useState<{ ok: boolean; text: string } | null>(null);
   const [journal, setJournal] = React.useState<JournalEntry[]>([]);
   const [notes, setNotes] = React.useState("");
+  const { data: session } = useSession();
 
   const scenario = scenarios.find((s) => s.id === scenarioId) ?? scenarios[0];
+  const currentScenario = scenario;
   const steps = scenarioSteps(scenario);
   const labState: LabState = { vessel: vessel ?? "tube", contents, heated, history };
   const doneSteps = vessel ? steps.map((step) => step.done(labState)) : steps.map(() => false);
@@ -190,7 +206,7 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
   })();
 
   function snapshot() {
-    setUndoStack((stack) => [...stack.slice(-19), { vessel, contents }]);
+    setUndoStack((stack) => [...stack.slice(-19), { vessel, contents, heated, history, lastRun }]);
   }
 
   function resetLab() {
@@ -209,6 +225,7 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
     setMistakes(0);
     setVerdict(null);
     setMessage(null);
+    resultSaved.current = false;
   }
 
   function selectScenario(id: string) {
@@ -319,6 +336,11 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
     setUndoStack(undoStack.slice(0, -1));
     setVessel(previous.vessel);
     setContents(previous.contents);
+    setHeated(previous.heated);
+    setHistory(previous.history);
+    setLastRun(previous.lastRun);
+    setGas(false);
+    setVerdict(null);
     setMessage("Oxirgi amal bekor qilindi.");
   }
 
@@ -328,11 +350,12 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
       setMessage("Qizdirish uchun avval idish qo‘ying.");
       return;
     }
+    snapshot();
     setHeated(!heated);
     setMessage(heated ? "Qizdirgich o‘chirildi." : "Qizdirgich yoqildi.");
   }
 
-  function commitRun(result: ReactionRun) {
+  function commitRun(result: ReactionRun, sc: Scenario = scenario) {
     setLastRun({ performed: result.performed });
     setRightTab("result");
     if (result.performed.length === 0) {
@@ -342,14 +365,48 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
     }
     setContents(result.contents);
     setHistory((h) => [...h, ...result.performed.map((r) => r.id)]);
+    resultSaved.current = false;
     if (result.performed.some((r) => r.products.some((p) => substances[p].state === "g"))) setGas(true);
     if (result.performed.some((r) => r.type === "Neytrallanish" || r.id === "magnesium-hcl")) setWarm(true);
     setMessage(result.performed.at(-1)!.observation);
 
-    const entries = result.performed.map((r) => ({ at: new Date().toISOString(), equation: r.equation, scenario: scenario.title }));
+    const entries = result.performed.map((r) => ({ at: new Date().toISOString(), equation: r.equation, scenario: sc.title }));
     const next = [...entries.reverse(), ...readStorage<JournalEntry[]>(JOURNAL_KEY, [])].slice(0, 30);
     setJournal(next);
     writeStorage(JOURNAL_KEY, next);
+    // Signed-in users also get the journal saved to their account.
+    if (session) {
+      void api("/lab/journal", { body: { entries } }).catch(() => undefined);
+    }
+  }
+
+  async function loadJournal() {
+    if (!session) {
+      setJournal(readStorage<JournalEntry[]>(JOURNAL_KEY, []));
+      return;
+    }
+    try {
+      const res = await api<{ entries: JournalEntry[] }>("/lab/journal");
+      setJournal(res.entries);
+    } catch {
+      setJournal(readStorage<JournalEntry[]>(JOURNAL_KEY, []));
+    }
+  }
+
+  function saveResult(result: { success: boolean; score: number | null }) {
+    if (!session || resultSaved.current) return;
+    resultSaved.current = true;
+    void api("/lab/results", {
+      body: {
+        scenario: scenario.title,
+        mode,
+        score: result.score,
+        success: result.success,
+        stepsDone: completed,
+        stepsTotal: steps.length,
+        mistakes,
+      },
+    }).catch(() => undefined);
   }
 
   function startReaction() {
@@ -360,13 +417,17 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
     }
     snapshot();
     setRunning(true);
+    const token = demoToken.current;
+    const runContents = contents;
+    const runHeated = heated;
     window.setTimeout(() => {
+      if (demoToken.current !== token) return;
       setRunning(false);
-      commitRun(runReactions(contents, heated));
+      commitRun(runReactions(runContents, runHeated));
     }, 900);
   }
 
-  async function playDemo() {
+  async function playDemo(scenario: Scenario = currentScenario) {
     if (scenario.targets.length === 0) {
       setMessage("Namoyish uchun ssenariy tanlang.");
       return;
@@ -402,7 +463,7 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
       setRunning(false);
       const result = runReactions(current, isHeated);
       current = result.contents;
-      commitRun(result);
+      commitRun(result, scenario);
       if (!scenario.heat || isHeated) break;
       await wait(1400);
       if (!alive()) return;
@@ -421,12 +482,14 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
       setMode("free");
       return;
     }
+    let target = scenario;
     if (scenario.id === "free") {
       resetLab();
-      setScenarioId("reagents");
+      target = scenarios.find((s) => s.id === "reagents")!;
+      setScenarioId(target.id);
     }
     setMode(next);
-    if (next === "demo") void playDemo();
+    if (next === "demo") void playDemo(target);
   }
 
   function checkResult() {
@@ -436,12 +499,14 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
           ? { ok: true, text: `Erkin rejimda ${history.length} ta reaksiya bajarildi. Natijalar jurnalda saqlandi.` }
           : { ok: false, text: "Hali reaksiya bajarilmadi." }
       );
+      if (history.length > 0) saveResult({ success: true, score: null });
       return;
     }
     const done = scenario.targets.every((t) => history.includes(t));
     if (mode === "exam") {
       const score = Math.max(0, Math.round((completed / steps.length) * 100) - mistakes * 10);
       setVerdict({ ok: done, text: `Baho: ${score}/100. Bajarilgan bosqichlar: ${completed}/${steps.length}, xatolar: ${mistakes}.` });
+      saveResult({ success: done, score });
       return;
     }
     setVerdict(
@@ -449,6 +514,7 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
         ? { ok: true, text: "To‘g‘ri! Tajriba muvaffaqiyatli bajarildi — kuzatuvni tenglama bilan solishtiring." }
         : { ok: false, text: `Hali tugamadi. Keyingi qadam: ${steps[nextStepIndex]?.label ?? "reaksiyani boshlang"}.` }
     );
+    if (done) saveResult({ success: true, score: Math.max(0, 100 - mistakes * 10) });
   }
 
   function toggleFullscreen() {
@@ -456,6 +522,8 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
     else void rootRef.current?.requestFullscreen?.();
   }
 
+  // The wall holds 12 bottles; the current scenario's reagents always get a place.
+  const wallShelf = [...new Set([...scenario.reagents, ...shelf])].slice(0, 12);
   const temperature = heated ? 85 : warm ? 29 : 22;
   const ph = estimatePh(contents);
   const volume = contents.filter((id) => ["aq", "l"].includes(substances[id].state)).length * 10;
@@ -490,11 +558,8 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
     <div ref={rootRef} className="flex min-h-dvh flex-col bg-[#0b1622] text-slate-100 lg:h-dvh lg:overflow-hidden">
       {/* Header */}
       <header className="flex h-16 shrink-0 items-center gap-4 border-b border-white/10 bg-[#0d1a2a] px-4">
-        <Link href="/" className="flex shrink-0 items-center gap-2.5">
-          <span className="flex size-8 items-center justify-center rounded-lg bg-white">
-            <FlaskConical className="size-4.5 text-[#155EEF]" aria-hidden="true" />
-          </span>
-          <span className="text-[17px] font-bold">Molarya</span>
+        <Link href="/" className="shrink-0" aria-label="kimyolab — bosh sahifa">
+          <Logo inverted />
         </Link>
         <nav aria-label="Laboratoriya navigatsiyasi" className="mx-auto flex min-w-0 items-center gap-1 overflow-x-auto text-[14px] font-semibold">
           <Link href="/periodic-table" className="whitespace-nowrap rounded-lg px-3 py-2 text-slate-300 hover:text-white">Davriy jadval</Link>
@@ -506,10 +571,10 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
           <button type="button" onClick={() => setDialog("guide")} className="whitespace-nowrap rounded-lg px-3 py-2 text-slate-300 hover:text-white">Qo‘llanma</button>
         </nav>
         <div className="flex shrink-0 items-center gap-2">
-          <button type="button" onClick={() => setDialog("guide")} aria-label="Yordam" className="flex size-8 items-center justify-center rounded-full bg-[#155EEF] text-white">
+          <button type="button" onClick={() => setDialog("guide")} aria-label="Yordam" className="flex size-8 items-center justify-center rounded-full bg-brand-gradient text-white">
             <HelpCircle className="size-4.5" aria-hidden="true" />
           </button>
-          <Link href="/login" className="hidden text-[15px] font-semibold sm:block">Kirish</Link>
+          <AccountLink className="hidden text-[15px] text-white hover:text-teal-300 sm:inline-flex" />
         </div>
       </header>
 
@@ -779,7 +844,7 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
           <div className="relative flex shrink-0 gap-6 bg-gradient-to-b from-[#59636f] to-[#424b56] px-5 pb-3 pt-5">
             <div className="min-w-0">
               <div className="grid grid-cols-4 gap-x-3 gap-y-4">
-                {shelf.slice(0, 12).map((id) => {
+                {wallShelf.map((id) => {
                   const s = substances[id];
                   return (
                     <div key={id} className="relative w-[78px]">
@@ -1087,7 +1152,7 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
                       role="tab"
                       aria-selected={rightTab === id}
                       onClick={() => {
-                        if (id === "journal") setJournal(readStorage<JournalEntry[]>(JOURNAL_KEY, []));
+                        if (id === "journal") void loadJournal();
                         setRightTab(id);
                       }}
                       className={cn(
@@ -1111,7 +1176,7 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
                           disabled={demoPlaying && m.id === "demo"}
                           className={cn(
                             "rounded-xl py-2.5 text-[15px] font-bold transition-colors",
-                            mode === m.id ? "bg-[#155EEF] text-white" : "border border-white/10 hover:bg-white/[0.06]"
+                            mode === m.id ? "bg-brand-gradient text-white" : "border border-white/10 hover:bg-white/[0.06]"
                           )}
                         >
                           {m.label}
@@ -1277,6 +1342,7 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
                         onClick={() => {
                           setJournal([]);
                           writeStorage(JOURNAL_KEY, []);
+                          if (session) void api("/lab/journal", { method: "DELETE" }).catch(() => undefined);
                         }}
                         className="mt-3 text-[12.5px] text-slate-500 underline-offset-4 hover:text-slate-300 hover:underline"
                       >
@@ -1317,7 +1383,7 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
                 <button
                   type="button"
                   onClick={() => {
-                    setJournal(readStorage<JournalEntry[]>(JOURNAL_KEY, []));
+                    void loadJournal();
                     setRightTab("journal");
                   }}
                   className="flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-white/15 py-2.5 text-[13.5px] font-semibold hover:bg-white/[0.05]"

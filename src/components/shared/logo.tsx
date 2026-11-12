@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { useId } from "react";
 import { cn } from "@/lib/utils";
 
 interface LogoProps {
@@ -11,52 +10,20 @@ interface LogoProps {
 }
 
 export function Logo({ className, iconOnly = false, inverted = false, description }: LogoProps) {
-  const gradientId = useId();
-
-  if (inverted) {
+  if (iconOnly || inverted) {
     return (
-      <span className={cn("inline-flex items-center gap-2.5", className)}>
-        <svg
-          viewBox="0 0 48 48"
-          aria-hidden="true"
-          className="size-8 shrink-0"
-          role="img"
-        >
-          <defs>
-            <linearGradient id={gradientId} x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stopColor="#3B82F6" />
-              <stop offset="1" stopColor="#06B6D4" />
-            </linearGradient>
-          </defs>
-          <ellipse
-            cx="24"
-            cy="24"
-            rx="15"
-            ry="6"
-            stroke="#38BDF8"
-            strokeWidth="1.8"
-            fill="none"
-            transform="rotate(-28 24 24)"
-          />
-          <ellipse
-            cx="24"
-            cy="24"
-            rx="15"
-            ry="6"
-            stroke="#818CF8"
-            strokeWidth="1.8"
-            fill="none"
-            transform="rotate(28 24 24)"
-          />
-          {/* flask in center */}
-          <path
-            d="M21 16h6v4l4.5 9a1.5 1.5 0 0 1-1.3 2h-12.4a1.5 1.5 0 0 1-1.3-2L21 20z"
-            fill={`url(#${gradientId})`}
-          />
-        </svg>
+      <span className={cn("inline-flex items-center gap-2", className)}>
+        <Image
+          src="/images/brand/kimyolab-icon.png"
+          alt={iconOnly ? description ?? "kimyolab" : ""}
+          width={36}
+          height={36}
+          className="size-9 shrink-0"
+          priority
+        />
         {!iconOnly && (
-          <span className="font-extrabold tracking-tight text-[18px] text-white">
-            MOLARYA
+          <span className="text-[19px] font-extrabold tracking-tight text-white">
+            kimyo<span className="text-sky-400">lab</span>
           </span>
         )}
       </span>
@@ -64,13 +31,13 @@ export function Logo({ className, iconOnly = false, inverted = false, descriptio
   }
 
   return (
-    <span className={cn("inline-flex items-center gap-2", className)}>
+    <span className={cn("inline-flex shrink-0 items-center", className)}>
       <Image
-        src="/images/landing/logo.png"
-        alt={description ?? "MOLARYA"}
-        width={130}
-        height={42}
-        className={cn("h-8 w-auto object-contain", iconOnly && "w-8 object-left object-cover overflow-hidden")}
+        src="/images/brand/kimyolab-logo.png"
+        alt={description ?? "kimyolab"}
+        width={160}
+        height={32}
+        className="h-8 w-auto max-w-none shrink-0"
         priority
       />
     </span>

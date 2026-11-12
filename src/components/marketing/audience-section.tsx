@@ -33,12 +33,12 @@ export function AudienceSection() {
         </p>
 
         <div className="mt-8 grid gap-4 md:grid-cols-3 lg:mt-10 lg:gap-5">
-          {audiences.map(({ icon: Icon, title, description }) => (
+          {audiences.map(({ icon: Icon, title, description }, i) => (
             <div
               key={title}
-              className="flex gap-4 rounded-2xl border border-slate-200/80 bg-slate-50/60 p-6 transition-colors hover:border-blue-200"
+              className="flex gap-4 rounded-3xl border border-slate-200/80 bg-white p-6 shadow-[0_14px_36px_-26px_rgba(37,99,235,0.5)] transition-all duration-500 hover:-translate-y-1 hover:border-violet-200"
             >
-              <div className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#155EEF]">
+              <div className={`flex size-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${["from-violet-500 to-fuchsia-500", "from-blue-500 to-cyan-400", "from-emerald-400 to-teal-500"][i % 3]} text-white shadow-lg`}>
                 <Icon className="size-5" aria-hidden="true" />
               </div>
               <div>

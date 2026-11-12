@@ -13,7 +13,7 @@ interface MoleculeCanvasProps {
   autoRotate?: boolean;
 }
 
-function Bond({
+export function Bond({
   start,
   end,
   order,

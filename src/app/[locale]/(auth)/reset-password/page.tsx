@@ -1,7 +1,7 @@
 import { getPageMetadata } from "@/lib/metadata";
 import { AuthCard } from "@/components/auth/auth-card";
 import { ResetPasswordForm } from "@/components/auth/reset-password-form";
-import { Badge } from "@/components/ui/badge";
+import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { ShieldCheckIcon } from "lucide-react";
 
@@ -14,8 +14,9 @@ export default async function ResetPasswordPage() {
 
   return (
     <AuthCard icon={ShieldCheckIcon} title={t("Auth.resetTitle")} description={t("Auth.resetDescription")}>
-      <Badge variant="demo">{t("Common.demo")}</Badge>
-      <ResetPasswordForm />
+      <Suspense>
+        <ResetPasswordForm />
+      </Suspense>
     </AuthCard>
   );
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isBasic, reactions, runReactions, scenarioSteps, scenarios, substances } from "../src/lib/lab/chemistry";
+import { estimatePh, isBasic, reactions, runReactions, scenarioSteps, scenarios, shelf, substances, vesselInfo } from "../src/lib/lab/chemistry";
 import { posterCells } from "../src/lib/lab/periodic";
 
 describe("lab reaction engine", () => {
@@ -66,6 +66,96 @@ describe("scenarios", () => {
       expect(run.performed.map((r) => r.id), scenario.id).toEqual(scenario.targets);
       const state = { vessel: scenario.vessel!, contents: run.contents, heated: scenario.heat, history: scenario.targets };
       expect(scenarioSteps(scenario).every((step) => step.done(state)), scenario.id).toBe(true);
+    }
+  });
+});
+
+describe("lab data integrity", () => {
+  const productIds = new Set(reactions.flatMap((r) => r.products));
+
+  it("keeps every shelf reagent defined and unique", () => {
+    expect(new Set(shelf).size).toBe(shelf.length);
+    for (const id of shelf) expect(substances[id], id).toBeDefined();
+  });
+
+  it("lets every reaction be reached from shelf reagents", () => {
+    for (const r of reactions) {
+      for (const id of r.reactants) {
+        expect(shelf.includes(id) || productIds.has(id), `${r.id}: ${id} cannot be obtained`).toBe(true);
+      }
+    }
+  });
+
+  it("uses unique reaction ids", () => {
+    expect(new Set(reactions.map((r) => r.id)).size).toBe(reactions.length);
+  });
+
+  it("only uses shelf reagents and known vessels in scenarios", () => {
+    for (const s of scenarios) {
+      for (const id of s.reagents) expect(shelf, `${s.id}: ${id}`).toContain(id);
+      if (s.vessel) expect(Object.keys(vesselInfo)).toContain(s.vessel);
+      for (const t of s.targets) expect(reactions.map((r) => r.id), `${s.id}: ${t}`).toContain(t);
+    }
+  });
+
+  it("links every landing-page experiment to a scenario", () => {
+    for (const exp of ["neutralization", "heating", "solutions", "reagents"]) {
+      expect(scenarios.map((s) => s.id)).toContain(exp);
+    }
+  });
+});
+
+describe("every reaction can be performed", () => {
+  for (const r of reactions) {
+    it(r.id, () => {
+      // Reactants that are themselves products (e.g. Cu(OH)₂) are made first from shelf reagents.
+      const start = r.reactants.flatMap((id) =>
+        shelf.includes(id) ? [id] : reactions.find((other) => other.products.includes(id) && other.id !== r.id)!.reactants
+      );
+      const run = runReactions(start, Boolean(r.requiresHeat) || start.length !== r.reactants.length);
+      expect(run.performed.map((p) => p.id)).toContain(r.id);
+      for (const id of run.contents) expect(substances[id].state, `${id} is a gas left in the vessel`).not.toBe("g");
+    });
+  }
+});
+
+describe("reaction runs", () => {
+  it("terminate and keep valid contents for every pair of shelf reagents", () => {
+    for (const a of shelf) {
+      for (const b of shelf) {
+        if (a === b) continue;
+        for (const heated of [false, true]) {
+          const run = runReactions([a, b], heated);
+          expect(run.performed.length).toBeLessThanOrEqual(6);
+          for (const id of run.contents) expect(substances[id]).toBeDefined();
+        }
+      }
+    }
+  });
+
+  it("does not react without heat when heat is required", () => {
+    for (const r of reactions.filter((x) => x.requiresHeat)) {
+      expect(runReactions(r.reactants, false).performed.map((p) => p.id)).not.toContain(r.id);
+    }
+  });
+
+  it("turns phenolphthalein pink only in basic solution", () => {
+    expect(isBasic(["NaOH", "Phph"])).toBe(true);
+    expect(isBasic(["HCl", "Phph"])).toBe(false);
+  });
+
+  it("estimates pH sensibly", () => {
+    expect(estimatePh([])).toBeNull();
+    expect(estimatePh(["HCl"])).toBeLessThan(7);
+    expect(estimatePh(["NaOH"])).toBeGreaterThan(7);
+    expect(estimatePh(runReactions(["HCl", "NaOH"], false).contents)).toBe(7);
+  });
+
+  it("guides each scenario step by step to completion", () => {
+    for (const scenario of scenarios.filter((s) => s.targets.length > 0)) {
+      const steps = scenarioSteps(scenario);
+      const empty = { vessel: scenario.vessel ?? "tube", contents: [], heated: false, history: [] };
+      expect(steps[0].done({ ...empty, vessel: "dish" === scenario.vessel ? "tube" : "dish" }), scenario.id).toBe(false);
     }
   });
 });

@@ -2,6 +2,7 @@ import { getPageMetadata } from "@/lib/metadata";
 import { AuthCard } from "@/components/auth/auth-card";
 import { VerifyEmailClient } from "@/components/auth/verify-email-client";
 import { MailCheckIcon } from "lucide-react";
+import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 
 export async function generateMetadata() {
@@ -13,7 +14,9 @@ export default async function VerifyEmailPage() {
 
   return (
     <AuthCard icon={MailCheckIcon} title={t("verifyTitle")} description={t("verifyDescription")}>
-      <VerifyEmailClient />
+      <Suspense>
+        <VerifyEmailClient />
+      </Suspense>
     </AuthCard>
   );
 }

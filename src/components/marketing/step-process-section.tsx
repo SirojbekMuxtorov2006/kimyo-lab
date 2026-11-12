@@ -55,14 +55,23 @@ const steps: StepItem[] = [
   },
 ];
 
+const STEP_ACCENTS = [
+  "from-violet-500 to-fuchsia-500",
+  "from-blue-500 to-indigo-600",
+  "from-cyan-400 to-blue-500",
+  "from-emerald-400 to-teal-500",
+  "from-amber-400 to-orange-500",
+  "from-rose-400 to-pink-500",
+];
+
 export function StepProcessSection() {
   return (
-    <section id="qanday-ishlaydi" className="bg-white py-14 lg:py-20 border-t border-slate-100">
+    <section id="qanday-ishlaydi" className="aurora-soft py-14 lg:py-24">
       <div className="container-page mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="max-w-3xl">
           <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl leading-tight">
-            Birinchi moddadan reaksiyani tushunishgacha
+            Birinchi moddadan <span className="text-brand-gradient">reaksiyani tushunishgacha</span>
           </h2>
           <p className="mt-3 text-[15px] sm:text-base text-slate-500">
             Reaktivni tanlashdan saqlangan natijagacha oltita tushunarli qadam.
@@ -71,14 +80,15 @@ export function StepProcessSection() {
 
         {/* 6 Step Cards Grid */}
         <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
-          {steps.map((step) => (
+          {steps.map((step, i) => (
             <div
               key={step.number}
-              className="relative flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs transition-all hover:shadow-md hover:border-slate-300 min-h-[168px]"
+              className="group relative flex min-h-[168px] flex-col justify-between overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-6 shadow-[0_14px_36px_-26px_rgba(37,99,235,0.5)] transition-all duration-500 hover:-translate-y-1 hover:border-violet-200 hover:shadow-[0_24px_50px_-26px_rgba(124,58,237,0.55)]"
             >
+              <div className={`pointer-events-none absolute -right-12 -top-12 size-32 rounded-full bg-gradient-to-br ${STEP_ACCENTS[i % STEP_ACCENTS.length]} opacity-10 blur-2xl transition-opacity duration-500 group-hover:opacity-30`} aria-hidden="true" />
               {/* Top row: Number badge & visual */}
               <div className="flex items-start justify-between">
-                <span className="flex size-7 items-center justify-center rounded-lg bg-blue-50 text-[13px] font-bold text-[#155EEF]">
+                <span className={`flex size-8 items-center justify-center rounded-xl bg-gradient-to-br ${STEP_ACCENTS[i % STEP_ACCENTS.length]} text-[13px] font-bold text-white shadow-md`}>
                   {step.number}
                 </span>
 

@@ -1,7 +1,6 @@
 import { getPageMetadata } from "@/lib/metadata";
 import { AuthCard } from "@/components/auth/auth-card";
 import { RegisterForm } from "@/components/auth/register-form";
-import { AuthSocialButtons } from "@/components/auth/social-buttons";
 import { getTranslations } from "next-intl/server";
 import { UserRoundPlusIcon } from "lucide-react";
 import { Link } from "@/i18n/navigation";
@@ -16,7 +15,6 @@ export default async function RegisterPage() {
   return (
     <AuthCard icon={UserRoundPlusIcon} title={t("registerTitle")} description={t("registerDescription")}>
       <RegisterForm />
-      <AuthSocialButtons />
       <p className="text-center text-[13.5px] text-muted-foreground">
         {t("hasAccount")}{" "}
         <Link

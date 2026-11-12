@@ -106,7 +106,8 @@
   },
   "Header": {
     "login": "Sign in",
-    "cta": "Start for free"
+    "cta": "Start for free",
+    "account": "Account"
   },
   "Footer": {
     "tagline": "A modern virtual chemistry laboratory for students and teachers in Uzbekistan.",
@@ -137,8 +138,10 @@
       "description": "Be the first to hear about new lab scenarios and learning materials.",
       "emailPlaceholder": "Your email address",
       "consent": "I agree to receive news and learning materials.",
-      "success": "Thank you! Your subscription was recorded in demo mode — no data was sent to a server.",
-      "error": "Please enter a valid email address."
+      "success": "Thanks! You’re subscribed.",
+      "error": "Please enter a valid email address.",
+      "already": "You’re already subscribed.",
+      "failed": "Could not subscribe. Please try again."
     },
     "copyright": "© {year} MOLARYA UZ. All rights reserved.",
     "madeIn": "Made in Uzbekistan, for education",
@@ -858,7 +861,7 @@
   },
   "Contact": {
     "formTitle": "Send a message",
-    "formDescription": "Fill in the form — your message will be sent through your email app.",
+    "formDescription": "Fill in the form — your message goes straight to our team.",
     "name": "Full name",
     "namePlaceholder": "First and last name",
     "email": "Email address",
@@ -874,8 +877,8 @@
     "messagePlaceholder": "Write your question or suggestion...",
     "consent": "I agree to the processing of my data to respond to this request.",
     "submit": "Send message",
-    "success": "Your email app has opened. If it did not, please write to hello@molarya.uz.",
-    "demoNotice": "For now the form works via email; the contact API will be connected in Phase 2.",
+    "success": "Message sent! We’ll get back to you soon.",
+    "demoNotice": "Messages are stored securely and used only to reply to you.",
     "validation": {
       "name": "Enter at least 2 characters.",
       "email": "Enter a valid email address.",
@@ -889,7 +892,9 @@
       "location": "Tashkent, Uzbekistan",
       "hoursTitle": "Office hours",
       "hours": "Monday–Friday, 09:00–18:00 (UTC+5)"
-    }
+    },
+    "error": "Could not send the message. Please try again.",
+    "rateLimited": "Too many messages. Please try again later."
   },
   "Auth": {
     "loginTitle": "Sign in",
@@ -918,30 +923,45 @@
     "or": "or",
     "continueWithGoogle": "Continue with Google",
     "continueWithTelegram": "Continue with Telegram",
-    "demoNotice": "Demo mode: authentication will be connected in Phase 2. This form only validates input.",
-    "loginSuccess": "Demo: sign-in request accepted. The backend is not connected yet.",
-    "registerSuccess": "Demo: registration request accepted. The backend is not connected yet.",
+    "loginSuccess": "Welcome back, {name}!",
+    "registerSuccess": "Account created! Please confirm your email.",
     "forgotTitle": "Reset password",
     "forgotDescription": "We’ll send a recovery link to your email.",
     "sendResetLink": "Send reset link",
-    "forgotSuccess": "Demo: recovery request recorded. The backend is not connected yet.",
+    "forgotSuccess": "Request received.",
     "backToLogin": "Back to sign in",
     "resetTitle": "New password",
     "resetDescription": "Choose a secure password with at least 8 characters.",
     "newPassword": "New password",
     "submitReset": "Update password",
-    "resetSuccess": "Demo: password update request recorded.",
+    "resetSuccess": "Password updated. Sign in with your new password.",
     "verifyTitle": "Verify your email",
-    "verifyDescription": "We assume a verification link was sent to {email}.",
+    "verifyDescription": "Open the link we emailed you to activate your account.",
     "verifyHint": "Didn’t receive it? Check your spam folder or resend the link.",
     "resend": "Resend link",
-    "resendSuccess": "Demo: resend request recorded.",
+    "resendSuccess": "Verification link sent again.",
     "validation": {
       "email": "Enter a valid email address.",
       "password": "Password must be at least 8 characters.",
       "passwordMatch": "Passwords must match.",
       "name": "Enter at least 2 characters.",
       "terms": "Accept the terms to continue."
+    },
+    "forgotSent": "If an account exists for this address, a reset link has been sent. It is valid for 1 hour.",
+    "verifying": "Confirming your email...",
+    "verifySuccess": "Your email is confirmed!",
+    "verifyNeedLogin": "Sign in to get a new verification link.",
+    "goToAccount": "Go to my account",
+    "skipForNow": "I’ll confirm later",
+    "devLink": "Development mode: no mail provider is configured, here is the link:",
+    "errors": {
+      "invalid_credentials": "Incorrect email or password.",
+      "email_taken": "An account with this email already exists.",
+      "invalid_token": "This link is invalid or has expired. Request a new one.",
+      "rate_limited": "Too many attempts. Please try again later.",
+      "network": "Can’t reach the server. Check your connection.",
+      "unauthorized": "Please sign in first.",
+      "server_error": "Something went wrong. Please try again."
     }
   },
   "NotFound": {
@@ -971,5 +991,65 @@
     "enroll": "Enrol in course",
     "demoNotice": "Enrolment is unavailable in demo mode. Create an account to explore the platform.",
     "metaDescription": "{title} — a MOLARYA UZ chemistry course. {description}"
+  },
+  "Account": {
+    "title": "My account",
+    "description": "Your profile, lab results and settings.",
+    "loading": "Loading...",
+    "needLogin": "Sign in to view your account.",
+    "hello": "Hi, {name}!",
+    "role": "Role",
+    "roles": {
+      "student": "Student",
+      "teacher": "Teacher",
+      "admin": "Administrator"
+    },
+    "memberSince": "Member since",
+    "emailVerified": "Email confirmed",
+    "emailNotVerified": "Email not confirmed",
+    "verifyNow": "Confirm",
+    "stats": {
+      "reactions": "Reactions performed",
+      "attempts": "Experiment attempts",
+      "completed": "Successful experiments",
+      "avgScore": "Average score"
+    },
+    "results": "Recent lab results",
+    "noResults": "No results yet. Run an experiment in the lab and press “Check result”.",
+    "openLab": "Open the lab",
+    "success": "Success",
+    "notFinished": "Not finished",
+    "score": "Score",
+    "steps": "Steps",
+    "mistakes": "Mistakes",
+    "modes": {
+      "demo": "Demo",
+      "practice": "Practice",
+      "free": "Free",
+      "exam": "Exam"
+    },
+    "profile": "Profile",
+    "save": "Save",
+    "saved": "Saved",
+    "language": "Language",
+    "password": "Change password",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "changePassword": "Update password",
+    "passwordChanged": "Password updated",
+    "logout": "Sign out",
+    "loggedOut": "You’ve been signed out",
+    "danger": "Delete account",
+    "dangerHint": "Your account and all results will be permanently deleted. Enter your password to confirm.",
+    "deleteAccount": "Delete account",
+    "deleted": "Account deleted",
+    "admin": "Admin panel",
+    "users": "Users",
+    "teachers": "Teachers",
+    "messages": "Messages",
+    "subscribers": "Subscribers",
+    "labAttempts": "Experiments",
+    "noMessages": "No messages.",
+    "experiment": "Experiment"
   }
 }

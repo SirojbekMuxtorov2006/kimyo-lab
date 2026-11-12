@@ -4,7 +4,8 @@ import * as React from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { api } from "@/lib/api/client";
 import { toast } from "sonner";
 import { Loader2Icon, SendIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -18,8 +19,6 @@ import {
 } from "@/components/ui/form";
 import { cn } from "@/lib/utils";
 
-const STORAGE_KEY = "molarya-newsletter-demo";
-
 type NewsletterValues = {
   email: string;
 };
@@ -27,6 +26,7 @@ type NewsletterValues = {
 export function NewsletterForm({ className }: { className?: string }) {
   const t = useTranslations("Footer.newsletter");
   const [isSubmitting, setIsSubmitting] = React.useState(false);
+  const locale = useLocale();
 
   const form = useForm<NewsletterValues>({
     defaultValues: { email: "" },
@@ -42,14 +42,12 @@ export function NewsletterForm({ className }: { className?: string }) {
 
   const onSubmit = async (values: NewsletterValues) => {
     setIsSubmitting(true);
-    // Demo mode: no network request. Clearly stored locally only.
     try {
-      window.localStorage.setItem(STORAGE_KEY, values.email);
-      await new Promise((resolve) => setTimeout(resolve, 450));
-      toast.success(t("success"));
+      const res = await api<{ alreadySubscribed: boolean }>("/newsletter", { body: { email: values.email, locale } });
+      toast.success(res.alreadySubscribed ? t("already") : t("success"));
       form.reset();
     } catch {
-      toast.error(t("error"));
+      toast.error(t("failed"));
     } finally {
       setIsSubmitting(false);
     }

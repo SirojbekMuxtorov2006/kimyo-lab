@@ -3,7 +3,10 @@
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { useRouter } from "@/i18n/navigation";
+import { api, ApiError, useSetSession, type SessionUser } from "@/lib/api/client";
+import { errorKey } from "./login-form";
 import { toast } from "sonner";
 import { Loader2Icon, UserRoundPlusIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -69,12 +72,30 @@ export function RegisterForm() {
   });
 
   const isSubmitting = form.formState.isSubmitting;
+  const router = useRouter();
+  const locale = useLocale();
+  const setSession = useSetSession();
 
-  async function onSubmit() {
-    // Demo mode: authentication backend connects in Phase 2.
-    await new Promise((resolve) => setTimeout(resolve, 600));
-    toast.success(t("registerSuccess"));
-    form.reset();
+  async function onSubmit(values: RegisterValues) {
+    try {
+      const { user, devLink } = await api<{ user: SessionUser; devLink?: string }>("/auth/register", {
+        body: { fullName: values.fullName, email: values.email, password: values.password, role: values.role, locale },
+      });
+      setSession(user);
+      if (devLink) {
+        try {
+          sessionStorage.setItem("molarya-dev-link", devLink);
+        } catch {
+          /* storage unavailable */
+        }
+      }
+      toast.success(t("registerSuccess"));
+      router.replace("/verify-email", { locale });
+    } catch (error) {
+      const code = error instanceof ApiError ? error.code : "server_error";
+      if (code === "email_taken") form.setError("email", { message: t("errors.email_taken") });
+      toast.error(t(`errors.${errorKey(code)}`));
+    }
   }
 
   return (

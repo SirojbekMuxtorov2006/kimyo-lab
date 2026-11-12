@@ -5,11 +5,11 @@ import { FlaskConical, ClipboardCheck, MonitorSmartphone } from "lucide-react";
 
 export function SafeLabSection() {
   return (
-    <section id="imkoniyatlar" className="relative overflow-hidden bg-white py-12 lg:py-20 border-t border-slate-100">
+    <section id="imkoniyatlar" className="aurora-soft relative overflow-hidden py-14 lg:py-24">
       {/* Decorative background arc on the right */}
       <div className="pointer-events-none absolute -right-20 top-1/2 -translate-y-1/2 opacity-30">
         <svg
-          className="h-[520px] w-[520px] text-blue-300"
+          className="h-[520px] w-[520px] text-violet-300"
           viewBox="0 0 500 500"
           fill="none"
           aria-hidden="true"
@@ -24,21 +24,24 @@ export function SafeLabSection() {
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
           {/* Left Column: Scientist Laboratory Image */}
           <div className="lg:col-span-6 flex justify-center">
-            <div className="relative w-full overflow-hidden rounded-2xl sm:rounded-3xl shadow-sm border border-slate-100 bg-slate-50">
+            <div className="gradient-border w-full shadow-[0_30px_60px_-30px_rgba(124,58,237,0.45)]">
+            <div className="relative w-full overflow-hidden rounded-[calc(1.5rem-1px)] bg-slate-50">
               <Image
                 src="/images/landing/scientist.png"
                 alt="Xavfsiz muhitda kimyoni tushuning — laboratoriya tajribasi"
                 width={840}
                 height={500}
-                className="h-auto w-full object-cover transition-transform duration-700 hover:scale-[1.02]"
+                className="h-auto w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
               />
+              <span className="absolute left-4 top-4 rounded-full bg-white/85 px-3 py-1 text-[12px] font-semibold text-violet-700 backdrop-blur">100% xavfsiz</span>
+            </div>
             </div>
           </div>
 
           {/* Right Column: Text & 3 Key Features */}
           <div className="lg:col-span-6 max-w-xl">
             <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl lg:text-[34px] leading-tight">
-              Xavfsiz muhitda kimyoni tushuning.
+              Xavfsiz muhitda <span className="text-brand-gradient">kimyoni tushuning.</span>
             </h2>
             <p className="mt-4 text-[15px] sm:text-base leading-relaxed text-slate-600">
               Virtual muhitda kimyoviy reaksiyalarni o&lsquo;rganing: o&lsquo;zgarishlarni kuzating,
@@ -48,7 +51,7 @@ export function SafeLabSection() {
             <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-6 pt-2">
               {/* Feature 1 */}
               <div className="space-y-2">
-                <div className="flex size-10 items-center justify-center rounded-xl bg-blue-50 text-[#155EEF]">
+                <div className="flex size-10 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-fuchsia-500 text-white shadow-lg shadow-violet-500/20">
                   <FlaskConical className="size-5" aria-hidden="true" />
                 </div>
                 <h3 className="text-sm sm:text-[15px] font-bold text-slate-900 leading-snug">
@@ -61,7 +64,7 @@ export function SafeLabSection() {
 
               {/* Feature 2 */}
               <div className="space-y-2">
-                <div className="flex size-10 items-center justify-center rounded-xl bg-blue-50 text-[#155EEF]">
+                <div className="flex size-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white shadow-lg shadow-violet-500/20">
                   <ClipboardCheck className="size-5" aria-hidden="true" />
                 </div>
                 <h3 className="text-sm sm:text-[15px] font-bold text-slate-900 leading-snug">
@@ -74,7 +77,7 @@ export function SafeLabSection() {
 
               {/* Feature 3 */}
               <div className="space-y-2">
-                <div className="flex size-10 items-center justify-center rounded-xl bg-blue-50 text-[#155EEF]">
+                <div className="flex size-10 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 to-teal-500 text-white shadow-lg shadow-violet-500/20">
                   <MonitorSmartphone className="size-5" aria-hidden="true" />
                 </div>
                 <h3 className="text-sm sm:text-[15px] font-bold text-slate-900 leading-snug">

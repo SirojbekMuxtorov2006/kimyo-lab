@@ -106,7 +106,8 @@
   },
   "Header": {
     "login": "Kirish",
-    "cta": "Bepul boshlash"
+    "cta": "Bepul boshlash",
+    "account": "Kabinet"
   },
   "Footer": {
     "tagline": "O‘zbekiston o‘quvchilari va o‘qituvchilari uchun zamonaviy virtual kimyo laboratoriyasi.",
@@ -137,8 +138,10 @@
       "description": "Yangi laboratoriya ssenariylari va o‘quv materiallari haqida birinchi bo‘lib biling.",
       "emailPlaceholder": "Elektron pochtangiz",
       "consent": "Yangiliklar va o‘quv materiallarini olishga roziman.",
-      "success": "Rahmat! Demo rejimida obuna qayd etildi — ma’lumot serverga yuborilmadi.",
-      "error": "Iltimos, to‘g‘ri elektron pochta manzilini kiriting."
+      "success": "Rahmat! Obuna muvaffaqiyatli qayd etildi.",
+      "error": "Iltimos, to‘g‘ri elektron pochta manzilini kiriting.",
+      "already": "Siz allaqachon obuna bo‘lgansiz.",
+      "failed": "Obunani amalga oshirib bo‘lmadi. Qayta urinib ko‘ring."
     },
     "copyright": "© {year} MOLARYA UZ. Barcha huquqlar himoyalangan.",
     "madeIn": "O‘zbekistonda, ta’lim uchun yaratilgan",
@@ -858,7 +861,7 @@
   },
   "Contact": {
     "formTitle": "Xabar yuboring",
-    "formDescription": "Formani to‘ldiring — xabar elektron pochta ilovangiz orqali yuboriladi.",
+    "formDescription": "Formani to‘ldiring — xabaringiz jamoamizga yetkaziladi.",
     "name": "To‘liq ism",
     "namePlaceholder": "Ism va familiya",
     "email": "Elektron pochta",
@@ -874,8 +877,8 @@
     "messagePlaceholder": "Savolingiz yoki taklifingizni yozing...",
     "consent": "Ma’lumotlarimni so‘rovga javob berish uchun qayta ishlashga roziman.",
     "submit": "Xabar yuborish",
-    "success": "Pochta ilovangiz ochildi. Agar ochilmagan bo‘lsa, hello@molarya.uz manziliga yozing.",
-    "demoNotice": "Hozircha forma email orqali ishlaydi; backend aloqa API’si Phase 2 da ulanadi.",
+    "success": "Xabaringiz yuborildi! Tez orada javob beramiz.",
+    "demoNotice": "Xabarlar xavfsiz saqlanadi va faqat javob berish uchun ishlatiladi.",
     "validation": {
       "name": "Kamida 2 ta belgi kiriting.",
       "email": "To‘g‘ri elektron pochta manzilini kiriting.",
@@ -889,7 +892,9 @@
       "location": "Toshkent, O‘zbekiston",
       "hoursTitle": "Ish vaqti",
       "hours": "Dushanba–juma, 09:00–18:00 (UTC+5)"
-    }
+    },
+    "error": "Xabarni yuborib bo‘lmadi. Qayta urinib ko‘ring.",
+    "rateLimited": "Juda ko‘p xabar yuborildi. Birozdan keyin urinib ko‘ring."
   },
   "Auth": {
     "loginTitle": "Kirish",
@@ -918,30 +923,45 @@
     "or": "yoki",
     "continueWithGoogle": "Google bilan davom etish",
     "continueWithTelegram": "Telegram bilan davom etish",
-    "demoNotice": "Demo rejimi: autentifikatsiya backend Phase 2 da ulanadi. Forma faqat validatsiyani tekshiradi.",
-    "loginSuccess": "Demo: kirish so‘rovi qabul qilindi. Backend hali ulanmagan.",
-    "registerSuccess": "Demo: ro‘yxatdan o‘tish so‘rovi qabul qilindi. Backend hali ulanmagan.",
+    "loginSuccess": "Xush kelibsiz, {name}!",
+    "registerSuccess": "Hisob yaratildi! Pochtangizni tasdiqlang.",
     "forgotTitle": "Parolni tiklash",
     "forgotDescription": "Pochtangizga tiklash havolasini yuboramiz.",
     "sendResetLink": "Havolani yuborish",
-    "forgotSuccess": "Demo: tiklash havolasi so‘rovi qayd etildi. Backend hali ulanmagan.",
+    "forgotSuccess": "So‘rov qabul qilindi.",
     "backToLogin": "Kirishga qaytish",
     "resetTitle": "Yangi parol",
     "resetDescription": "Kamida 8 ta belgidan iborat xavfsiz parol tanlang.",
     "newPassword": "Yangi parol",
     "submitReset": "Parolni yangilash",
-    "resetSuccess": "Demo: parol yangilash so‘rovi qayd etildi.",
+    "resetSuccess": "Parol yangilandi. Endi yangi parol bilan kiring.",
     "verifyTitle": "Pochtani tasdiqlang",
-    "verifyDescription": "Tasdiqlash havolasi {email} manziliga yuborildi deb hisoblaymiz.",
+    "verifyDescription": "Hisobingizni faollashtirish uchun pochtangizga yuborilgan havolani oching.",
     "verifyHint": "Havolani ochmadingizmi? Pochtangizning spam papkasini tekshiring yoki qayta yuboring.",
     "resend": "Havolani qayta yuborish",
-    "resendSuccess": "Demo: qayta yuborish so‘rovi qayd etildi.",
+    "resendSuccess": "Tasdiqlash havolasi qayta yuborildi.",
     "validation": {
       "email": "To‘g‘ri elektron pochta manzilini kiriting.",
       "password": "Parol kamida 8 ta belgidan iborat bo‘lishi kerak.",
       "passwordMatch": "Parollar bir xil bo‘lishi kerak.",
       "name": "Kamida 2 ta belgi kiriting.",
       "terms": "Davom etish uchun shartlarga rozilik bildiring."
+    },
+    "forgotSent": "Agar bu manzil bilan hisob mavjud bo‘lsa, tiklash havolasi yuborildi. Havola 1 soat amal qiladi.",
+    "verifying": "Pochta tasdiqlanmoqda...",
+    "verifySuccess": "Pochtangiz tasdiqlandi!",
+    "verifyNeedLogin": "Tasdiqlash havolasini qayta olish uchun hisobingizga kiring.",
+    "goToAccount": "Shaxsiy kabinetga o‘tish",
+    "skipForNow": "Keyinroq tasdiqlayman",
+    "devLink": "Ishlab chiqish rejimi: pochta xizmati sozlanmagan, havola shu yerda:",
+    "errors": {
+      "invalid_credentials": "Elektron pochta yoki parol noto‘g‘ri.",
+      "email_taken": "Bu elektron pochta bilan hisob allaqachon mavjud.",
+      "invalid_token": "Havola yaroqsiz yoki muddati o‘tgan. Yangisini so‘rang.",
+      "rate_limited": "Juda ko‘p urinish. Birozdan keyin qayta urinib ko‘ring.",
+      "network": "Server bilan aloqa yo‘q. Internetni tekshiring.",
+      "unauthorized": "Avval hisobingizga kiring.",
+      "server_error": "Xatolik yuz berdi. Qayta urinib ko‘ring."
     }
   },
   "NotFound": {
@@ -971,5 +991,65 @@
     "enroll": "Kursga yozilish",
     "demoNotice": "Kursga yozilish demo rejimida mavjud emas. Hisob yaratish orqali platformani sinab ko‘ring.",
     "metaDescription": "{title} — MOLARYA UZ kimyo kursi. {description}"
+  },
+  "Account": {
+    "title": "Shaxsiy kabinet",
+    "description": "Profilingiz, laboratoriya natijalari va sozlamalar.",
+    "loading": "Yuklanmoqda...",
+    "needLogin": "Kabinetni ko‘rish uchun hisobingizga kiring.",
+    "hello": "Salom, {name}!",
+    "role": "Rol",
+    "roles": {
+      "student": "O‘quvchi",
+      "teacher": "O‘qituvchi",
+      "admin": "Administrator"
+    },
+    "memberSince": "Ro‘yxatdan o‘tgan sana",
+    "emailVerified": "Pochta tasdiqlangan",
+    "emailNotVerified": "Pochta tasdiqlanmagan",
+    "verifyNow": "Tasdiqlash",
+    "stats": {
+      "reactions": "Bajarilgan reaksiyalar",
+      "attempts": "Tajriba urinishlari",
+      "completed": "Muvaffaqiyatli tajribalar",
+      "avgScore": "O‘rtacha baho"
+    },
+    "results": "So‘nggi tajriba natijalari",
+    "noResults": "Hali natija yo‘q. Laboratoriyada tajriba o‘tkazing va “Natijani tekshirish” tugmasini bosing.",
+    "openLab": "Laboratoriyani ochish",
+    "success": "Muvaffaqiyatli",
+    "notFinished": "Tugallanmagan",
+    "score": "Baho",
+    "steps": "Bosqichlar",
+    "mistakes": "Xatolar",
+    "modes": {
+      "demo": "Namoyish",
+      "practice": "Amaliyot",
+      "free": "Erkin",
+      "exam": "Baholash"
+    },
+    "profile": "Profil",
+    "save": "Saqlash",
+    "saved": "Saqlandi",
+    "language": "Til",
+    "password": "Parolni o‘zgartirish",
+    "currentPassword": "Joriy parol",
+    "newPassword": "Yangi parol",
+    "changePassword": "Parolni yangilash",
+    "passwordChanged": "Parol yangilandi",
+    "logout": "Chiqish",
+    "loggedOut": "Hisobdan chiqdingiz",
+    "danger": "Hisobni o‘chirish",
+    "dangerHint": "Hisob va barcha natijalar butunlay o‘chiriladi. Tasdiqlash uchun parolni kiriting.",
+    "deleteAccount": "Hisobni o‘chirish",
+    "deleted": "Hisob o‘chirildi",
+    "admin": "Administrator paneli",
+    "users": "Foydalanuvchilar",
+    "teachers": "O‘qituvchilar",
+    "messages": "Xabarlar",
+    "subscribers": "Obunachilar",
+    "labAttempts": "Tajribalar",
+    "noMessages": "Xabarlar yo‘q.",
+    "experiment": "Tajriba"
   }
 }

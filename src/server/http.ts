@@ -1,0 +1,102 @@
+import { z } from "zod";
+
+export type ApiErrorCode =
+  | "validation"
+  | "invalid_credentials"
+  | "email_taken"
+  | "unauthorized"
+  | "forbidden"
+  | "invalid_token"
+  | "rate_limited"
+  | "bad_origin"
+  | "not_found"
+  | "server_error";
+
+export function ok<T>(data: T, init?: ResponseInit) {
+  return Response.json({ ok: true, data }, init);
+}
+
+export function fail(code: ApiErrorCode, status: number, details?: unknown) {
+  return Response.json({ ok: false, error: { code, details } }, { status });
+}
+
+/** Rejects cross-site state-changing requests (CSRF defence in addition to SameSite cookies). */
+export function checkOrigin(request: Request): Response | null {
+  const origin = request.headers.get("origin");
+  if (!origin) return null; // non-browser clients (curl, server-to-server)
+  const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host");
+  try {
+    if (new URL(origin).host === host) return null;
+  } catch {
+    /* fallthrough */
+  }
+  return fail("bad_origin", 403);
+}
+
+export async function parseBody<S extends z.ZodType>(
+  request: Request,
+  schema: S
+): Promise<{ data: z.output<S>; error: null } | { data: null; error: Response }> {
+  let raw: unknown;
+  try {
+    raw = await request.json();
+  } catch {
+    return { data: null, error: fail("validation", 400, { body: "invalid_json" }) };
+  }
+  const parsed = schema.safeParse(raw);
+  if (!parsed.success) {
+    return { data: null, error: fail("validation", 422, z.flattenError(parsed.error).fieldErrors) };
+  }
+  return { data: parsed.data, error: null };
+}
+
+export function clientIp(request: Request): string {
+  return (
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    request.headers.get("x-real-ip") ||
+    "local"
+  );
+}
+
+/* Simple fixed-window in-memory rate limiter (per process). */
+const buckets = (globalThis as unknown as { __molaryaRate?: Map<string, { count: number; reset: number }> })
+  .__molaryaRate ?? new Map<string, { count: number; reset: number }>();
+(globalThis as unknown as { __molaryaRate?: typeof buckets }).__molaryaRate = buckets;
+
+export function rateLimit(request: Request, scope: string, limit: number, windowMs: number): Response | null {
+  const key = `${scope}:${clientIp(request)}`;
+  const t = Date.now();
+  const bucket = buckets.get(key);
+  if (!bucket || bucket.reset < t) {
+    buckets.set(key, { count: 1, reset: t + windowMs });
+    return null;
+  }
+  bucket.count += 1;
+  if (bucket.count > limit) {
+    const res = fail("rate_limited", 429);
+    res.headers.set("Retry-After", String(Math.ceil((bucket.reset - t) / 1000)));
+    return res;
+  }
+  return null;
+}
+
+/** Wraps a handler: origin check, and a JSON 500 instead of an HTML error page. */
+export function handler(fn: (request: Request) => Promise<Response>, opts: { mutating?: boolean } = {}) {
+  return async (request: Request) => {
+    if (opts.mutating) {
+      const bad = checkOrigin(request);
+      if (bad) return bad;
+    }
+    try {
+      return await fn(request);
+    } catch (error) {
+      console.error(`[api] ${request.method} ${new URL(request.url).pathname}`, error);
+      return fail("server_error", 500);
+    }
+  };
+}
+
+export const localeSchema = z.enum(["uz", "ru", "en"]).catch("uz");
+
+/** In development the emailed link is returned so flows work without a mail provider. */
+export const exposeDevLinks = () => process.env.NODE_ENV !== "production" && !process.env.RESEND_API_KEY;

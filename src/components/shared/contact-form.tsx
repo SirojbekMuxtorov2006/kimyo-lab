@@ -26,15 +26,14 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import { siteConfig } from "@/lib/constants/site";
+import { api, ApiError } from "@/lib/api/client";
 import { cn } from "@/lib/utils";
 
 type Role = "student" | "teacher" | "school" | "other";
 
-/** Demo mode: opens the visitor's mail client, no backend call (Phase 2). */
+/** Contact form: stored by `POST /api/contact` (and forwarded to CONTACT_INBOX if configured). */
 export function ContactForm({ className }: { className?: string }) {
   const t = useTranslations("Contact");
-  const tCommon = useTranslations("Common");
 
   const buildSchema = () =>
     z.object({
@@ -58,16 +57,14 @@ export function ContactForm({ className }: { className?: string }) {
   const isSubmitting = form.formState.isSubmitting;
 
   async function onSubmit(values: ContactValues) {
-    // Demo mode: no network request — open the visitor's email client.
-    const subject = encodeURIComponent(`MOLARYA UZ — ${t(`roles.${values.role}`)}`);
-    const body = encodeURIComponent(
-      `${values.message}\n\n— ${values.name} (${values.email})`
-    );
-    window.location.assign(
-      `mailto:${siteConfig.email}?subject=${subject}&body=${body}`
-    );
-    toast.success(t("success"));
-    form.reset();
+    try {
+      await api("/contact", { body: values });
+      toast.success(t("success"));
+      form.reset();
+    } catch (error) {
+      const code = error instanceof ApiError ? error.code : "server_error";
+      toast.error(code === "rate_limited" ? t("rateLimited") : t("error"));
+    }
   }
 
   const roles: Role[] = ["student", "teacher", "school", "other"];
@@ -185,7 +182,7 @@ export function ContactForm({ className }: { className?: string }) {
           </Button>
           <p className="flex items-center gap-1.5 text-[12px] text-muted-foreground">
             <CheckCircle2Icon className="size-3.5 text-success" aria-hidden="true" />
-            {t("demoNotice")} · {tCommon("demoNotice")}
+            {t("demoNotice")}
           </p>
         </div>
       </form>

@@ -48,8 +48,8 @@ export default async function ContactPage() {
               </div>
             );
           })}
-          <div className="rounded-2xl border border-amber-500/25 bg-amber-500/10 p-4">
-            <p className="text-[13px] leading-relaxed text-amber-800 dark:text-amber-200">
+          <div className="rounded-2xl border border-primary/20 bg-primary/5 p-4">
+            <p className="text-[13px] leading-relaxed text-muted-foreground">
               {tContact("demoNotice")}
             </p>
           </div>

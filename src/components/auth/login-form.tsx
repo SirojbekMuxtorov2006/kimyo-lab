@@ -3,10 +3,12 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Loader2Icon, LogInIcon } from "lucide-react";
-import { Link } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
+import { api, ApiError, useSetSession, type SessionUser } from "@/lib/api/client";
+import { useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
@@ -42,12 +44,27 @@ export function LoginForm() {
   });
 
   const isSubmitting = form.formState.isSubmitting;
+  const router = useRouter();
+  const locale = useLocale();
+  const setSession = useSetSession();
+  const searchParams = useSearchParams();
 
   async function onSubmit(values: LoginValues) {
-    // Demo mode: authentication backend connects in Phase 2.
-    await new Promise((resolve) => setTimeout(resolve, 500));
-    toast.success(t("loginSuccess"));
-    form.reset({ email: values.email, password: "", remember: values.remember });
+    try {
+      const { user } = await api<{ user: SessionUser }>("/auth/login", { body: values });
+      setSession(user);
+      toast.success(t("loginSuccess", { name: user.fullName }));
+      const next = searchParams.get("next");
+      router.replace(next && next.startsWith("/") && !next.startsWith("//") ? next : "/account", { locale });
+      router.refresh();
+    } catch (error) {
+      const code = error instanceof ApiError ? error.code : "server_error";
+      if (code === "invalid_credentials") {
+        form.setError("password", { message: t("errors.invalid_credentials") });
+      }
+      toast.error(t(`errors.${errorKey(code)}`));
+      form.setValue("password", "");
+    }
   }
 
   return (
@@ -114,4 +131,10 @@ export function LoginForm() {
       </form>
     </Form>
   );
+}
+
+const KNOWN = ["invalid_credentials", "email_taken", "invalid_token", "rate_limited", "network", "unauthorized"] as const;
+type ErrorKey = (typeof KNOWN)[number] | "server_error";
+export function errorKey(code: string): ErrorKey {
+  return (KNOWN as readonly string[]).includes(code) ? (code as ErrorKey) : "server_error";
 }

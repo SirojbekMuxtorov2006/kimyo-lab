@@ -168,11 +168,11 @@ export function PricingSection() {
               key={plan.id}
               className={cn(
                 "relative flex flex-col rounded-2xl border bg-white p-6",
-                plan.highlighted ? "border-[#155EEF] ring-1 ring-[#155EEF]" : "border-slate-200/80"
+                plan.highlighted ? "border-brand ring-1 ring-brand" : "border-slate-200/80"
               )}
             >
               {plan.highlighted ? (
-                <span className="absolute -top-3 left-6 rounded-full bg-[#155EEF] px-2.5 py-0.5 text-[11px] font-semibold text-white">
+                <span className="absolute -top-3 left-6 rounded-full bg-brand-gradient px-2.5 py-0.5 text-[11px] font-semibold text-white">
                   Tavsiya etiladi
                 </span>
               ) : null}
@@ -200,7 +200,7 @@ export function PricingSection() {
               <ul className="mt-6 flex flex-1 flex-col gap-2.5">
                 {plan.features.map((feature) => (
                   <li key={feature} className="flex items-start gap-2.5 text-[14px] leading-snug text-slate-600">
-                    <Check className="mt-0.5 size-4 shrink-0 text-[#155EEF]" aria-hidden="true" />
+                    <Check className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden="true" />
                     {feature}
                   </li>
                 ))}
@@ -211,7 +211,7 @@ export function PricingSection() {
                 className={cn(
                   "mt-7 inline-flex items-center justify-center rounded-xl px-4 py-3 text-[14px] font-semibold transition-colors",
                   plan.highlighted
-                    ? "bg-[#155EEF] text-white hover:bg-[#124bbf]"
+                    ? "btn-brand text-white"
                     : "border border-slate-200 text-slate-800 hover:bg-slate-50"
                 )}
               >
@@ -229,7 +229,7 @@ export function PricingSection() {
           <ol className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {strategy.map((item) => (
               <li key={item.step}>
-                <span className="text-[13px] font-bold text-[#155EEF]">{item.step}</span>
+                <span className="text-[13px] font-bold text-brand">{item.step}</span>
                 <p className="mt-1.5 text-[15px] font-bold text-slate-900">{item.title}</p>
                 <p className="mt-1.5 text-[13.5px] leading-relaxed text-slate-500">{item.description}</p>
               </li>

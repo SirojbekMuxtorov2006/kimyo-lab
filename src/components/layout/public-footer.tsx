@@ -25,7 +25,7 @@ export function PublicFooter() {
         </div>
         <nav aria-label="Pastki navigatsiya" className="flex flex-wrap gap-x-5 gap-y-2">
           {links.map((link) => (
-            <Link key={link.href} href={link.href} className="text-[13.5px] text-slate-500 transition-colors hover:text-[#155EEF]">
+            <Link key={link.href} href={link.href} className="text-[13.5px] text-slate-500 transition-colors hover:text-brand">
               {link.label}
             </Link>
           ))}
@@ -33,7 +33,7 @@ export function PublicFooter() {
       </div>
       <div className="container-page mx-auto flex max-w-7xl flex-col gap-1 border-t border-slate-100 py-5 text-[12.5px] text-slate-400 sm:flex-row sm:justify-between">
         <p>© 2026 Molarya. Barcha huquqlar himoyalangan.</p>
-        <a href={`mailto:${siteConfig.email}`} className="hover:text-[#155EEF]">
+        <a href={`mailto:${siteConfig.email}`} className="hover:text-brand">
           {siteConfig.email}
         </a>
       </div>

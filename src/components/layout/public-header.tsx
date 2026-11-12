@@ -9,6 +9,7 @@ import { Logo } from "@/components/shared/logo";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger, SheetClose } from "@/components/ui/sheet";
 import { LocaleSwitcher } from "./locale-switcher";
+import { AccountLink } from "./account-link";
 import { cn } from "@/lib/utils";
 
 export function PublicHeader() {
@@ -39,22 +40,22 @@ export function PublicHeader() {
         <div className="container-page flex h-[4.5rem] items-center justify-between gap-3">
           <Link
             href="/"
-            className="rounded-lg transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-ring"
+            className="shrink-0 rounded-lg transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-ring"
             aria-label={`${t("home")} — MOLARYA UZ`}
           >
             <Logo />
           </Link>
 
-          <nav className="hidden items-center gap-0.5 xl:flex" aria-label={t("mobileTitle")}>
+          <nav className="hidden items-center gap-0.5 min-[1360px]:flex" aria-label={t("mobileTitle")}>
             {publicNavigation.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "whitespace-nowrap px-2.5 py-1.5 text-[13.5px] font-medium transition-colors rounded-lg",
+                  "whitespace-nowrap px-2 py-1.5 text-[13.5px] font-medium transition-colors rounded-lg",
                   isActive(item.href)
-                    ? "text-[#155EEF] font-semibold"
-                    : "text-slate-700 hover:text-[#155EEF]"
+                    ? "text-brand font-semibold"
+                    : "text-slate-700 hover:text-brand"
                 )}
               >
                 {t(item.labelKey)}
@@ -66,15 +67,16 @@ export function PublicHeader() {
             <div className="hidden sm:block">
               <LocaleSwitcher short />
             </div>
+            <AccountLink className="hidden sm:inline-flex" />
             <Link
               href="/virtual-lab"
-              className="hidden sm:inline-flex whitespace-nowrap items-center gap-2 rounded-xl bg-[#155EEF] hover:bg-[#124bbf] px-4 py-2.5 text-[13.5px] font-semibold text-white shadow-xs transition-all active:scale-95"
+              className="hidden sm:inline-flex whitespace-nowrap items-center gap-2 rounded-xl btn-brand px-4 py-2.5 text-[13.5px] font-semibold text-white active:scale-95"
             >
               {t("openLab")}
               <span aria-hidden="true">→</span>
             </Link>
 
-            <div className="flex items-center gap-2 xl:hidden">
+            <div className="flex items-center gap-2 min-[1360px]:hidden">
               <Sheet open={open} onOpenChange={setOpen}>
                 <SheetTrigger asChild>
                   <Button
@@ -114,8 +116,11 @@ export function PublicHeader() {
                   <div className="mt-6 space-y-3 border-t border-border/60 p-4">
                     <p className="eyebrow">{tLocale("label")}</p>
                     <LocaleSwitcher className="w-full justify-between" />
+                    <SheetClose asChild>
+                      <AccountLink className="w-full justify-center border border-border" />
+                    </SheetClose>
                     <div className="pt-2">
-                      <Button asChild className="w-full rounded-xl bg-[#155EEF] hover:bg-[#124bbf] text-white">
+                      <Button asChild className="w-full rounded-xl btn-brand text-white">
                         <Link href="/virtual-lab">
                           {t("openLab")} →
                         </Link>

@@ -3,7 +3,11 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { useSearchParams } from "next/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
+import { api, ApiError } from "@/lib/api/client";
+import { errorKey } from "./login-form";
 import { toast } from "sonner";
 import { Loader2Icon, ShieldCheckIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -42,12 +46,31 @@ export function ResetPasswordForm() {
   });
 
   const isSubmitting = form.formState.isSubmitting;
+  const token = useSearchParams().get("token");
+  const router = useRouter();
+  const locale = useLocale();
 
-  async function onSubmit() {
-    // Demo mode: reset flow connects to the backend in Phase 2.
-    await new Promise((resolve) => setTimeout(resolve, 500));
-    toast.success(t("resetSuccess"));
-    form.reset();
+  async function onSubmit(values: ResetValues) {
+    try {
+      await api("/auth/reset-password", { body: { token, password: values.password } });
+      toast.success(t("resetSuccess"));
+      router.replace("/login", { locale });
+    } catch (error) {
+      toast.error(t(`errors.${errorKey(error instanceof ApiError ? error.code : "server_error")}`));
+    }
+  }
+
+  if (!token) {
+    return (
+      <div className="space-y-3">
+        <p className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-2.5 text-[13px] text-amber-800">
+          {t("errors.invalid_token")}
+        </p>
+        <Link href="/forgot-password" className="text-[13.5px] font-semibold text-primary underline-offset-4 hover:underline">
+          {t("sendResetLink")}
+        </Link>
+      </div>
+    );
   }
 
   return (
