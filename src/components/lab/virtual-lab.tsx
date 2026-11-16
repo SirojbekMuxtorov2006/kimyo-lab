@@ -936,7 +936,7 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
           </div>
 
           {/* Bench */}
-          <div className="relative flex min-h-[420px] flex-1 flex-col items-center justify-end overflow-hidden bg-[radial-gradient(ellipse_at_50%_80%,#26313d_0%,#141c25_70%)] px-4 pb-4 pt-16">
+          <div className="relative flex min-h-[420px] flex-1 flex-col items-center justify-end overflow-hidden bg-[radial-gradient(ellipse_at_50%_80%,#26313d_0%,#141c25_70%)] px-4 pb-4 pt-28 sm:pt-16">
             <p
               className="absolute left-1/2 top-3 z-10 max-w-[calc(100%-2rem)] -translate-x-1/2 rounded-xl border border-teal-400/30 bg-[#0f2a2c]/90 px-4 py-2 text-center text-[13px] font-medium text-teal-100"
               aria-live="polite"
