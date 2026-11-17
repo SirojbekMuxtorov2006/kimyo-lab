@@ -27,13 +27,16 @@ export function SafeLabSection() {
             <div className="gradient-border w-full shadow-[0_30px_60px_-30px_rgba(124,58,237,0.45)]">
             <div className="relative w-full overflow-hidden rounded-[calc(1.5rem-1px)] bg-slate-50">
               <Image
-                src="/images/landing/scientist.png"
-                alt="Xavfsiz muhitda kimyoni tushuning — laboratoriya tajribasi"
+                src="/images/landing/scientist-uz.jpg"
+                alt="Xavfsiz muhitda kimyoni tushuning — O‘zbekiston laboratoriya tajribasi"
                 width={840}
                 height={500}
+                unoptimized
                 className="h-auto w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
               />
-              <span className="absolute left-4 top-4 rounded-full bg-white/85 px-3 py-1 text-[12px] font-semibold text-violet-700 backdrop-blur">100% xavfsiz</span>
+              <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[12px] font-semibold text-sky-700 shadow-sm backdrop-blur">
+                100% xavfsiz muhit
+              </span>
             </div>
             </div>
           </div>

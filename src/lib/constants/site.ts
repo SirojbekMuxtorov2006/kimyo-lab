@@ -31,20 +31,10 @@ export type PublicNavItem = {
   href: string;
 };
 
-export const publicNavigation: PublicNavItem[] = [
-  { labelKey: "features", href: "/#imkoniyatlar" },
-  { labelKey: "forWhom", href: "/#kimlar-uchun" },
-  { labelKey: "experiments", href: "/#tajribalar" },
-  { labelKey: "howItWorks", href: "/#qanday-ishlaydi" },
-  { labelKey: "technology", href: "/#texnologiya" },
-  { labelKey: "tools", href: "/#vositalar" },
-  { labelKey: "schoolTrial", href: "/#maktab-sinovi" },
-  { labelKey: "pricing", href: "/#narxlar" },
-];
-
 export type FooterLink = {
   labelKey:
     | "features"
+    | "tools"
     | "lab"
     | "aiTutor"
     | "periodicTable"
@@ -61,10 +51,22 @@ export type FooterLink = {
   href: string;
 };
 
+export const publicNavigation: PublicNavItem[] = [
+  { labelKey: "tools", href: "/tools" },
+  { labelKey: "features", href: "/#imkoniyatlar" },
+  { labelKey: "forWhom", href: "/#kimlar-uchun" },
+  { labelKey: "experiments", href: "/#tajribalar" },
+  { labelKey: "howItWorks", href: "/#qanday-ishlaydi" },
+  { labelKey: "technology", href: "/#texnologiya" },
+  { labelKey: "schoolTrial", href: "/#maktab-sinovi" },
+  { labelKey: "pricing", href: "/#narxlar" },
+];
+
 export const footerColumns: { titleKey: "platform" | "resources" | "company" | "legal"; links: FooterLink[] }[] = [
   {
     titleKey: "platform",
     links: [
+      { labelKey: "tools", href: "/tools" },
       { labelKey: "features", href: "/features" },
       { labelKey: "lab", href: "/virtual-lab" },
       { labelKey: "aiTutor", href: "/ai-tutor" },

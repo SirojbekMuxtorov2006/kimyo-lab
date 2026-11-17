@@ -29,7 +29,7 @@ export function Reveal({
 
   return (
     <MotionTag
-      initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y }}
+      initial={prefersReduced ? { opacity: 1 } : { opacity: 1, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={once ? { once: true, margin: "-72px" } : undefined}
       transition={

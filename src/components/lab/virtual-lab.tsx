@@ -34,7 +34,9 @@ import {
   Undo2,
   ZoomIn,
   ZoomOut,
+  Printer,
 } from "lucide-react";
+import { playPourSound, playBubbleSound, playSuccessChime } from "@/lib/lab/sound";
 import { Link } from "@/i18n/navigation";
 import {
   estimatePh,
@@ -269,6 +271,7 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
       return;
     }
     snapshot();
+    playPourSound();
     setContents([...contents, id]);
     setVerdict(null);
     setMessage(`${s.formula} ${vesselInfo[vessel].name.toLowerCase()}ga qo‘shildi.`);
@@ -366,7 +369,11 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
     setContents(result.contents);
     setHistory((h) => [...h, ...result.performed.map((r) => r.id)]);
     resultSaved.current = false;
-    if (result.performed.some((r) => r.products.some((p) => substances[p].state === "g"))) setGas(true);
+    playSuccessChime();
+    if (result.performed.some((r) => r.products.some((p) => substances[p].state === "g"))) {
+      setGas(true);
+      playBubbleSound();
+    }
     if (result.performed.some((r) => r.type === "Neytrallanish" || r.id === "magnesium-hcl")) setWarm(true);
     setMessage(result.performed.at(-1)!.observation);
 
@@ -1337,17 +1344,27 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
                           </li>
                         ))}
                       </ul>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setJournal([]);
-                          writeStorage(JOURNAL_KEY, []);
-                          if (session) void api("/lab/journal", { method: "DELETE" }).catch(() => undefined);
-                        }}
-                        className="mt-3 text-[12.5px] text-slate-500 underline-offset-4 hover:text-slate-300 hover:underline"
-                      >
-                        Jurnalni tozalash
-                      </button>
+                      <div className="mt-3 flex items-center justify-between gap-2 pt-2 border-t border-white/10">
+                        <button
+                          type="button"
+                          onClick={() => window.print()}
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-teal-500/30 bg-teal-500/10 px-3 py-1.5 text-[12px] font-semibold text-teal-300 hover:bg-teal-500/20"
+                        >
+                          <Printer className="size-3.5" aria-hidden="true" />
+                          Hisobotni chop etish (PDF)
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setJournal([]);
+                            writeStorage(JOURNAL_KEY, []);
+                            if (session) void api("/lab/journal", { method: "DELETE" }).catch(() => undefined);
+                          }}
+                          className="text-[12px] text-slate-500 underline-offset-4 hover:text-slate-300 hover:underline"
+                        >
+                          Tozalash
+                        </button>
+                      </div>
                     </div>
                   )
                 ) : null}

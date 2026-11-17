@@ -14,6 +14,8 @@ const badgeVariants = cva(
         accent: "border-cyan-500/20 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300",
         demo: "border-amber-500/25 bg-amber-500/10 text-amber-700 dark:text-amber-300",
         success: "border-emerald-500/20 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+        destructive: "border-rose-500/20 bg-rose-500/10 text-rose-700 dark:text-rose-300",
+        accentGradient: "border-primary/30 bg-gradient-to-r from-primary to-cyan text-white shadow-sm",
         dark: "border-white/15 bg-white/10 text-slate-100",
         light: "border-border bg-card text-foreground",
       },

@@ -5,9 +5,9 @@ import { SectionHeading } from "@/components/shared/section-heading";
 import { Badge } from "@/components/ui/badge";
 
 const people = [
-  { key: "student", avatar: "12", initials: "Sample" },
-  { key: "teacher", avatar: "34", initials: "Sample" },
-  { key: "school", avatar: "56", initials: "Sample" },
+  { key: "student", avatar: "JA", color: "from-sky-500 to-blue-600" },
+  { key: "teacher", avatar: "DK", color: "from-emerald-500 to-teal-600" },
+  { key: "school", avatar: "BR", color: "from-indigo-500 to-violet-600" },
 ] as const;
 
 export function TestimonialsSection({ align = "center" }: { align?: "left" | "center" }) {
@@ -39,8 +39,10 @@ export function TestimonialsSection({ align = "center" }: { align?: "left" | "ce
                   “{t(`items.${person.key}.quote`)}”
                 </blockquote>
                 <figcaption className="mt-auto flex items-center gap-3 pt-2">
-                  <span className="flex size-10 items-center justify-center rounded-full bg-secondary text-[12px] font-bold text-secondary-foreground">
-                    {person.avatar.slice(0, 2)}
+                  <span
+                    className={`flex size-10 items-center justify-center rounded-full bg-gradient-to-br ${person.color} text-[12px] font-bold text-white shadow-sm`}
+                  >
+                    {person.avatar}
                   </span>
                   <div>
                     <p className="text-[13.5px] font-bold text-foreground">

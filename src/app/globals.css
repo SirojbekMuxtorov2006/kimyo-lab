@@ -20,7 +20,7 @@
   --fuchsia: #c026d3;
   --emerald: #10b981;
   --amber: #f59e0b;
-  --brand-gradient: linear-gradient(115deg, #7c3aed 0%, #2563eb 48%, #06b6d4 100%);
+  --brand-gradient: linear-gradient(115deg, #0284c7 0%, #2563eb 45%, #10b981 100%);
 
   /* Semantic tokens — light */
   --background: #f8fafc;
@@ -329,7 +329,7 @@
     inset: -2px;
     z-index: -1;
     border-radius: inherit;
-    background: conic-gradient(from 180deg, #7c3aed, #2563eb, #06b6d4, #c026d3, #7c3aed);
+    background: conic-gradient(from 180deg, #0ea5e9, #2563eb, #10b981, #06b6d4, #0ea5e9);
     filter: blur(0.5px);
     opacity: 0.85;
   }
@@ -339,7 +339,7 @@
     inset: 6% 4% -6%;
     z-index: -2;
     border-radius: inherit;
-    background: conic-gradient(from 180deg, #7c3aed, #2563eb, #06b6d4, #c026d3, #7c3aed);
+    background: conic-gradient(from 180deg, #0ea5e9, #2563eb, #10b981, #06b6d4, #0ea5e9);
     filter: blur(70px);
     opacity: 0.45;
   }

@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { BotIcon } from "lucide-react";
 import { PageHero } from "@/components/shared/page-hero";
-import { AiPreviewSection } from "@/components/marketing/ai-preview-section";
+import { InteractiveAiTutor } from "@/components/ai-tutor/interactive-ai-tutor";
 import { StudentsSection } from "@/components/marketing/students-section";
 import { getPageMetadata } from "@/lib/metadata";
 
@@ -21,7 +21,9 @@ export default async function AiTutorPage() {
         icon={BotIcon}
         inverted
       />
-      <AiPreviewSection />
+      <div className="container-page py-10">
+        <InteractiveAiTutor />
+      </div>
       <StudentsSection />
     </>
   );

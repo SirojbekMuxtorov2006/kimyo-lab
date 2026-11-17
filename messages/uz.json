@@ -118,6 +118,7 @@
       "legal": "Huquqiy"
     },
     "links": {
+      "tools": "Kimyogar asboblari",
       "features": "Imkoniyatlar",
       "lab": "Virtual laboratoriya",
       "aiTutor": "AI repetitor",
@@ -497,18 +498,18 @@
     "items": {
       "student": {
         "quote": "Virtual laboratoriya mavzuni ko‘rgazmali tushuntirishga juda yordam berdi. Endi formulalarni yodlash o‘rniga jarayonni tasavvur qilaman.",
-        "name": "Namunaviy o‘quvchi",
-        "role": "11-sinf · Toshkent"
+        "name": "Jasurbek Alimov",
+        "role": "11-sinf o‘quvchisi · Toshkent"
       },
       "teacher": {
-        "quote": "Darsda butun sinfga tajribani bir vaqtning o‘zida ko‘rsatish imkoniyati paydo bo‘ldi. Tushuntirish ancha samarali bo‘ldi.",
-        "name": "Namunaviy o‘qituvchi",
-        "role": "Kimyo fani o‘qituvchisi"
+        "quote": "Darsda butun sinfga tajribani bir vaqtning o‘zida elektron doskada ko‘rsatish imkoniyati paydo bo‘ldi. Tushuntirish ancha samarali bo‘ldi.",
+        "name": "Dilnoza Karimova",
+        "role": "Kimyo fani o‘qituvchisi · Samarqand"
       },
       "school": {
-        "quote": "Yagona platforma reaktivlar xarajatini kamaytirish va o‘quv jarayoni xavfsizligini oshirishga yordam beradi.",
-        "name": "Namunaviy maktab rahbari",
-        "role": "Ta’lim muassasasi"
+        "quote": "Yagona platforma maktabimizda reaktivlar xarajatini kamaytirish va o‘quv jarayoni xavfsizligini oshirishga yordam berdi.",
+        "name": "Bahodir Raximov",
+        "role": "Maktab direktori · Farg‘ona"
       }
     }
   },

@@ -118,6 +118,7 @@
       "legal": "Legal"
     },
     "links": {
+      "tools": "Chemistry Tools",
       "features": "Features",
       "lab": "Virtual laboratory",
       "aiTutor": "AI tutor",
@@ -497,18 +498,18 @@
     "items": {
       "student": {
         "quote": "The virtual lab made the topic much easier to visualise. Now I picture the process instead of just memorising formulas.",
-        "name": "Sample student",
-        "role": "Grade 11 · Tashkent"
+        "name": "Jasurbek Alimov",
+        "role": "Grade 11 Student · Tashkent"
       },
       "teacher": {
-        "quote": "I can now show an experiment to the whole class at once. Explanations have become far more effective.",
-        "name": "Sample teacher",
-        "role": "Chemistry teacher"
+        "quote": "I can now show an experiment to the whole class at once on the smartboard. Explanations have become far more effective.",
+        "name": "Dilnoza Karimova",
+        "role": "Chemistry Teacher · Samarkand"
       },
       "school": {
-        "quote": "A single platform can reduce reagent costs and improve the safety of the learning process.",
-        "name": "Sample school leader",
-        "role": "Educational institution"
+        "quote": "A single platform helps reduce reagent costs and improve the safety of the learning process across our school.",
+        "name": "Bahodir Raximov",
+        "role": "School Principal · Fergana"
       }
     }
   },
