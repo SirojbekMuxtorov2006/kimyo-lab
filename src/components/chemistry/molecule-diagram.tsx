@@ -2,11 +2,10 @@
 
 import * as React from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { atomAppearance, molecules, type MoleculeId } from "@/data/molecules";
+import { atomAppearance, moleculeRadius, molecules, type MoleculeId } from "@/data/molecules";
 import { cn } from "@/lib/utils";
 
 const ORIGIN = { x: 110, y: 78 };
-const SCALE = 62;
 
 interface MoleculeDiagramProps {
   moleculeId: MoleculeId;
@@ -18,6 +17,8 @@ export function MoleculeDiagram({ moleculeId, className }: MoleculeDiagramProps)
   const prefersReduced = useReducedMotion();
   const definition = molecules[moleculeId];
 
+  // Fit the molecule's projection into the 220×156 view box.
+  const SCALE = Math.min(62, 60 / moleculeRadius(moleculeId));
   const nodes = definition.atoms.map((atom) => {
     const [x, y] = atom.position;
     return {
@@ -54,7 +55,22 @@ export function MoleculeDiagram({ moleculeId, className }: MoleculeDiagramProps)
         const lineOffsetY = (-unitX * offset) / 2;
         return (
           <g key={`bond-${index}`}>
-            {bond.order === 2 ? (
+            {bond.order === 3 ? (
+              <React.Fragment>
+                {[-1.6, 0, 1.6].map((k) => (
+                  <line
+                    key={k}
+                    x1={bond.a.cx + lineOffsetX * k}
+                    y1={bond.a.cy + lineOffsetY * k}
+                    x2={bond.b.cx + lineOffsetX * k}
+                    y2={bond.b.cy + lineOffsetY * k}
+                    stroke="#94a3b8"
+                    strokeWidth={3}
+                    strokeLinecap="round"
+                  />
+                ))}
+              </React.Fragment>
+            ) : bond.order === 2 ? (
               <React.Fragment>
                 <line
                   x1={bond.a.cx + lineOffsetX}
@@ -94,7 +110,7 @@ export function MoleculeDiagram({ moleculeId, className }: MoleculeDiagramProps)
           <circle
             cx={node.cx}
             cy={node.cy}
-            r={atomAppearance[node.element].radius * 13}
+            r={atomAppearance[node.element].radius * SCALE * 0.21}
             fill={atomAppearance[node.element].color}
             stroke="rgba(15,23,42,0.16)"
             strokeWidth={1}
@@ -103,9 +119,9 @@ export function MoleculeDiagram({ moleculeId, className }: MoleculeDiagramProps)
             x={node.cx}
             y={node.cy + 4}
             textAnchor="middle"
-            fontSize="11"
             fontWeight="700"
             fill={node.element === "C" ? "#f8fafc" : "#0f172a"}
+            fontSize={SCALE < 40 ? 8 : 11}
           >
             {node.element}
           </text>

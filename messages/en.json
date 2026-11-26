@@ -82,7 +82,8 @@
     "aiTutor": "AI tutor",
     "schools": "For schools",
     "mobileTitle": "Navigation",
-    "mobileDescription": "Platform sections and quick links"
+    "mobileDescription": "Platform sections and quick links",
+    "quizzes": "Quizzes"
   },
   "Actions": {
     "tryLab": "Try the laboratory",
@@ -132,7 +133,8 @@
       "faq": "FAQ",
       "pricing": "Pricing",
       "privacy": "Privacy policy",
-      "terms": "Terms of use"
+      "terms": "Terms of use",
+      "quizzes": "Chemistry quizzes"
     },
     "newsletter": {
       "title": "Stay in the loop",
@@ -312,7 +314,8 @@
       "atoms": "Atom count",
       "geometry": "Geometry",
       "verified": "Reviewed structure",
-      "structure": "About the structure"
+      "structure": "About the structure",
+      "bonds": "Bond count"
     },
     "data": {
       "water": {
@@ -344,7 +347,12 @@
       "fullscreen": "Fullscreen",
       "fallback": "WebGL is unavailable on your device. Showing the 2D view."
     },
-    "cta": "Open the molecule gallery"
+    "cta": "Open the molecule gallery",
+    "groups": {
+      "inorganic": "Inorganic",
+      "organic": "Organic"
+    },
+    "pick": "Choose a molecule"
   },
   "Periodic": {
     "eyebrow": "Periodic table",
@@ -361,7 +369,9 @@
       "metalloid": "Metalloids",
       "nonmetal": "Nonmetals",
       "halogen": "Halogens",
-      "noble": "Noble gases"
+      "noble": "Noble gases",
+      "lanthanide": "Lanthanides",
+      "actinide": "Actinides"
     },
     "detail": {
       "atomicNumber": "Atomic number",
@@ -372,11 +382,26 @@
       "group": "Group",
       "period": "Period",
       "configuration": "Electron configuration",
-      "summary": "{name} is an element in the {category} category. Atomic number {number}, atomic mass {mass} u."
+      "summary": "{name} is an element in the {category} category. Atomic number {number}, atomic mass {mass} u.",
+      "block": "Block",
+      "shells": "Electron shells",
+      "state": "State (25 °C)",
+      "fBlock": "f-block",
+      "radioactive": "Radioactive",
+      "electrons": "Electrons"
     },
     "hint": "Click an element card to open detailed information.",
-    "dataNote": "Data is based on a reviewed IUPAC subset. The full table will be completed from backend data in Phase 2.",
-    "cta": "Full periodic table"
+    "dataNote": "Atomic masses follow IUPAC; a number in brackets is the mass number of the most stable isotope.",
+    "cta": "Full periodic table",
+    "states": {
+      "solid": "Solid",
+      "liquid": "Liquid",
+      "gas": "Gas",
+      "unknown": "Unknown"
+    },
+    "count": "Showing {count} elements",
+    "clearFilter": "Clear filter",
+    "legendHint": "Click a category to show only its elements."
   },
   "HowItWorks": {
     "eyebrow": "How it works",
@@ -1013,7 +1038,9 @@
       "reactions": "Reactions performed",
       "attempts": "Experiment attempts",
       "completed": "Successful experiments",
-      "avgScore": "Average score"
+      "avgScore": "Average score",
+      "quizzes": "Quizzes taken",
+      "quizAvg": "Quiz average"
     },
     "results": "Recent lab results",
     "noResults": "No results yet. Run an experiment in the lab and press “Check result”.",
@@ -1051,6 +1078,9 @@
     "subscribers": "Subscribers",
     "labAttempts": "Experiments",
     "noMessages": "No messages.",
-    "experiment": "Experiment"
+    "experiment": "Experiment",
+    "quizResults": "Recent quiz results",
+    "noQuizResults": "No quizzes taken yet.",
+    "openQuizzes": "Open quizzes"
   }
 }

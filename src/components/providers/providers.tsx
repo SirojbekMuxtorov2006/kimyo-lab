@@ -25,7 +25,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
       <ThemeProvider
         attribute="class"
         defaultTheme="light"
-        forcedTheme="light"
+        enableSystem
         disableTransitionOnChange
         storageKey="molarya-theme"
       >

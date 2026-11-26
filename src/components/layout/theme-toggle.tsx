@@ -24,18 +24,18 @@ export function ThemeToggle({ className }: { className?: string }) {
       aria-label={`${t("A11y.toggleTheme")}: ${label}`}
       onClick={() => setTheme(isDark ? "light" : "dark")}
       className={cn(
-        "inline-flex size-10 items-center justify-center rounded-full border border-border/70 bg-card/80 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
+        "inline-flex size-8 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-slate-100 transition-colors hover:bg-white/20 hover:text-[#20D7F5]",
         className
       )}
     >
       {mounted ? (
         isDark ? (
-          <MoonIcon className="size-[18px]" aria-hidden="true" />
+          <SunIcon className="size-4 text-amber-300" aria-hidden="true" />
         ) : (
-          <SunIcon className="size-[18px]" aria-hidden="true" />
+          <MoonIcon className="size-4 text-cyan-200" aria-hidden="true" />
         )
       ) : (
-        <span className="size-[18px] rounded-full bg-muted" aria-hidden="true" />
+        <span className="size-4 rounded-full bg-white/20" aria-hidden="true" />
       )}
     </button>
   );

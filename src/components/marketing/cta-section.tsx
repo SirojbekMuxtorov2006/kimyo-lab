@@ -4,8 +4,8 @@ import { Link } from "@/i18n/navigation";
 
 export function CtaSection() {
   return (
-    <section className="bg-white px-4 py-14 sm:px-6 lg:py-20">
-      <div className="night-lab relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] px-6 py-14 text-white shadow-[0_40px_80px_-40px_rgba(124,58,237,0.7)] sm:px-12 lg:py-20">
+    <section className="bg-background px-4 py-14 sm:px-6 lg:py-20">
+      <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-br from-[#071638] via-[#0B1F4D] to-[#1E1B5E] px-6 py-14 text-white shadow-[0_40px_80px_-40px_rgba(113,60,244,0.65)] sm:px-12 lg:py-20">
         <div className="pointer-events-none absolute inset-0 bg-grid-dark" aria-hidden="true" />
         <div className="pointer-events-none absolute -right-16 -top-16 size-72 rounded-full border border-white/10" aria-hidden="true" />
         <div className="pointer-events-none absolute -right-4 -top-4 size-48 rounded-full border border-dashed border-white/15 animate-orbit" aria-hidden="true" />

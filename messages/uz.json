@@ -82,7 +82,8 @@
     "aiTutor": "AI repetitor",
     "schools": "Maktablar",
     "mobileTitle": "Navigatsiya",
-    "mobileDescription": "Platforma bo‘limlari va tezkor havolalar"
+    "mobileDescription": "Platforma bo‘limlari va tezkor havolalar",
+    "quizzes": "Testlar"
   },
   "Actions": {
     "tryLab": "Laboratoriyani sinab ko‘rish",
@@ -132,7 +133,8 @@
       "faq": "Savol-javob",
       "pricing": "Narxlar",
       "privacy": "Maxfiylik siyosati",
-      "terms": "Foydalanish shartlari"
+      "terms": "Foydalanish shartlari",
+      "quizzes": "Kimyo testlari"
     },
     "newsletter": {
       "title": "Yangiliklardan xabardor bo‘ling",
@@ -312,7 +314,8 @@
       "atoms": "Atomlar soni",
       "geometry": "Geometriya",
       "verified": "Tekshirilgan tuzilma",
-      "structure": "Tuzilish haqida"
+      "structure": "Tuzilish haqida",
+      "bonds": "Bog‘lar soni"
     },
     "data": {
       "water": {
@@ -344,7 +347,12 @@
       "fullscreen": "To‘liq ekran",
       "fallback": "Qurilmangizda WebGL mavjud emas. 2D ko‘rinish ko‘rsatilmoqda."
     },
-    "cta": "Molekula galereyasini ochish"
+    "cta": "Molekula galereyasini ochish",
+    "groups": {
+      "inorganic": "Noorganik",
+      "organic": "Organik"
+    },
+    "pick": "Molekulani tanlang"
   },
   "Periodic": {
     "eyebrow": "Davriy jadval",
@@ -361,7 +369,9 @@
       "metalloid": "Yarim metallar",
       "nonmetal": "Nometallar",
       "halogen": "Galogenlar",
-      "noble": "Olijanob gazlar"
+      "noble": "Olijanob gazlar",
+      "lanthanide": "Lantanoidlar",
+      "actinide": "Aktinoidlar"
     },
     "detail": {
       "atomicNumber": "Atom raqami",
@@ -372,11 +382,26 @@
       "group": "Guruh",
       "period": "Davr",
       "configuration": "Elektron konfiguratsiyasi",
-      "summary": "{name} — {category} toifasiga kiruvchi element. Atom raqami {number}, atom massasi {mass} a.m.u."
+      "summary": "{name} — {category} toifasiga kiruvchi element. Atom raqami {number}, atom massasi {mass} a.m.u.",
+      "block": "Blok",
+      "shells": "Elektron qobiqlari",
+      "state": "Holati (25 °C)",
+      "fBlock": "f-blok",
+      "radioactive": "Radioaktiv",
+      "electrons": "Elektronlar"
     },
     "hint": "Element kartasini bosing — batafsil ma’lumot ochiladi.",
-    "dataNote": "Ma’lumotlar IUPAC qiymatlariga asoslangan namunaviy to‘plamdan olingan. To‘liq jadval Phase 2 da backend ma’lumotlari bilan to‘ldiriladi.",
-    "cta": "To‘liq davriy jadval"
+    "dataNote": "Atom massalari IUPAC qiymatlari bo‘yicha; qavs ichidagi son — eng barqaror izotopning massa soni.",
+    "cta": "To‘liq davriy jadval",
+    "states": {
+      "solid": "Qattiq",
+      "liquid": "Suyuq",
+      "gas": "Gaz",
+      "unknown": "Noma’lum"
+    },
+    "count": "{count} ta element ko‘rsatilmoqda",
+    "clearFilter": "Filtrni tozalash",
+    "legendHint": "Toifani bosing — jadvalda faqat o‘sha elementlar qoladi."
   },
   "HowItWorks": {
     "eyebrow": "Qanday ishlaydi",
@@ -1013,7 +1038,9 @@
       "reactions": "Bajarilgan reaksiyalar",
       "attempts": "Tajriba urinishlari",
       "completed": "Muvaffaqiyatli tajribalar",
-      "avgScore": "O‘rtacha baho"
+      "avgScore": "O‘rtacha baho",
+      "quizzes": "Topshirilgan testlar",
+      "quizAvg": "Testlar o‘rtachasi"
     },
     "results": "So‘nggi tajriba natijalari",
     "noResults": "Hali natija yo‘q. Laboratoriyada tajriba o‘tkazing va “Natijani tekshirish” tugmasini bosing.",
@@ -1051,6 +1078,9 @@
     "subscribers": "Obunachilar",
     "labAttempts": "Tajribalar",
     "noMessages": "Xabarlar yo‘q.",
-    "experiment": "Tajriba"
+    "experiment": "Tajriba",
+    "quizResults": "So‘nggi test natijalari",
+    "noQuizResults": "Hali test topshirilmagan.",
+    "openQuizzes": "Testlarni ochish"
   }
 }

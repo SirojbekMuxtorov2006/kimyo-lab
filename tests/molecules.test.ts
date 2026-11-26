@@ -22,7 +22,7 @@ describe("Molecular Structures Dataset", () => {
       for (const bond of mol.bonds) {
         expect(bond.a).toBeLessThan(mol.atoms.length);
         expect(bond.b).toBeLessThan(mol.atoms.length);
-        expect([1, 2]).toContain(bond.order);
+        expect([1, 2, 3]).toContain(bond.order);
       }
     }
   });

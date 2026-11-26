@@ -23,6 +23,7 @@ export type PublicNavItem = {
     | "howItWorks"
     | "technology"
     | "tools"
+    | "quizzes"
     | "schoolTrial"
     | "laboratory"
     | "courses"
@@ -35,6 +36,7 @@ export type FooterLink = {
   labelKey:
     | "features"
     | "tools"
+    | "quizzes"
     | "lab"
     | "aiTutor"
     | "periodicTable"
@@ -53,6 +55,7 @@ export type FooterLink = {
 
 export const publicNavigation: PublicNavItem[] = [
   { labelKey: "tools", href: "/tools" },
+  { labelKey: "quizzes", href: "/quizzes" },
   { labelKey: "features", href: "/#imkoniyatlar" },
   { labelKey: "forWhom", href: "/#kimlar-uchun" },
   { labelKey: "experiments", href: "/#tajribalar" },
@@ -67,6 +70,7 @@ export const footerColumns: { titleKey: "platform" | "resources" | "company" | "
     titleKey: "platform",
     links: [
       { labelKey: "tools", href: "/tools" },
+      { labelKey: "quizzes", href: "/quizzes" },
       { labelKey: "features", href: "/features" },
       { labelKey: "lab", href: "/virtual-lab" },
       { labelKey: "aiTutor", href: "/ai-tutor" },

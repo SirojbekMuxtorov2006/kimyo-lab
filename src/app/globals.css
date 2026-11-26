@@ -9,34 +9,34 @@
   --font-manrope: "Manrope", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-jetbrains: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
 
-  /* Brand */
-  --navy: #101d35;
-  --navy-soft: #172a4a;
+  /* Brand — KIMYO-LAB Futuristic Palette */
+  --navy: #071638;
+  --navy-soft: #091a40;
   --blue: #2563eb;
-  --blue-deep: #1d4ed8;
-  --cyan: #06b6d4;
+  --blue-deep: #168bff;
+  --cyan: #20d7f5;
   --cyan-soft: #67e8f9;
-  --violet: #7c3aed;
+  --violet: #713cf4;
   --fuchsia: #c026d3;
   --emerald: #10b981;
   --amber: #f59e0b;
-  --brand-gradient: linear-gradient(115deg, #0284c7 0%, #2563eb 45%, #10b981 100%);
+  --brand-gradient: linear-gradient(115deg, #2563eb 0%, #713cf4 55%, #20d7f5 100%);
 
   /* Semantic tokens — light */
-  --background: #f8fafc;
-  --foreground: #172033;
+  --background: #f4f6ff;
+  --foreground: #101b3c;
   --card: #ffffff;
-  --card-foreground: #172033;
+  --card-foreground: #101b3c;
   --popover: #ffffff;
-  --popover-foreground: #172033;
+  --popover-foreground: #101b3c;
   --primary: #2563eb;
   --primary-foreground: #ffffff;
-  --secondary: #eef4ff;
-  --secondary-foreground: #101d35;
-  --muted: #f1f5f9;
-  --muted-foreground: #64748b;
-  --accent: #06b6d4;
-  --accent-foreground: #062a33;
+  --secondary: #eef2ff;
+  --secondary-foreground: #101b3c;
+  --muted: #eef2ff;
+  --muted-foreground: #687694;
+  --accent: #20d7f5;
+  --accent-foreground: #071638;
   --destructive: #dc2626;
   --destructive-foreground: #ffffff;
   --success: #059669;

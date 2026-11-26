@@ -10,7 +10,7 @@ export interface Substance {
   id: string;
   formula: string;
   name: string;
-  category: "Kislotalar" | "Asoslar" | "Tuzlar" | "Indikatorlar" | "Metallar" | "Suv" | "Mahsulot";
+  category: "Kislotalar" | "Asoslar" | "Tuzlar" | "Indikatorlar" | "Metallar" | "Oksidlar" | "Suv" | "Mahsulot";
   state: SubstanceState;
   /** Colour in solution, or the colour of the solid. Undefined means colourless. */
   color?: string;
@@ -45,6 +45,8 @@ export const substances: Record<string, Substance> = {
   PbNO32: { id: "PbNO32", formula: "Pb(NO₃)₂", name: "Qo‘rg‘oshin(II) nitrat", category: "Tuzlar", state: "aq" },
   FeCl3: { id: "FeCl3", formula: "FeCl₃", name: "Temir(III) xlorid", category: "Tuzlar", state: "aq", color: "#d97706" },
   NaHCO3: { id: "NaHCO3", formula: "NaHCO₃", name: "Natriy gidrokarbonat", category: "Tuzlar", state: "aq" },
+  H2O2: { id: "H2O2", formula: "H₂O₂", name: "Vodorod peroksid (3%)", category: "Oksidlar", state: "aq" },
+  MnO2: { id: "MnO2", formula: "MnO₂", name: "Marganes(IV) oksid", category: "Oksidlar", state: "s", color: "#1c1917" },
 
   H2O: { id: "H2O", formula: "H₂O", name: "Distillangan suv", category: "Suv", state: "l" },
   NaNO3: { id: "NaNO3", formula: "NaNO₃", name: "Natriy nitrat", category: "Mahsulot", state: "aq" },
@@ -70,6 +72,9 @@ export const substances: Record<string, Substance> = {
   FeOH3: { id: "FeOH3", formula: "Fe(OH)₃", name: "Temir(III) gidroksid", category: "Mahsulot", state: "s", color: "#92400e" },
   CO2: { id: "CO2", formula: "CO₂", name: "Karbonat angidrid", category: "Mahsulot", state: "g" },
   H2: { id: "H2", formula: "H₂", name: "Vodorod", category: "Mahsulot", state: "g" },
+  O2: { id: "O2", formula: "O₂", name: "Kislorod", category: "Mahsulot", state: "g" },
+  MgSO4: { id: "MgSO4", formula: "MgSO₄", name: "Magniy sulfat", category: "Mahsulot", state: "aq" },
+  Fe2O3: { id: "Fe2O3", formula: "Fe₂O₃", name: "Temir(III) oksid", category: "Mahsulot", state: "s", color: "#9a3412" },
 };
 
 /** Reagents on the shelf, in display order. */
@@ -78,6 +83,7 @@ export const shelf = [
   "AgNO3", "CuSO4", "BaCl2", "Na2CO3",
   "CaCO3", "Zn", "KI", "Phph",
   "PbNO32", "FeCl3", "NaHCO3", "Mg", "Fe", "H2O",
+  "H2O2", "MnO2",
 ];
 
 export const reactions: Reaction[] = [
@@ -290,6 +296,89 @@ export const reactions: Reaction[] = [
     observation: "Eritma ko‘piklanadi, rangsiz gaz ajraladi.",
     explanation: "Ichimlik sodasi kislotani neytrallaydi va karbonat angidrid ajratadi.",
   },
+  {
+    id: "magnesium-h2so4",
+    reactants: ["Mg", "H2SO4"],
+    products: ["MgSO4", "H2"],
+    equation: "Mg + H₂SO₄ → MgSO₄ + H₂↑",
+    type: "O‘rin olish",
+    observation: "Magniy lentasi tez eriydi, ko‘p gaz pufakchalari ajraladi, probirka isiydi.",
+    explanation: "Magniy faol metall: suyultirilgan sulfat kislotadan vodorodni siqib chiqaradi.",
+  },
+  {
+    id: "iron-h2so4",
+    reactants: ["Fe", "H2SO4"],
+    products: ["FeSO4", "H2"],
+    equation: "Fe + H₂SO₄ → FeSO₄ + H₂↑",
+    type: "O‘rin olish",
+    observation: "Temir yuzasida sekin pufakchalar chiqadi, eritma och yashil tusga kiradi.",
+    explanation: "Temir suyultirilgan kislota bilan temir(II) sulfat hosil qiladi va vodorod ajraladi.",
+  },
+  {
+    id: "magnesium-copper",
+    reactants: ["Mg", "CuSO4"],
+    products: ["MgSO4", "Cu"],
+    equation: "Mg + CuSO₄ → MgSO₄ + Cu",
+    type: "O‘rin olish",
+    observation: "Magniy yuzasini qizg‘ish mis qoplaydi, eritmaning ko‘k rangi yo‘qoladi.",
+    explanation: "Magniy faollik qatorida misdan ancha oldin turadi va uni tuzidan siqib chiqaradi.",
+  },
+  {
+    id: "calcium-carbonate",
+    reactants: ["CaCl2", "Na2CO3"],
+    products: ["CaCO3", "NaCl"],
+    equation: "CaCl₂ + Na₂CO₃ → CaCO₃↓ + 2NaCl",
+    type: "Almashinish (cho‘kma)",
+    observation: "Oq loyqa cho‘kma hosil bo‘ladi.",
+    explanation: "Ca²⁺ va CO₃²⁻ ionlari erimaydigan kalsiy karbonatni (bo‘r) hosil qiladi.",
+  },
+  {
+    id: "barium-sulfate-sodium",
+    reactants: ["BaCl2", "Na2SO4"],
+    products: ["BaSO4", "NaCl"],
+    equation: "BaCl₂ + Na₂SO₄ → BaSO₄↓ + 2NaCl",
+    type: "Almashinish (cho‘kma)",
+    observation: "Oq kristall cho‘kma tushadi.",
+    explanation: "Har qanday eruvchan sulfat bariy ionlari bilan BaSO₄ cho‘kmasini beradi.",
+  },
+  {
+    id: "copper-hydroxide-acid",
+    reactants: ["CuOH2", "HCl"],
+    products: ["CuCl2", "H2O"],
+    equation: "Cu(OH)₂ + 2HCl → CuCl₂ + 2H₂O",
+    type: "Neytrallanish",
+    observation: "Havorang cho‘kma eriydi, eritma yashil-havorang tusga kiradi.",
+    explanation: "Erimaydigan asos kislota bilan neytrallanib, eruvchan tuz va suv hosil qiladi.",
+  },
+  {
+    id: "iron-oxide",
+    reactants: ["FeOH3"],
+    products: ["Fe2O3", "H2O"],
+    equation: "2Fe(OH)₃ →(t°) Fe₂O₃ + 3H₂O",
+    type: "Parchalanish (qizdirish)",
+    observation: "Qizdirilganda qo‘ng‘ir cho‘kma qizg‘ish-jigarrang kukunga aylanadi.",
+    explanation: "Temir(III) gidroksid qizdirilganda temir(III) oksid (zang tarkibidagi modda) va suvga parchalanadi.",
+    requiresHeat: true,
+  },
+  {
+    id: "bicarbonate-decomposition",
+    reactants: ["NaHCO3"],
+    products: ["Na2CO3", "H2O", "CO2"],
+    equation: "2NaHCO₃ →(t°) Na₂CO₃ + H₂O + CO₂↑",
+    type: "Parchalanish (qizdirish)",
+    observation: "Gaz ajraladi; fenolftalein bo‘lsa, eritma pushti rangga kiradi.",
+    explanation: "Qizdirilganda gidrokarbonat kuchliroq ishqoriy muhit beruvchi karbonatga aylanadi — shuning uchun soda xamirni ko‘pchitadi.",
+    requiresHeat: true,
+  },
+  {
+    id: "peroxide-decomposition",
+    reactants: ["H2O2", "MnO2"],
+    products: ["H2O", "MnO2", "O2"],
+    equation: "2H₂O₂ →(MnO₂) 2H₂O + O₂↑",
+    type: "Parchalanish (katalitik)",
+    observation: "Qora kukun atrofida jadal ko‘pik va pufakchalar paydo bo‘ladi; cho‘g‘langan cho‘p alangalanadi.",
+    explanation: "MnO₂ katalizator: reaksiyani tezlashtiradi, lekin o‘zi sarflanmaydi. Ajralgan gaz — kislorod.",
+  },
 ];
 
 export interface ReactionRun {
@@ -342,6 +431,7 @@ export function estimatePh(contents: string[]): number | null {
   if (has("HCl", "H2SO4", "HNO3")) return 1;
   if (has("NaOH")) return 13;
   if (has("Na2CO3")) return 11;
+  if (has("H2O2")) return 6;
   if (has("NaHCO3")) return 8.3;
   if (has("FeCl3")) return 2.5;
   if (has("CuSO4", "CuCl2", "ZnCl2", "ZnSO4", "FeCl2", "FeSO4")) return 5;
@@ -464,6 +554,104 @@ export const scenarios: Scenario[] = [
     ],
   },
   {
+    id: "hydrogen",
+    title: "Vodorod olish",
+    tag: "o‘rin olish",
+    goal: "Rux va xlorid kislotadan vodorod ajratib olish.",
+    equation: "Zn(s) + 2HCl(aq) → ZnCl₂(aq) + H₂(g)",
+    reagents: ["Zn", "HCl"],
+    vessel: "flask",
+    heat: false,
+    targets: ["zinc-hcl"],
+    instructions: [
+      "Konussimon kolbani qo‘ying.",
+      "Rux donachalarini shpatel bilan soling.",
+      "Xlorid kislotani pipetka bilan qo‘shing va reaksiyani boshlang.",
+      "Pufakchalar — vodorod. Uni olovdan uzoq tuting: havo bilan aralashmasi portlaydi.",
+    ],
+  },
+  {
+    id: "metal-activity",
+    title: "Metallarning faollik qatori",
+    tag: "o‘rin olish",
+    goal: "Temir misni tuzidan siqib chiqarishini ko‘rish.",
+    equation: "Fe(s) + CuSO₄(aq) → FeSO₄(aq) + Cu(s)",
+    reagents: ["CuSO4", "Fe"],
+    vessel: "beaker",
+    heat: false,
+    targets: ["iron-copper"],
+    instructions: [
+      "Kimyoviy stakanga CuSO₄ eritmasini quying — eritma ko‘k.",
+      "Temir qipiqlarini qo‘shing va reaksiyani boshlang.",
+      "Temirni qizg‘ish mis qoplaydi: temir misdan faolroq.",
+    ],
+  },
+  {
+    id: "iron-hydroxide",
+    title: "Temir(III) gidroksid va uni qizdirish",
+    tag: "cho‘kma + parchalanish",
+    goal: "Qo‘ng‘ir Fe(OH)₃ cho‘kmasini olish va qizdirib Fe₂O₃ ga aylantirish.",
+    equation: "2Fe(OH)₃(s) →(t°) Fe₂O₃(s) + 3H₂O(l)",
+    reagents: ["FeCl3", "NaOH"],
+    vessel: "tube",
+    heat: true,
+    targets: ["iron-hydroxide", "iron-oxide"],
+    instructions: [
+      "Probirkaga FeCl₃ va NaOH eritmalarini qo‘shing.",
+      "Reaksiyani boshlang — qo‘ng‘ir cho‘kma tushadi.",
+      "Qizdirgichni yoqing va reaksiyani yana boshlang.",
+      "Cho‘kma qizg‘ish-jigarrang Fe₂O₃ ga aylanadi.",
+    ],
+  },
+  {
+    id: "sulfate-test",
+    title: "Sulfat ioniga sifat reaksiyasi",
+    tag: "cho‘kma",
+    goal: "Bariy xlorid yordamida sulfat ionini aniqlash.",
+    equation: "BaCl₂(aq) + H₂SO₄(aq) → BaSO₄(s) + 2HCl(aq)",
+    reagents: ["H2SO4", "BaCl2"],
+    vessel: "tube",
+    heat: false,
+    targets: ["barium-sulfate"],
+    instructions: [
+      "Probirkaga sulfat kislota quying.",
+      "BaCl₂ eritmasini tomizing va reaksiyani boshlang.",
+      "Kislotada erimaydigan oq cho‘kma — sulfat ioni borligining belgisi.",
+    ],
+  },
+  {
+    id: "oxygen",
+    title: "Kislorod olish (katalizator)",
+    tag: "katalitik parchalanish",
+    goal: "MnO₂ katalizatori yordamida vodorod peroksiddan kislorod olish.",
+    equation: "2H₂O₂(aq) →(MnO₂) 2H₂O(l) + O₂(g)",
+    reagents: ["H2O2", "MnO2"],
+    vessel: "flask",
+    heat: false,
+    targets: ["peroxide-decomposition"],
+    instructions: [
+      "Konussimon kolbaga vodorod peroksid quying.",
+      "Bir oz MnO₂ kukunini shpatel bilan soling va reaksiyani boshlang.",
+      "Katalizator reaksiyadan keyin ham idishda qoladi — u sarflanmaydi.",
+    ],
+  },
+  {
+    id: "soda-heat",
+    title: "Ichimlik sodasini qizdirish",
+    tag: "parchalanish",
+    goal: "Qizdirilgan NaHCO₃ ishqoriyroq Na₂CO₃ ga aylanishini indikator bilan ko‘rish.",
+    equation: "2NaHCO₃(s) →(t°) Na₂CO₃(s) + H₂O(g) + CO₂(g)",
+    reagents: ["NaHCO3", "Phph"],
+    vessel: "tube",
+    heat: true,
+    targets: ["bicarbonate-decomposition"],
+    instructions: [
+      "Probirkaga NaHCO₃ va fenolftalein qo‘shing — rang deyarli o‘zgarmaydi.",
+      "Qizdirgichni yoqing, so‘ng reaksiyani boshlang.",
+      "Eritma pushti bo‘ladi: Na₂CO₃ kuchliroq ishqoriy muhit beradi.",
+    ],
+  },
+  {
     id: "free",
     title: "Erkin tajriba",
     tag: "erkin rejim",
@@ -501,7 +689,11 @@ export function scenarioSteps(scenario: Scenario): ScenarioStep[] {
   for (const id of scenario.reagents) {
     steps.push({ label: `${substances[id].formula} qo‘shing`, done: (s) => s.contents.includes(id) || firstDone(s) });
   }
-  if (scenario.heat) {
+  const heatFirst = reactions.find((r) => r.id === scenario.targets[0])?.requiresHeat;
+  if (scenario.heat && heatFirst) {
+    steps.push({ label: "Qizdirgichni yoqing", done: (s) => s.heated || allDone(s) });
+    steps.push({ label: "Reaksiyani boshlang", done: allDone });
+  } else if (scenario.heat) {
     steps.push({ label: "Reaksiyani boshlang", done: firstDone });
     steps.push({ label: "Qizdirgichni yoqing", done: (s) => s.heated || allDone(s) });
     steps.push({ label: "Qizdirib, reaksiyani yana boshlang", done: allDone });

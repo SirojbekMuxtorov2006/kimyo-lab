@@ -11,7 +11,7 @@ interface AuthCardProps {
   className?: string;
 }
 
-/** Shared shell for all auth screens (login, register, password flows). */
+/** Shared premium shell for all auth screens (login, register, password flows). */
 export function AuthCard({
   icon: Icon,
   title,
@@ -21,13 +21,18 @@ export function AuthCard({
   className,
 }: AuthCardProps) {
   return (
-    <Card className={cn("w-full max-w-md shadow-float", className)}>
-      <CardHeader>
-        <span className="inline-flex size-11 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+    <Card
+      className={cn(
+        "w-full max-w-md rounded-3xl border border-white/15 bg-card/95 shadow-[0_28px_80px_-20px_rgba(0,0,0,0.65)] backdrop-blur-xl",
+        className
+      )}
+    >
+      <CardHeader className="space-y-2 pb-4">
+        <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#2563EB] to-[#713CF4] text-white shadow-[0_8px_24px_-6px_rgba(113,60,244,0.75)]">
           <Icon className="size-5" aria-hidden="true" />
         </span>
-        <CardTitle className="text-xl">{title}</CardTitle>
-        <CardDescription>{description}</CardDescription>
+        <CardTitle className="text-2xl font-extrabold tracking-tight">{title}</CardTitle>
+        <CardDescription className="text-sm">{description}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-5">
         {children}

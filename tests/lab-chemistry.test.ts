@@ -108,11 +108,15 @@ describe("lab data integrity", () => {
 describe("every reaction can be performed", () => {
   for (const r of reactions) {
     it(r.id, () => {
-      // Reactants that are themselves products (e.g. Cu(OH)₂) are made first from shelf reagents.
-      const start = r.reactants.flatMap((id) =>
-        shelf.includes(id) ? [id] : reactions.find((other) => other.products.includes(id) && other.id !== r.id)!.reactants
-      );
-      const run = runReactions(start, Boolean(r.requiresHeat) || start.length !== r.reactants.length);
+      // Reactants that are themselves products (e.g. Cu(OH)₂) are made first, then the rest is added —
+      // the same order a student would follow at the bench.
+      let contents: string[] = [];
+      for (const id of r.reactants.filter((x) => !shelf.includes(x))) {
+        const maker = reactions.find((other) => other.products.includes(id) && other.id !== r.id && !other.requiresHeat)!;
+        contents = [...contents, ...runReactions(maker.reactants, false).contents];
+      }
+      contents = [...contents, ...r.reactants.filter((x) => shelf.includes(x))];
+      const run = runReactions(contents, Boolean(r.requiresHeat));
       expect(run.performed.map((p) => p.id)).toContain(r.id);
       for (const id of run.contents) expect(substances[id].state, `${id} is a gas left in the vessel`).not.toBe("g");
     });

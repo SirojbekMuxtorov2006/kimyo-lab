@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
-import { HeroShowcase } from "@/components/marketing/hero-showcase";
+import { KimyoLabHero } from "@/components/marketing/kimyolab-hero";
+import { StudentDashboardPreview } from "@/components/marketing/student-dashboard-preview";
 import { PlatformBento } from "@/components/marketing/platform-bento";
 import { SafeLabSection } from "@/components/marketing/safe-lab-section";
 import { StepProcessSection } from "@/components/marketing/step-process-section";
@@ -33,7 +34,8 @@ export default async function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      <HeroShowcase />
+      <KimyoLabHero />
+      <StudentDashboardPreview />
       <PlatformBento />
       <Reveal><SafeLabSection /></Reveal>
       <UzbekistanSection />

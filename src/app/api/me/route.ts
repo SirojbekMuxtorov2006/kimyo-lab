@@ -21,9 +21,11 @@ export const GET = handler(async () => {
          (SELECT COUNT(*) FROM lab_journal WHERE user_id = ?) AS reactions,
          (SELECT COUNT(*) FROM lab_results WHERE user_id = ?) AS attempts,
          (SELECT COUNT(*) FROM lab_results WHERE user_id = ? AND success = 1) AS completed,
-         (SELECT ROUND(AVG(score)) FROM lab_results WHERE user_id = ? AND score IS NOT NULL) AS avgScore`
+         (SELECT ROUND(AVG(score)) FROM lab_results WHERE user_id = ? AND score IS NOT NULL) AS avgScore,
+         (SELECT COUNT(*) FROM quiz_results WHERE user_id = ?) AS quizzes,
+         (SELECT ROUND(AVG(score)) FROM quiz_results WHERE user_id = ?) AS quizAvg`
     )
-    .get(user.id, user.id, user.id, user.id);
+    .get(user.id, user.id, user.id, user.id, user.id, user.id);
   return ok({ user: toPublicUser(user), stats }, { headers: { "Cache-Control": "no-store" } });
 });
 

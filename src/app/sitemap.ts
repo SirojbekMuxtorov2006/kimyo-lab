@@ -18,6 +18,7 @@ const publicPaths: SitemapEntry[] = [
   { path: "chemistry", priority: 0.8, changeFrequency: "monthly" },
   { path: "periodic-table", priority: 0.8, changeFrequency: "monthly" },
   { path: "molecules", priority: 0.8, changeFrequency: "monthly" },
+  { path: "quizzes", priority: 0.8, changeFrequency: "monthly" },
   { path: "ai-tutor", priority: 0.8, changeFrequency: "monthly" },
   { path: "courses", priority: 0.8, changeFrequency: "weekly" },
   ...sampleCourses.map((course) => ({

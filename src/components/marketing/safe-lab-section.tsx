@@ -1,95 +1,80 @@
-"use client";
+import { CheckCircle2, Flame, ShieldCheck, Sparkles, Zap } from "lucide-react";
+import { Link } from "@/i18n/navigation";
 
-import Image from "next/image";
-import { FlaskConical, ClipboardCheck, MonitorSmartphone } from "lucide-react";
+const POINTS = [
+  {
+    title: "100% Xavfsiz tajribalar",
+    desc: "Kuchli kislotalar, ishqorlar va qizdirish jarayonlari kuyish, portlash va zaharli gaz xavfisiz bajariladi.",
+    icon: ShieldCheck,
+    color: "from-emerald-500 to-cyan-500",
+  },
+  {
+    title: "Cheksiz qayta urinish",
+    desc: "Xato qilganda hech qanday shisha idish sinmaydi va qimmat reaktiv isrof bo‘lmaydi — bir bosishda qayta boshlang.",
+    icon: Zap,
+    color: "from-[#2563EB] to-[#713CF4]",
+  },
+  {
+    title: "Jonli kimyoviy vizualizatsiya",
+    desc: "Cho‘kma rangi, gaz pufakchalari, indikator o‘zgarishi va harorat ta’siri real reaksiya qonuniyatlariga asoslangan.",
+    icon: Flame,
+    color: "from-amber-500 to-rose-500",
+  },
+];
 
 export function SafeLabSection() {
   return (
-    <section id="imkoniyatlar" className="aurora-soft relative overflow-hidden py-14 lg:py-24">
-      {/* Decorative background arc on the right */}
-      <div className="pointer-events-none absolute -right-20 top-1/2 -translate-y-1/2 opacity-30">
-        <svg
-          className="h-[520px] w-[520px] text-violet-300"
-          viewBox="0 0 500 500"
-          fill="none"
-          aria-hidden="true"
-        >
-          <circle cx="250" cy="250" r="230" stroke="currentColor" strokeWidth="1" strokeDasharray="4 4" />
-          <circle cx="250" cy="250" r="170" stroke="currentColor" strokeWidth="1.5" />
-          <circle cx="250" cy="250" r="110" stroke="currentColor" strokeWidth="1" />
-        </svg>
-      </div>
-
-      <div className="container-page relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
-          {/* Left Column: Scientist Laboratory Image */}
-          <div className="lg:col-span-6 flex justify-center">
-            <div className="gradient-border w-full shadow-[0_30px_60px_-30px_rgba(124,58,237,0.45)]">
-            <div className="relative w-full overflow-hidden rounded-[calc(1.5rem-1px)] bg-slate-50">
-              <Image
-                src="/images/landing/scientist-uz.jpg"
-                alt="Xavfsiz muhitda kimyoni tushuning — O‘zbekiston laboratoriya tajribasi"
-                width={840}
-                height={500}
-                unoptimized
-                className="h-auto w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
-              />
-              <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[12px] font-semibold text-sky-700 shadow-sm backdrop-blur">
-                100% xavfsiz muhit
+    <section className="bg-background py-14 sm:py-20">
+      <div className="container-page">
+        <div className="relative overflow-hidden rounded-[2rem] border border-[#DCE3F6] bg-card p-6 shadow-[0_20px_60px_-28px_rgba(7,22,56,0.2)] dark:border-border sm:p-10 lg:p-12">
+          <div className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-[#20D7F5]/10 blur-3xl" aria-hidden="true" />
+          <div className="grid items-center gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                <ShieldCheck className="size-3.5" />
+                Xavfsiz Muhit
               </span>
+              <h2 className="mt-4 text-3xl font-black leading-tight tracking-tight text-foreground sm:text-4xl">
+                Xavfsiz muhitda{" "}
+                <span className="bg-gradient-to-r from-[#2563EB] to-[#713CF4] bg-clip-text text-transparent">
+                  kimyoni tushuning.
+                </span>
+              </h2>
+              <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
+                Ko‘plab maktablarda reaktivlar yetishmasligi yoki xavfsizlik sababli amaliy darslar faqat doskada o‘tiladi. Kimyo-Lab har bir o‘quvchiga shaxsiy xavfsiz laboratoriya beradi.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link
+                  href="/virtual-lab"
+                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#4F46E5] to-[#713CF4] px-5 py-3 text-sm font-bold text-white shadow-[0_10px_28px_-8px_rgba(113,60,244,0.75)] transition-all hover:brightness-110"
+                >
+                  <Sparkles className="size-4" />
+                  Laboratoriyani sinash →
+                </Link>
+              </div>
             </div>
-            </div>
-          </div>
 
-          {/* Right Column: Text & 3 Key Features */}
-          <div className="lg:col-span-6 max-w-xl">
-            <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl lg:text-[34px] leading-tight">
-              Xavfsiz muhitda <span className="text-brand-gradient">kimyoni tushuning.</span>
-            </h2>
-            <p className="mt-4 text-[15px] sm:text-base leading-relaxed text-slate-600">
-              Virtual muhitda kimyoviy reaksiyalarni o&lsquo;rganing: o&lsquo;zgarishlarni kuzating,
-              mahsulotlarni o&lsquo;rganing va ko&lsquo;rganingizni tenglama bilan bog&lsquo;lang.
-            </p>
-
-            <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-6 pt-2">
-              {/* Feature 1 */}
-              <div className="space-y-2">
-                <div className="flex size-10 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-fuchsia-500 text-white shadow-lg shadow-violet-500/20">
-                  <FlaskConical className="size-5" aria-hidden="true" />
-                </div>
-                <h3 className="text-sm sm:text-[15px] font-bold text-slate-900 leading-snug">
-                  Xavfsiz tajribalar
-                </h3>
-                <p className="text-xs text-slate-500 leading-normal">
-                  Xavfli reaktivlarsiz va xatarsiz
-                </p>
-              </div>
-
-              {/* Feature 2 */}
-              <div className="space-y-2">
-                <div className="flex size-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white shadow-lg shadow-violet-500/20">
-                  <ClipboardCheck className="size-5" aria-hidden="true" />
-                </div>
-                <h3 className="text-sm sm:text-[15px] font-bold text-slate-900 leading-snug">
-                  Tushunarli natijalar
-                </h3>
-                <p className="text-xs text-slate-500 leading-normal">
-                  Kuzatuvlar va izohlar
-                </p>
-              </div>
-
-              {/* Feature 3 */}
-              <div className="space-y-2">
-                <div className="flex size-10 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 to-teal-500 text-white shadow-lg shadow-violet-500/20">
-                  <MonitorSmartphone className="size-5" aria-hidden="true" />
-                </div>
-                <h3 className="text-sm sm:text-[15px] font-bold text-slate-900 leading-snug">
-                  Istalgan qurilmadan kirish
-                </h3>
-                <p className="text-xs text-slate-500 leading-normal">
-                  Bevosita brauzerda ishlaydi
-                </p>
-              </div>
+            <div className="grid gap-4 lg:col-span-7">
+              {POINTS.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={item.title}
+                    className="flex items-start gap-4 rounded-2xl border border-border/70 bg-muted/35 p-5 transition-all hover:border-[#713CF4]/35"
+                  >
+                    <span className={`flex size-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${item.color} text-white shadow-sm`}>
+                      <Icon className="size-5" />
+                    </span>
+                    <div>
+                      <h3 className="flex items-center gap-2 text-base font-extrabold text-foreground">
+                        {item.title}
+                        <CheckCircle2 className="size-4 text-emerald-500" />
+                      </h3>
+                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{item.desc}</p>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>

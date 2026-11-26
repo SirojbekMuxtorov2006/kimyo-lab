@@ -73,8 +73,9 @@ export function CourseCard({
 }) {
   return (
     <Reveal delay={delay}>
-      <article className="card-hover group flex h-full flex-col gap-4 rounded-2xl border border-border/70 bg-card p-6 shadow-card">
-        <div className="flex flex-wrap items-center gap-2">
+      <article className="group relative flex h-full flex-col gap-4 overflow-hidden rounded-3xl border border-[#DCE3F6] bg-card p-6 shadow-[0_14px_38px_-22px_rgba(7,22,56,0.22)] transition-all duration-300 hover:-translate-y-1 hover:border-[#713CF4]/45 hover:shadow-[0_24px_50px_-22px_rgba(113,60,244,0.35)] dark:border-border">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#2563EB] via-[#713CF4] to-[#20D7F5]" aria-hidden="true" />
+        <div className="flex flex-wrap items-center gap-2 pt-1">
           <Badge variant={levelBadgeVariant[course.level]}>{strings.levels[course.level]}</Badge>
           {course.tags[locale]?.map((tag) => (
             <Badge key={tag} variant="outline">

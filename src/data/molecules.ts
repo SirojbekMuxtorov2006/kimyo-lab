@@ -1,6 +1,30 @@
-export type MoleculeId = "water" | "methane" | "co2" | "ammonia";
+import type { Locale } from "@/i18n/routing";
 
-export type AtomElement = "H" | "O" | "C" | "N";
+export type MoleculeId =
+  | "water"
+  | "ammonia"
+  | "co2"
+  | "o2"
+  | "n2"
+  | "hcl"
+  | "h2s"
+  | "so2"
+  | "h2o2"
+  | "hcn"
+  | "h2so4"
+  | "hno3"
+  | "methane"
+  | "ethane"
+  | "ethylene"
+  | "acetylene"
+  | "methanol"
+  | "ethanol"
+  | "formaldehyde"
+  | "aceticAcid"
+  | "urea"
+  | "benzene";
+
+export type AtomElement = "H" | "O" | "C" | "N" | "S" | "Cl";
 
 export interface MoleculeAtom {
   element: AtomElement;
@@ -10,98 +34,63 @@ export interface MoleculeAtom {
 export interface MoleculeBond {
   a: number;
   b: number;
-  order: 1 | 2;
+  order: 1 | 2 | 3;
 }
 
 export interface MoleculeDefinition {
   id: MoleculeId;
+  group: "inorganic" | "organic";
   formula: string;
-  /** g/mol */
+  /** g/mol, written with a decimal comma */
   molarMass: string;
-  /** translation key under `Molecules.data` */
-  dataKey: "water" | "methane" | "co2" | "ammonia";
+  name: Record<Locale, string>;
+  geometry: Record<Locale, string>;
+  description: Record<Locale, string>;
   atoms: MoleculeAtom[];
   bonds: MoleculeBond[];
 }
 
 /**
- * Reviewed ball-and-stick coordinates (approximate, educational scale).
- * Only simple, verified molecules are included in Phase 1.
+ * Ball-and-stick models built from real bond lengths (Å) and angles, centred on the origin.
+ * Generated and checked for valence, bond length and molar mass.
  */
 export const molecules: Record<MoleculeId, MoleculeDefinition> = {
-  water: {
-    id: "water",
-    formula: "H₂O",
-    molarMass: "18,015",
-    dataKey: "water",
-    atoms: [
-      { element: "O", position: [0, 0.12, 0] },
-      { element: "H", position: [0.82, -0.42, 0] },
-      { element: "H", position: [-0.82, -0.42, 0] },
-    ],
-    bonds: [
-      { a: 0, b: 1, order: 1 },
-      { a: 0, b: 2, order: 1 },
-    ],
-  },
-  methane: {
-    id: "methane",
-    formula: "CH₄",
-    molarMass: "16,043",
-    dataKey: "methane",
-    atoms: [
-      { element: "C", position: [0, 0, 0] },
-      { element: "H", position: [0.89, 0.89, 0.89] },
-      { element: "H", position: [-0.89, -0.89, 0.89] },
-      { element: "H", position: [-0.89, 0.89, -0.89] },
-      { element: "H", position: [0.89, -0.89, -0.89] },
-    ],
-    bonds: [
-      { a: 0, b: 1, order: 1 },
-      { a: 0, b: 2, order: 1 },
-      { a: 0, b: 3, order: 1 },
-      { a: 0, b: 4, order: 1 },
-    ],
-  },
-  co2: {
-    id: "co2",
-    formula: "CO₂",
-    molarMass: "44,009",
-    dataKey: "co2",
-    atoms: [
-      { element: "C", position: [0, 0, 0] },
-      { element: "O", position: [1.16, 0, 0] },
-      { element: "O", position: [-1.16, 0, 0] },
-    ],
-    bonds: [
-      { a: 0, b: 1, order: 2 },
-      { a: 0, b: 2, order: 2 },
-    ],
-  },
-  ammonia: {
-    id: "ammonia",
-    formula: "NH₃",
-    molarMass: "17,031",
-    dataKey: "ammonia",
-    atoms: [
-      { element: "N", position: [0, 0.15, 0] },
-      { element: "H", position: [0.97, -0.31, 0] },
-      { element: "H", position: [-0.49, -0.31, 0.85] },
-      { element: "H", position: [-0.49, -0.31, -0.85] },
-    ],
-    bonds: [
-      { a: 0, b: 1, order: 1 },
-      { a: 0, b: 2, order: 1 },
-      { a: 0, b: 3, order: 1 },
-    ],
-  },
+  water: {"id": "water", "group": "inorganic", "formula": "H₂O", "molarMass": "18,015", "name": {"uz": "Suv", "ru": "Вода", "en": "Water"}, "geometry": {"uz": "Burchakli (104,5°)", "ru": "Угловая (104,5°)", "en": "Bent (104.5°)"}, "description": {"uz": "Qutbli molekula. Vodorod bog‘lari tufayli yuqori qaynash haroratiga ega.", "ru": "Полярная молекула; водородные связи дают высокую температуру кипения.", "en": "A polar molecule; hydrogen bonding gives it a high boiling point."}, "atoms": [{"element": "O", "position": [-0.24, -0.31, 0.0]}, {"element": "H", "position": [0.72, -0.31, 0.0]}, {"element": "H", "position": [-0.48, 0.62, 0.0]}], "bonds": [{"a": 0, "b": 1, "order": 1}, {"a": 0, "b": 2, "order": 1}]},
+  ammonia: {"id": "ammonia", "group": "inorganic", "formula": "NH₃", "molarMass": "17,031", "name": {"uz": "Ammiak", "ru": "Аммиак", "en": "Ammonia"}, "geometry": {"uz": "Trigonal piramida", "ru": "Тригональная пирамида", "en": "Trigonal pyramidal"}, "description": {"uz": "Azotdagi bo‘linmagan elektron jufti molekulani piramida shakliga keltiradi; suvda yaxshi eriydi.", "ru": "Неподелённая пара азота придаёт форму пирамиды; хорошо растворим в воде.", "en": "The nitrogen lone pair makes it pyramidal; very soluble in water."}, "atoms": [{"element": "N", "position": [-0.107, -0.144, 0.221]}, {"element": "H", "position": [0.903, -0.144, 0.221]}, {"element": "H", "position": [-0.398, 0.823, 0.221]}, {"element": "H", "position": [-0.398, -0.534, -0.664]}], "bonds": [{"a": 0, "b": 1, "order": 1}, {"a": 0, "b": 2, "order": 1}, {"a": 0, "b": 3, "order": 1}]},
+  co2: {"id": "co2", "group": "inorganic", "formula": "CO₂", "molarMass": "44,009", "name": {"uz": "Karbonat angidrid", "ru": "Углекислый газ", "en": "Carbon dioxide"}, "geometry": {"uz": "Chiziqli (180°)", "ru": "Линейная (180°)", "en": "Linear (180°)"}, "description": {"uz": "Qutbli bog‘lar simmetrik joylashgani uchun molekula qutbsiz.", "ru": "Связи полярны, но симметричны, поэтому молекула неполярна.", "en": "Polar bonds cancel by symmetry, so the molecule is non-polar."}, "atoms": [{"element": "C", "position": [0.0, -0.0, 0.0]}, {"element": "O", "position": [1.16, -0.0, 0.0]}, {"element": "O", "position": [-1.16, 0.0, 0.0]}], "bonds": [{"a": 0, "b": 1, "order": 2}, {"a": 0, "b": 2, "order": 2}]},
+  o2: {"id": "o2", "group": "inorganic", "formula": "O₂", "molarMass": "31,998", "name": {"uz": "Kislorod", "ru": "Кислород", "en": "Oxygen"}, "geometry": {"uz": "Chiziqli", "ru": "Линейная", "en": "Linear"}, "description": {"uz": "Ikki atomli gaz, havoning 21% ini tashkil etadi; atomlar qo‘sh bog‘ bilan bog‘langan.", "ru": "Двухатомный газ, 21% воздуха; атомы связаны двойной связью.", "en": "A diatomic gas making up 21% of air; the atoms share a double bond."}, "atoms": [{"element": "O", "position": [-0.605, 0.0, 0.0]}, {"element": "O", "position": [0.605, 0.0, 0.0]}], "bonds": [{"a": 0, "b": 1, "order": 2}]},
+  n2: {"id": "n2", "group": "inorganic", "formula": "N₂", "molarMass": "28,014", "name": {"uz": "Azot", "ru": "Азот", "en": "Nitrogen"}, "geometry": {"uz": "Chiziqli", "ru": "Линейная", "en": "Linear"}, "description": {"uz": "Uch karrali bog‘ juda mustahkam — shuning uchun azot kimyoviy jihatdan inert.", "ru": "Тройная связь очень прочная, поэтому азот химически инертен.", "en": "The very strong triple bond makes nitrogen chemically inert."}, "atoms": [{"element": "N", "position": [-0.55, 0.0, 0.0]}, {"element": "N", "position": [0.55, 0.0, 0.0]}], "bonds": [{"a": 0, "b": 1, "order": 3}]},
+  hcl: {"id": "hcl", "group": "inorganic", "formula": "HCl", "molarMass": "36,458", "name": {"uz": "Vodorod xlorid", "ru": "Хлороводород", "en": "Hydrogen chloride"}, "geometry": {"uz": "Chiziqli", "ru": "Линейная", "en": "Linear"}, "description": {"uz": "Suvda eriganda xlorid kislota hosil qiladi; oshqozon shirasi tarkibida bor.", "ru": "В воде образует соляную кислоту; входит в состав желудочного сока.", "en": "Dissolves in water to form hydrochloric acid, found in stomach acid."}, "atoms": [{"element": "Cl", "position": [-0.635, 0.0, 0.0]}, {"element": "H", "position": [0.635, 0.0, 0.0]}], "bonds": [{"a": 0, "b": 1, "order": 1}]},
+  h2s: {"id": "h2s", "group": "inorganic", "formula": "H₂S", "molarMass": "34,076", "name": {"uz": "Vodorod sulfid", "ru": "Сероводород", "en": "Hydrogen sulfide"}, "geometry": {"uz": "Burchakli (92°)", "ru": "Угловая (92°)", "en": "Bent (92°)"}, "description": {"uz": "Chirigan tuxum hidli zaharli gaz. Burchagi suvnikidan kichik.", "ru": "Ядовитый газ с запахом тухлых яиц; угол меньше, чем у воды.", "en": "A toxic gas smelling of rotten eggs; its angle is smaller than water's."}, "atoms": [{"element": "S", "position": [-0.43, -0.446, 0.0]}, {"element": "H", "position": [0.91, -0.446, 0.0]}, {"element": "H", "position": [-0.479, 0.893, 0.0]}], "bonds": [{"a": 0, "b": 1, "order": 1}, {"a": 0, "b": 2, "order": 1}]},
+  so2: {"id": "so2", "group": "inorganic", "formula": "SO₂", "molarMass": "64,058", "name": {"uz": "Oltingugurt(IV) oksid", "ru": "Оксид серы(IV)", "en": "Sulfur dioxide"}, "geometry": {"uz": "Burchakli (119°)", "ru": "Угловая (119°)", "en": "Bent (119°)"}, "description": {"uz": "O‘tkir hidli gaz; kislotali yomg‘irlarning asosiy sababchisi.", "ru": "Газ с резким запахом; главная причина кислотных дождей.", "en": "A sharp-smelling gas and a main cause of acid rain."}, "atoms": [{"element": "S", "position": [-0.242, -0.415, 0.0]}, {"element": "O", "position": [1.188, -0.415, 0.0]}, {"element": "O", "position": [-0.946, 0.83, 0.0]}], "bonds": [{"a": 0, "b": 1, "order": 2}, {"a": 0, "b": 2, "order": 2}]},
+  h2o2: {"id": "h2o2", "group": "inorganic", "formula": "H₂O₂", "molarMass": "34,014", "name": {"uz": "Vodorod peroksid", "ru": "Пероксид водорода", "en": "Hydrogen peroxide"}, "geometry": {"uz": "Ochiq kitob shakli", "ru": "Форма «открытой книги»", "en": "Open-book (skewed)"}, "description": {"uz": "Kuchli oksidlovchi; MnO₂ ishtirokida suv va kislorodga parchalanadi.", "ru": "Сильный окислитель; с MnO₂ разлагается на воду и кислород.", "en": "A strong oxidiser; MnO₂ decomposes it into water and oxygen."}, "atoms": [{"element": "O", "position": [-0.735, -0.15, -0.22]}, {"element": "O", "position": [0.735, -0.15, -0.22]}, {"element": "H", "position": [-0.814, 0.797, -0.22]}, {"element": "H", "position": [0.814, -0.497, 0.661]}], "bonds": [{"a": 0, "b": 1, "order": 1}, {"a": 0, "b": 2, "order": 1}, {"a": 1, "b": 3, "order": 1}]},
+  hcn: {"id": "hcn", "group": "inorganic", "formula": "HCN", "molarMass": "27,026", "name": {"uz": "Sianid kislota", "ru": "Циановодород", "en": "Hydrogen cyanide"}, "geometry": {"uz": "Chiziqli", "ru": "Линейная", "en": "Linear"}, "description": {"uz": "Juda zaharli; uglerod va azot uch karrali bog‘ bilan bog‘langan.", "ru": "Очень ядовит; углерод и азот связаны тройной связью.", "en": "Highly toxic; carbon and nitrogen share a triple bond."}, "atoms": [{"element": "C", "position": [-0.03, -0.0, 0.0]}, {"element": "N", "position": [1.13, -0.0, 0.0]}, {"element": "H", "position": [-1.1, 0.0, 0.0]}], "bonds": [{"a": 0, "b": 1, "order": 3}, {"a": 0, "b": 2, "order": 1}]},
+  h2so4: {"id": "h2so4", "group": "inorganic", "formula": "H₂SO₄", "molarMass": "98,072", "name": {"uz": "Sulfat kislota", "ru": "Серная кислота", "en": "Sulfuric acid"}, "geometry": {"uz": "Tetraedr (S atrofida)", "ru": "Тетраэдр (вокруг S)", "en": "Tetrahedral around S"}, "description": {"uz": "Kuchli ikki negizli kislota; sanoatda eng ko‘p ishlab chiqariladigan kimyoviy modda.", "ru": "Сильная двухосновная кислота; самый производимый химикат в мире.", "en": "A strong diprotic acid and the world's most produced industrial chemical."}, "atoms": [{"element": "S", "position": [0.441, 0.228, 0.0]}, {"element": "O", "position": [1.861, 0.228, 0.0]}, {"element": "O", "position": [-0.032, 1.567, 0.0]}, {"element": "O", "position": [-0.082, -0.512, -1.282]}, {"element": "O", "position": [-0.082, -0.512, 1.282]}, {"element": "H", "position": [-1.052, -0.5, -1.26]}, {"element": "H", "position": [-1.052, -0.5, 1.26]}], "bonds": [{"a": 0, "b": 1, "order": 2}, {"a": 0, "b": 2, "order": 2}, {"a": 0, "b": 3, "order": 1}, {"a": 0, "b": 4, "order": 1}, {"a": 3, "b": 5, "order": 1}, {"a": 4, "b": 6, "order": 1}]},
+  hno3: {"id": "hno3", "group": "inorganic", "formula": "HNO₃", "molarMass": "63,012", "name": {"uz": "Nitrat kislota", "ru": "Азотная кислота", "en": "Nitric acid"}, "geometry": {"uz": "Yassi trigonal (N atrofida)", "ru": "Плоская тригональная (вокруг N)", "en": "Trigonal planar around N"}, "description": {"uz": "Kuchli kislota va oksidlovchi; o‘g‘itlar ishlab chiqarishda ishlatiladi.", "ru": "Сильная кислота и окислитель; используется для производства удобрений.", "en": "A strong acid and oxidiser used to make fertilisers."}, "atoms": [{"element": "N", "position": [-0.003, 0.443, 0.0]}, {"element": "O", "position": [1.207, 0.443, 0.0]}, {"element": "O", "position": [-0.774, 1.362, 0.0]}, {"element": "O", "position": [-0.599, -0.835, -0.0]}, {"element": "H", "position": [0.168, -1.413, -0.0]}], "bonds": [{"a": 0, "b": 1, "order": 2}, {"a": 0, "b": 2, "order": 1}, {"a": 0, "b": 3, "order": 1}, {"a": 3, "b": 4, "order": 1}]},
+  methane: {"id": "methane", "group": "organic", "formula": "CH₄", "molarMass": "16,043", "name": {"uz": "Metan", "ru": "Метан", "en": "Methane"}, "geometry": {"uz": "Tetraedr (109,5°)", "ru": "Тетраэдр (109,5°)", "en": "Tetrahedral (109.5°)"}, "description": {"uz": "Tabiiy gazning asosiy qismi; eng oddiy uglevodorod.", "ru": "Основной компонент природного газа; простейший углеводород.", "en": "The main part of natural gas and the simplest hydrocarbon."}, "atoms": [{"element": "C", "position": [-0.0, -0.0, 0.0]}, {"element": "H", "position": [1.09, -0.0, 0.0]}, {"element": "H", "position": [-0.363, 1.028, 0.0]}, {"element": "H", "position": [-0.363, -0.514, -0.89]}, {"element": "H", "position": [-0.363, -0.514, 0.89]}], "bonds": [{"a": 0, "b": 1, "order": 1}, {"a": 0, "b": 2, "order": 1}, {"a": 0, "b": 3, "order": 1}, {"a": 0, "b": 4, "order": 1}]},
+  ethane: {"id": "ethane", "group": "organic", "formula": "C₂H₆", "molarMass": "30,070", "name": {"uz": "Etan", "ru": "Этан", "en": "Ethane"}, "geometry": {"uz": "Tetraedrik uglerodlar (to‘siqli)", "ru": "Тетраэдрические атомы C (заторможенная)", "en": "Tetrahedral carbons (staggered)"}, "description": {"uz": "To‘yingan uglevodorod; C–C atrofida erkin aylana oladi.", "ru": "Насыщенный углеводород; свободно вращается вокруг связи C–C.", "en": "A saturated hydrocarbon that rotates freely about the C–C bond."}, "atoms": [{"element": "C", "position": [-0.77, -0.0, -0.0]}, {"element": "C", "position": [0.77, -0.0, -0.0]}, {"element": "H", "position": [-1.159, 1.018, -0.0]}, {"element": "H", "position": [-1.159, -0.509, -0.882]}, {"element": "H", "position": [-1.159, -0.509, 0.882]}, {"element": "H", "position": [1.159, -1.018, 0.0]}, {"element": "H", "position": [1.159, 0.509, 0.882]}, {"element": "H", "position": [1.159, 0.509, -0.882]}], "bonds": [{"a": 0, "b": 1, "order": 1}, {"a": 0, "b": 2, "order": 1}, {"a": 0, "b": 3, "order": 1}, {"a": 0, "b": 4, "order": 1}, {"a": 1, "b": 5, "order": 1}, {"a": 1, "b": 6, "order": 1}, {"a": 1, "b": 7, "order": 1}]},
+  ethylene: {"id": "ethylene", "group": "organic", "formula": "C₂H₄", "molarMass": "28,054", "name": {"uz": "Etilen", "ru": "Этилен", "en": "Ethylene"}, "geometry": {"uz": "Yassi (120°)", "ru": "Плоская (120°)", "en": "Planar (120°)"}, "description": {"uz": "Qo‘sh bog‘ aylanishga yo‘l qo‘ymaydi; polietilen xomashyosi.", "ru": "Двойная связь не даёт вращаться; сырьё для полиэтилена.", "en": "The double bond blocks rotation; the raw material for polyethylene."}, "atoms": [{"element": "C", "position": [-0.67, 0.0, 0.0]}, {"element": "C", "position": [0.67, 0.0, 0.0]}, {"element": "H", "position": [-1.236, 0.931, 0.0]}, {"element": "H", "position": [-1.236, -0.931, -0.0]}, {"element": "H", "position": [1.236, 0.931, 0.0]}, {"element": "H", "position": [1.236, -0.931, 0.0]}], "bonds": [{"a": 0, "b": 1, "order": 2}, {"a": 0, "b": 2, "order": 1}, {"a": 0, "b": 3, "order": 1}, {"a": 1, "b": 4, "order": 1}, {"a": 1, "b": 5, "order": 1}]},
+  acetylene: {"id": "acetylene", "group": "organic", "formula": "C₂H₂", "molarMass": "26,038", "name": {"uz": "Asetilen", "ru": "Ацетилен", "en": "Acetylene"}, "geometry": {"uz": "Chiziqli (180°)", "ru": "Линейная (180°)", "en": "Linear (180°)"}, "description": {"uz": "Uch karrali bog‘li uglevodorod; payvandlashda juda issiq alanga beradi.", "ru": "Углеводород с тройной связью; даёт очень горячее пламя при сварке.", "en": "A triple-bonded hydrocarbon giving a very hot welding flame."}, "atoms": [{"element": "C", "position": [-0.6, -0.0, -0.0]}, {"element": "C", "position": [0.6, -0.0, -0.0]}, {"element": "H", "position": [-1.66, 0.0, -0.0]}, {"element": "H", "position": [1.66, -0.0, 0.0]}], "bonds": [{"a": 0, "b": 1, "order": 3}, {"a": 0, "b": 2, "order": 1}, {"a": 1, "b": 3, "order": 1}]},
+  methanol: {"id": "methanol", "group": "organic", "formula": "CH₃OH", "molarMass": "32,042", "name": {"uz": "Metanol", "ru": "Метанол", "en": "Methanol"}, "geometry": {"uz": "Tetraedr (C), burchakli (O)", "ru": "Тетраэдр (C), угловая (O)", "en": "Tetrahedral C, bent O"}, "description": {"uz": "Eng oddiy spirt; ichilsa juda zaharli — ko‘rlikka olib keladi.", "ru": "Простейший спирт; очень ядовит, может вызвать слепоту.", "en": "The simplest alcohol; highly toxic and can cause blindness."}, "atoms": [{"element": "C", "position": [-0.347, -0.151, 0.0]}, {"element": "O", "position": [1.083, -0.151, 0.0]}, {"element": "H", "position": [1.394, 0.757, 0.0]}, {"element": "H", "position": [-0.71, -1.179, -0.0]}, {"element": "H", "position": [-0.71, 0.362, -0.89]}, {"element": "H", "position": [-0.71, 0.362, 0.89]}], "bonds": [{"a": 0, "b": 1, "order": 1}, {"a": 1, "b": 2, "order": 1}, {"a": 0, "b": 3, "order": 1}, {"a": 0, "b": 4, "order": 1}, {"a": 0, "b": 5, "order": 1}]},
+  ethanol: {"id": "ethanol", "group": "organic", "formula": "C₂H₅OH", "molarMass": "46,069", "name": {"uz": "Etanol", "ru": "Этанол", "en": "Ethanol"}, "geometry": {"uz": "Tetraedrik uglerodlar", "ru": "Тетраэдрические атомы C", "en": "Tetrahedral carbons"}, "description": {"uz": "Etil spirti; dezinfeksiya va erituvchi sifatida ishlatiladi.", "ru": "Этиловый спирт; используется как антисептик и растворитель.", "en": "Ethyl alcohol, used as a disinfectant and solvent."}, "atoms": [{"element": "C", "position": [-1.017, -0.184, 0.0]}, {"element": "C", "position": [0.503, -0.184, 0.0]}, {"element": "O", "position": [0.98, 1.164, 0.0]}, {"element": "H", "position": [1.94, 1.154, 0.0]}, {"element": "H", "position": [0.867, -0.698, 0.89]}, {"element": "H", "position": [0.867, -0.698, -0.89]}, {"element": "H", "position": [-1.38, -1.212, -0.0]}, {"element": "H", "position": [-1.38, 0.329, -0.89]}, {"element": "H", "position": [-1.38, 0.329, 0.89]}], "bonds": [{"a": 0, "b": 1, "order": 1}, {"a": 1, "b": 2, "order": 1}, {"a": 2, "b": 3, "order": 1}, {"a": 1, "b": 4, "order": 1}, {"a": 1, "b": 5, "order": 1}, {"a": 0, "b": 6, "order": 1}, {"a": 0, "b": 7, "order": 1}, {"a": 0, "b": 8, "order": 1}]},
+  formaldehyde: {"id": "formaldehyde", "group": "organic", "formula": "CH₂O", "molarMass": "30,026", "name": {"uz": "Formaldegid", "ru": "Формальдегид", "en": "Formaldehyde"}, "geometry": {"uz": "Yassi trigonal", "ru": "Плоская тригональная", "en": "Trigonal planar"}, "description": {"uz": "Eng oddiy aldegid; suvdagi eritmasi formalin deb ataladi.", "ru": "Простейший альдегид; его водный раствор называют формалином.", "en": "The simplest aldehyde; its water solution is called formalin."}, "atoms": [{"element": "C", "position": [-0.01, 0.0, 0.0]}, {"element": "O", "position": [1.2, 0.0, 0.0]}, {"element": "H", "position": [-0.595, 0.943, 0.0]}, {"element": "H", "position": [-0.595, -0.943, -0.0]}], "bonds": [{"a": 0, "b": 1, "order": 2}, {"a": 0, "b": 2, "order": 1}, {"a": 0, "b": 3, "order": 1}]},
+  aceticAcid: {"id": "aceticAcid", "group": "organic", "formula": "CH₃COOH", "molarMass": "60,052", "name": {"uz": "Sirka kislota", "ru": "Уксусная кислота", "en": "Acetic acid"}, "geometry": {"uz": "Karboksil guruhi yassi", "ru": "Плоская карбоксильная группа", "en": "Planar carboxyl group"}, "description": {"uz": "Sirkaning asosi; –COOH guruhi kislotalik xossasini beradi.", "ru": "Основа уксуса; группа –COOH придаёт кислотные свойства.", "en": "The acid in vinegar; the –COOH group makes it acidic."}, "atoms": [{"element": "C", "position": [-0.949, 0.18, -0.0]}, {"element": "C", "position": [0.571, 0.18, -0.0]}, {"element": "O", "position": [1.23, 1.195, -0.0]}, {"element": "O", "position": [1.059, -1.09, 0.0]}, {"element": "H", "position": [2.025, -1.005, 0.0]}, {"element": "H", "position": [-1.312, 1.208, -0.0]}, {"element": "H", "position": [-1.312, -0.334, -0.89]}, {"element": "H", "position": [-1.312, -0.334, 0.89]}], "bonds": [{"a": 0, "b": 1, "order": 1}, {"a": 1, "b": 2, "order": 2}, {"a": 1, "b": 3, "order": 1}, {"a": 3, "b": 4, "order": 1}, {"a": 0, "b": 5, "order": 1}, {"a": 0, "b": 6, "order": 1}, {"a": 0, "b": 7, "order": 1}]},
+  urea: {"id": "urea", "group": "organic", "formula": "CO(NH₂)₂", "molarMass": "60,056", "name": {"uz": "Karbamid (mochevina)", "ru": "Мочевина", "en": "Urea"}, "geometry": {"uz": "Yassi", "ru": "Плоская", "en": "Planar"}, "description": {"uz": "Birinchi sintez qilingan organik modda (Vyoler, 1828); keng tarqalgan azotli o‘g‘it.", "ru": "Первое синтезированное органическое вещество (Вёлер, 1828); азотное удобрение.", "en": "The first organic compound made in a lab (Wöhler, 1828); a common nitrogen fertiliser."}, "atoms": [{"element": "C", "position": [0.522, 0.0, 0.0]}, {"element": "O", "position": [1.772, 0.0, 0.0]}, {"element": "N", "position": [-0.204, 1.162, 0.0]}, {"element": "N", "position": [-0.204, -1.162, -0.0]}, {"element": "H", "position": [0.27, 2.054, 0.0]}, {"element": "H", "position": [-1.213, 1.127, -0.0]}, {"element": "H", "position": [0.27, -2.054, -0.0]}, {"element": "H", "position": [-1.213, -1.127, 0.0]}], "bonds": [{"a": 0, "b": 1, "order": 2}, {"a": 0, "b": 2, "order": 1}, {"a": 0, "b": 3, "order": 1}, {"a": 2, "b": 4, "order": 1}, {"a": 2, "b": 5, "order": 1}, {"a": 3, "b": 6, "order": 1}, {"a": 3, "b": 7, "order": 1}]},
+  benzene: {"id": "benzene", "group": "organic", "formula": "C₆H₆", "molarMass": "78,114", "name": {"uz": "Benzol", "ru": "Бензол", "en": "Benzene"}, "geometry": {"uz": "Yassi olti burchakli halqa", "ru": "Плоское шестиугольное кольцо", "en": "Planar hexagonal ring"}, "description": {"uz": "Aromatik halqa: π-elektronlar butun halqa bo‘ylab tarqalgan (Kekule tuzilishi ko‘rsatilgan).", "ru": "Ароматическое кольцо: π-электроны делокализованы (показана структура Кекуле).", "en": "An aromatic ring with delocalised π electrons (Kekulé structure shown)."}, "atoms": [{"element": "C", "position": [1.39, -0.0, 0.0]}, {"element": "C", "position": [0.695, 1.204, 0.0]}, {"element": "C", "position": [-0.695, 1.204, 0.0]}, {"element": "C", "position": [-1.39, 0.0, 0.0]}, {"element": "C", "position": [-0.695, -1.204, 0.0]}, {"element": "C", "position": [0.695, -1.204, 0.0]}, {"element": "H", "position": [2.48, -0.0, 0.0]}, {"element": "H", "position": [1.24, 2.148, 0.0]}, {"element": "H", "position": [-1.24, 2.148, 0.0]}, {"element": "H", "position": [-2.48, 0.0, 0.0]}, {"element": "H", "position": [-1.24, -2.148, 0.0]}, {"element": "H", "position": [1.24, -2.148, 0.0]}], "bonds": [{"a": 0, "b": 1, "order": 2}, {"a": 1, "b": 2, "order": 1}, {"a": 2, "b": 3, "order": 2}, {"a": 3, "b": 4, "order": 1}, {"a": 4, "b": 5, "order": 2}, {"a": 5, "b": 0, "order": 1}, {"a": 0, "b": 6, "order": 1}, {"a": 1, "b": 7, "order": 1}, {"a": 2, "b": 8, "order": 1}, {"a": 3, "b": 9, "order": 1}, {"a": 4, "b": 10, "order": 1}, {"a": 5, "b": 11, "order": 1}]},
 };
 
-export const moleculeOrder: MoleculeId[] = ["water", "methane", "co2", "ammonia"];
+export const moleculeOrder: MoleculeId[] = ["water", "ammonia", "co2", "o2", "n2", "hcl", "h2s", "so2", "h2o2", "hcn", "h2so4", "hno3", "methane", "ethane", "ethylene", "acetylene", "methanol", "ethanol", "formaldehyde", "aceticAcid", "urea", "benzene"];
+
+/** Largest distance of any atom from the centre, used to fit a molecule into the view. */
+export function moleculeRadius(id: MoleculeId) {
+  return Math.max(...molecules[id].atoms.map((a) => Math.hypot(...a.position)), 0.6);
+}
 
 export const atomAppearance: Record<AtomElement, { color: string; radius: number; label: string }> = {
   H: { color: "#e2e8f0", radius: 0.3, label: "H" },
   O: { color: "#ef4444", radius: 0.52, label: "O" },
   C: { color: "#1e293b", radius: 0.5, label: "C" },
   N: { color: "#3b82f6", radius: 0.48, label: "N" },
+  S: { color: "#facc15", radius: 0.6, label: "S" },
+  Cl: { color: "#22c55e", radius: 0.58, label: "Cl" },
 };

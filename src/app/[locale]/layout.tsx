@@ -71,8 +71,8 @@ export default async function LocaleLayout({
   }
 
   return (
-    <html lang={locale} suppressHydrationWarning>
-      <body className="font-sans bg-background text-foreground antialiased">
+    <html lang={locale} suppressHydrationWarning className="overflow-x-clip">
+      <body className="overflow-x-clip font-sans bg-background text-foreground antialiased">
         <NextIntlClientProvider>
           <Providers>{children}</Providers>
         </NextIntlClientProvider>

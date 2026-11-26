@@ -4,7 +4,7 @@ import * as React from "react";
 import * as THREE from "three";
 import { Canvas } from "@react-three/fiber";
 import { Float, OrbitControls } from "@react-three/drei";
-import { atomAppearance, molecules, type MoleculeId } from "@/data/molecules";
+import { atomAppearance, moleculeRadius, molecules, type MoleculeId } from "@/data/molecules";
 import { cn } from "@/lib/utils";
 
 interface MoleculeCanvasProps {
@@ -20,7 +20,7 @@ export function Bond({
 }: {
   start: [number, number, number];
   end: [number, number, number];
-  order: 1 | 2;
+  order: 1 | 2 | 3;
 }) {
   const bonds = React.useMemo(() => {
     const from = new THREE.Vector3(...start);
@@ -40,19 +40,19 @@ export function Bond({
         : new THREE.Vector3()
             .crossVectors(axis, new THREE.Vector3(0, 1, 0))
             .normalize();
+    const gap = order === 3 ? 0.13 : 0.12;
     const offsets =
-      order === 2
-        ? [perpendicular.clone().multiplyScalar(0.12), perpendicular.clone().multiplyScalar(-0.12)]
-        : [new THREE.Vector3(0, 0, 0)];
+      order === 1
+        ? [new THREE.Vector3(0, 0, 0)]
+        : order === 2
+          ? [perpendicular.clone().multiplyScalar(gap), perpendicular.clone().multiplyScalar(-gap)]
+          : [perpendicular.clone().multiplyScalar(gap), new THREE.Vector3(0, 0, 0), perpendicular.clone().multiplyScalar(-gap)];
 
     return offsets.map((offset) => ({
       position: midpoint.clone().add(offset),
       quaternion,
       height: length,
-      key:
-        order === 2
-          ? offset.x
-          : `single-${midpoint.x}-${midpoint.y}-${midpoint.z}`,
+      key: `${order}-${offset.x}-${offset.y}-${offset.z}`,
     }));
   }, [start, end, order]);
 
@@ -64,7 +64,7 @@ export function Bond({
           position={[bond.position.x, bond.position.y, bond.position.z]}
           quaternion={bond.quaternion}
         >
-          <cylinderGeometry args={[order === 2 ? 0.07 : 0.09, order === 2 ? 0.07 : 0.09, bond.height, 16, 1]} />
+          <cylinderGeometry args={[order === 1 ? 0.09 : 0.06, order === 1 ? 0.09 : 0.06, bond.height, 16, 1]} />
           <meshStandardMaterial color="#94a3b8" metalness={0.15} roughness={0.55} />
         </mesh>
       ))}
@@ -89,7 +89,8 @@ export function MoleculeCanvas({ moleculeId, className, autoRotate = true }: Mol
         <pointLight position={[5, 2, -4]} intensity={0.4} color="#22d3ee" />
 
         <Float speed={1.2} rotationIntensity={0.28} floatIntensity={0.55}>
-          <group scale={1.35}>
+          {/* Fit every molecule, from H₂ to benzene, into the same view. */}
+          <group scale={Math.min(1.5, 1.6 / moleculeRadius(moleculeId))}>
             {definition.bonds.map((bond, index) => (
               <Bond
                 key={`bond-${index}`}

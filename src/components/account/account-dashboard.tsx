@@ -6,12 +6,18 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import {
   AtomIcon,
+  BotIcon,
+  CalculatorIcon,
   CheckCircle2Icon,
+  FlameIcon,
   FlaskConicalIcon,
+  GraduationCapIcon,
   Loader2Icon,
   LogOutIcon,
   MailWarningIcon,
+  ShapesIcon,
   ShieldIcon,
+  SparklesIcon,
   TrophyIcon,
   Trash2Icon,
   UserRoundIcon,
@@ -24,12 +30,25 @@ import { Label } from "@/components/ui/label";
 import { api, ApiError, useSession, useSetSession, type SessionUser } from "@/lib/api/client";
 import { routing, localeNames, type Locale } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
+import { quizById } from "@/data/quizzes";
+import { ClassroomPortal } from "./classroom-portal";
 
 interface Stats {
   reactions: number;
   attempts: number;
   completed: number;
   avgScore: number | null;
+  quizzes: number;
+  quizAvg: number | null;
+}
+
+interface QuizResult {
+  id: string;
+  quizId: string;
+  correct: number;
+  total: number;
+  score: number;
+  createdAt: string;
 }
 
 interface LabResult {
@@ -90,13 +109,31 @@ function Dashboard({ user }: { user: SessionUser }) {
     queryKey: ["lab-results"],
     queryFn: () => api<{ results: LabResult[] }>("/lab/results"),
   });
+  const quizResults = useQuery({
+    queryKey: ["quiz-history"],
+    queryFn: () => api<{ results: QuizResult[] }>("/quiz/results"),
+  });
 
   const stats = me.data?.stats;
+  const totalXp = (stats?.reactions ?? 0) * 25 + (stats?.completed ?? 0) * 60 + (stats?.quizzes ?? 0) * 40;
+  const level = Math.floor(totalXp / 250) + 1;
+  const xpInLevel = totalXp % 250;
+  const xpPercent = Math.round((xpInLevel / 250) * 100);
+  const quickModules = [
+    { href: "/ai-tutor", label: "AI Kimyo Ustoz", desc: "Masala yechish, OCR va Sokratik rejim", icon: BotIcon, accent: "text-violet-600 bg-violet-500/10" },
+    { href: "/virtual-lab", label: "Virtual Laboratoriya", desc: "Xavfsiz tajribalar va reaksiyalar", icon: FlaskConicalIcon, accent: "text-cyan-600 bg-cyan-500/10" },
+    { href: "/molecules", label: "3D Molekulalar", desc: "Interaktiv WebGL strukturalar", icon: ShapesIcon, accent: "text-blue-600 bg-blue-500/10" },
+    { href: "/periodic-table", label: "Smart Davriy Jadval", desc: "118 element, Bor modeli va solishtirish", icon: AtomIcon, accent: "text-indigo-600 bg-indigo-500/10" },
+    { href: "/tools", label: "Kalkulyator & Ensiklopediya", desc: "Stexiometriya, Titrlash, Organik Studiya", icon: CalculatorIcon, accent: "text-emerald-600 bg-emerald-500/10" },
+    { href: "/quizzes", label: "DTM, Sertifikat & Olimpiada", desc: "Vaqtli mock imtihonlar va tahlil", icon: GraduationCapIcon, accent: "text-amber-600 bg-amber-500/10" },
+  ];
   const statItems = [
     { label: t("stats.reactions"), value: stats?.reactions ?? 0, icon: AtomIcon },
     { label: t("stats.attempts"), value: stats?.attempts ?? 0, icon: FlaskConicalIcon },
     { label: t("stats.completed"), value: stats?.completed ?? 0, icon: CheckCircle2Icon },
     { label: t("stats.avgScore"), value: stats?.avgScore ?? "—", icon: TrophyIcon },
+    { label: t("stats.quizzes"), value: stats?.quizzes ?? 0, icon: GraduationCapIcon },
+    { label: t("stats.quizAvg"), value: stats?.quizAvg == null ? "—" : `${stats.quizAvg}%`, icon: TrophyIcon },
   ];
   const dateFmt = new Intl.DateTimeFormat(locale === "uz" ? "uz-UZ" : locale, { dateStyle: "medium" });
   const dateTimeFmt = new Intl.DateTimeFormat(locale === "uz" ? "uz-UZ" : locale, { dateStyle: "short", timeStyle: "short" });
@@ -134,7 +171,65 @@ function Dashboard({ user }: { user: SessionUser }) {
         </div>
       ) : null}
 
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      {/* Gamification XP / Level / Streak Banner */}
+      <div className="grid gap-4 rounded-3xl border border-primary/20 bg-gradient-to-r from-primary/10 via-card to-violet-500/10 p-5 shadow-card sm:grid-cols-3 sm:items-center">
+        <div className="flex items-center gap-3.5">
+          <div className="flex size-12 items-center justify-center rounded-2xl bg-primary text-lg font-black text-primary-foreground shadow-sm">
+            L{level}
+          </div>
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">O‘quvchi Darajasi</p>
+            <p className="text-lg font-extrabold text-foreground">
+              {totalXp} XP <span className="text-xs font-medium text-muted-foreground">({xpInLevel}/250 keyingi darajagacha)</span>
+            </p>
+          </div>
+        </div>
+        <div className="space-y-1.5">
+          <div className="flex justify-between text-xs font-semibold text-muted-foreground">
+            <span>Progress</span>
+            <span>{xpPercent}%</span>
+          </div>
+          <div className="h-2.5 overflow-hidden rounded-full bg-muted">
+            <div className="h-full rounded-full bg-gradient-to-r from-blue-600 via-cyan-500 to-violet-600 transition-all duration-500" style={{ width: `${xpPercent}%` }} />
+          </div>
+        </div>
+        <div className="flex items-center gap-3 sm:justify-end">
+          <div className="inline-flex items-center gap-2 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-2 text-sm font-bold text-amber-700 dark:text-amber-300">
+            <FlameIcon className="size-4" aria-hidden="true" />
+            <span>Faol seriya: {Math.max(1, (stats?.attempts ?? 0) + (stats?.quizzes ?? 0))} kun</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Quick Navigation to All KIMYO-LAB Modules */}
+      <section className="space-y-3">
+        <div className="flex items-center gap-2">
+          <SparklesIcon className="size-4 text-primary" aria-hidden="true" />
+          <h2 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Tezkor O‘quv Modullari</h2>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {quickModules.map((mod) => {
+            const Icon = mod.icon;
+            return (
+              <Link
+                key={mod.href}
+                href={mod.href}
+                className="group flex items-center gap-3.5 rounded-2xl border border-border/70 bg-card p-4 shadow-card transition-all hover:-translate-y-0.5 hover:border-primary/40"
+              >
+                <span className={cn("flex size-11 shrink-0 items-center justify-center rounded-xl", mod.accent)}>
+                  <Icon className="size-5" aria-hidden="true" />
+                </span>
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-bold text-foreground group-hover:text-primary">{mod.label}</p>
+                  <p className="truncate text-xs text-muted-foreground">{mod.desc}</p>
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
         {statItems.map((s) => {
           const Icon = s.icon;
           return (
@@ -146,6 +241,8 @@ function Dashboard({ user }: { user: SessionUser }) {
           );
         })}
       </div>
+
+      <ClassroomPortal user={user} stats={stats} />
 
       <section className={card}>
         <h2 className="text-lg font-semibold">{t("results")}</h2>
@@ -187,6 +284,39 @@ function Dashboard({ user }: { user: SessionUser }) {
               </tbody>
             </table>
           </div>
+        )}
+      </section>
+
+      <section className={card}>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-lg font-semibold">{t("quizResults")}</h2>
+          <Button asChild size="sm" variant="outline">
+            <Link href="/quizzes">
+              <GraduationCapIcon className="size-4" aria-hidden="true" /> {t("openQuizzes")}
+            </Link>
+          </Button>
+        </div>
+        {quizResults.isLoading ? (
+          <Loader2Icon className="mt-4 size-5 animate-spin text-muted-foreground" aria-hidden="true" />
+        ) : !quizResults.data || quizResults.data.results.length === 0 ? (
+          <p className="mt-3 text-[13.5px] text-muted-foreground">{t("noQuizResults")}</p>
+        ) : (
+          <ul className="mt-4 divide-y divide-border/60">
+            {quizResults.data.results.slice(0, 10).map((r) => (
+              <li key={r.id} className="flex items-center justify-between gap-3 py-2.5 text-[13.5px]">
+                <span>
+                  <span className="block font-medium">{quizById(r.quizId)?.title ?? r.quizId}</span>
+                  <span className="text-[12px] text-muted-foreground">{dateTimeFmt.format(new Date(r.createdAt))}</span>
+                </span>
+                <span className="flex items-center gap-3 tabular-nums">
+                  <span className="text-muted-foreground">
+                    {r.correct}/{r.total}
+                  </span>
+                  <Badge variant={r.score >= 80 ? "default" : "outline"}>{r.score}%</Badge>
+                </span>
+              </li>
+            ))}
+          </ul>
         )}
       </section>
 

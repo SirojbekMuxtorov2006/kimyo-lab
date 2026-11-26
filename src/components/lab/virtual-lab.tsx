@@ -40,6 +40,7 @@ import { playPourSound, playBubbleSound, playSuccessChime } from "@/lib/lab/soun
 import { Link } from "@/i18n/navigation";
 import {
   estimatePh,
+  reactions,
   runReactions,
   scenarioSteps,
   scenarios,
@@ -93,7 +94,7 @@ const vesselIcons: Record<Vessel, typeof FlaskConical> = {
   beaker: Beaker,
   dish: Droplet,
 };
-const catalogCategories = ["Idishlar", "Kislotalar", "Asoslar", "Tuzlar", "Metallar", "Indikatorlar", "Suv"] as const;
+const catalogCategories = ["Idishlar", "Kislotalar", "Asoslar", "Tuzlar", "Metallar", "Oksidlar", "Indikatorlar", "Suv"] as const;
 
 const bottleStyles: Record<Substance["category"], string> = {
   Kislotalar: "from-rose-200 to-rose-300",
@@ -101,6 +102,7 @@ const bottleStyles: Record<Substance["category"], string> = {
   Tuzlar: "from-sky-200 to-sky-300",
   Indikatorlar: "from-violet-200 to-violet-300",
   Metallar: "from-zinc-200 to-zinc-300",
+  Oksidlar: "from-amber-200 to-amber-300",
   Suv: "from-cyan-100 to-cyan-200",
   Mahsulot: "from-slate-200 to-slate-300",
 };
@@ -460,7 +462,15 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
       setMessage(`${substances[id].formula} qo‘shildi.`);
     }
 
+    // Decomposition scenarios (e.g. heating baking soda) need the burner on before anything reacts.
     let isHeated = false;
+    if (scenario.heat && reactions.find((r) => r.id === scenario.targets[0])?.requiresHeat) {
+      await wait(800);
+      if (!alive()) return;
+      isHeated = true;
+      setHeated(true);
+      setMessage("Qizdirgich yoqildi.");
+    }
     for (let pass = 0; pass < 2; pass++) {
       await wait(800);
       if (!alive()) return;
@@ -553,35 +563,44 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
           }
         : null;
 
-  const panel = "rounded-2xl border border-white/10 bg-white/[0.03]";
+  const panel = "rounded-2xl border border-white/10 bg-[#0B1F4D]/45 backdrop-blur-sm";
   const toolButton = (active: boolean) =>
     cn(
-      "flex flex-col items-center justify-center gap-1 rounded-xl border px-1 py-2 text-[12px] font-semibold transition-colors disabled:opacity-40",
-      active ? "border-teal-400/50 bg-teal-500/80 text-[#04211f]" : "border-white/10 bg-white/[0.03] text-slate-200 hover:bg-white/[0.08]"
+      "flex flex-col items-center justify-center gap-1 rounded-xl border px-1 py-2 text-[12px] font-semibold transition-all disabled:opacity-40",
+      active
+        ? "border-[#713CF4]/60 bg-gradient-to-r from-[#4F46E5] to-[#713CF4] text-white shadow-[0_6px_20px_-6px_rgba(113,60,244,0.85)]"
+        : "border-white/10 bg-white/[0.04] text-slate-200 hover:border-cyan-400/30 hover:bg-white/[0.08]"
     );
-  const sectionLabel = "text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400";
+  const sectionLabel = "text-[11px] font-bold uppercase tracking-[0.12em] text-cyan-200/70";
 
   return (
-    <div ref={rootRef} className="flex min-h-dvh flex-col bg-[#0b1622] text-slate-100 lg:h-dvh lg:overflow-hidden">
+    <div ref={rootRef} className="flex min-h-dvh flex-col bg-[#071638] text-slate-100 lg:h-dvh lg:overflow-hidden">
       {/* Header */}
-      <header className="flex h-16 shrink-0 items-center gap-4 border-b border-white/10 bg-[#0d1a2a] px-4">
-        <Link href="/" className="shrink-0" aria-label="kimyolab — bosh sahifa">
-          <Logo inverted />
+      <header className="flex h-16 shrink-0 items-center gap-3 border-b border-white/10 bg-[#071638]/95 px-4 backdrop-blur-xl">
+        <Link href="/" className="group flex shrink-0 items-center gap-2" aria-label="Kimyo-Lab — bosh sahifa">
+          <span className="flex size-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#20D7F5] via-[#2563EB] to-[#713CF4] p-[1px] shadow-[0_0_20px_-4px_rgba(32,215,245,0.6)]">
+            <span className="flex size-full items-center justify-center rounded-[10px] bg-[#091A40]">
+              <FlaskConical className="size-4 text-[#20D7F5]" />
+            </span>
+          </span>
+          <span className="whitespace-nowrap text-[16px] font-black tracking-tight text-white">
+            Kimyo<span className="text-[#20D7F5]">-Lab</span>
+          </span>
         </Link>
-        <nav aria-label="Laboratoriya navigatsiyasi" className="mx-auto flex min-w-0 items-center gap-1 overflow-x-auto text-[14px] font-semibold">
-          <Link href="/periodic-table" className="whitespace-nowrap rounded-lg px-3 py-2 text-slate-300 hover:text-white">Davriy jadval</Link>
-          <button type="button" onClick={() => setDialog("solubility")} className="whitespace-nowrap rounded-lg px-3 py-2 text-slate-300 hover:text-white">Eruvchanlik</button>
-          <span className="whitespace-nowrap border-b-2 border-teal-400 px-3 py-2 text-white" aria-current="page">Laboratoriya</span>
-          <Link href="/molecules" className="whitespace-nowrap rounded-lg px-3 py-2 text-slate-300 hover:text-white">Molekulalar</Link>
-          <button type="button" onClick={() => setDialog("reactions")} className="whitespace-nowrap rounded-lg px-3 py-2 text-slate-300 hover:text-white">Reaksiyalar</button>
-          <Link href="/courses" className="whitespace-nowrap rounded-lg px-3 py-2 text-slate-300 hover:text-white">Kurslar</Link>
-          <button type="button" onClick={() => setDialog("guide")} className="whitespace-nowrap rounded-lg px-3 py-2 text-slate-300 hover:text-white">Qo‘llanma</button>
+        <nav aria-label="Laboratoriya navigatsiyasi" className="mx-auto flex min-w-0 items-center gap-1 overflow-x-auto text-[13px] font-semibold">
+          <Link href="/periodic-table" className="whitespace-nowrap rounded-full px-3 py-1.5 text-slate-300 transition-colors hover:bg-white/10 hover:text-white">Davriy jadval</Link>
+          <button type="button" onClick={() => setDialog("solubility")} className="whitespace-nowrap rounded-full px-3 py-1.5 text-slate-300 transition-colors hover:bg-white/10 hover:text-white">Eruvchanlik</button>
+          <span className="whitespace-nowrap rounded-full border border-[#713CF4]/60 bg-gradient-to-r from-[#2563EB]/30 to-[#713CF4]/35 px-3.5 py-1.5 text-white shadow-[0_0_18px_-6px_rgba(113,60,244,0.8)]" aria-current="page">Laboratoriya</span>
+          <Link href="/molecules" className="whitespace-nowrap rounded-full px-3 py-1.5 text-slate-300 transition-colors hover:bg-white/10 hover:text-white">Molekulalar</Link>
+          <button type="button" onClick={() => setDialog("reactions")} className="whitespace-nowrap rounded-full px-3 py-1.5 text-slate-300 transition-colors hover:bg-white/10 hover:text-white">Reaksiyalar</button>
+          <Link href="/courses" className="whitespace-nowrap rounded-full px-3 py-1.5 text-slate-300 transition-colors hover:bg-white/10 hover:text-white">Kurslar</Link>
+          <button type="button" onClick={() => setDialog("guide")} className="whitespace-nowrap rounded-full px-3 py-1.5 text-slate-300 transition-colors hover:bg-white/10 hover:text-white">Qo‘llanma</button>
         </nav>
         <div className="flex shrink-0 items-center gap-2">
-          <button type="button" onClick={() => setDialog("guide")} aria-label="Yordam" className="flex size-8 items-center justify-center rounded-full bg-brand-gradient text-white">
+          <button type="button" onClick={() => setDialog("guide")} aria-label="Yordam" className="flex size-8 items-center justify-center rounded-full bg-gradient-to-r from-[#2563EB] to-[#713CF4] text-white shadow-sm">
             <HelpCircle className="size-4.5" aria-hidden="true" />
           </button>
-          <AccountLink className="hidden text-[15px] text-white hover:text-teal-300 sm:inline-flex" />
+          <AccountLink className="hidden text-[14px] text-white hover:text-[#20D7F5] sm:inline-flex" />
         </div>
       </header>
 
@@ -595,7 +614,7 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
         )}
       >
         {/* Left panel */}
-        <aside className="order-2 min-h-0 overflow-y-auto border-white/10 bg-[#0d1a2a] lg:order-1 lg:border-r">
+        <aside className="order-2 min-h-0 overflow-y-auto border-white/10 bg-[#091A40] lg:order-1 lg:border-r">
           <div className="flex items-center justify-between gap-2 border-b border-white/10 p-3">
             {leftOpen ? <h2 className="pl-1 text-[15px] font-bold">Laboratoriya</h2> : null}
             <button
@@ -629,7 +648,7 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
                     }}
                     className={cn(
                       "flex items-center gap-2 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold transition-colors",
-                      leftTab === id ? "bg-teal-500/80 text-[#04211f]" : "text-slate-300 hover:bg-white/[0.06]"
+                      leftTab === id ? "bg-gradient-to-r from-[#4F46E5] to-[#713CF4] text-white" : "text-slate-300 hover:bg-white/[0.06]"
                     )}
                   >
                     <Icon className="size-4" aria-hidden="true" />
@@ -698,8 +717,8 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-teal-400/25 bg-teal-400/[0.07] p-3">
-                <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-teal-300">Tanlangan jihoz</p>
+              <div className="rounded-2xl border border-[#20D7F5]/30 bg-[#20D7F5]/[0.08] p-3">
+                <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#20D7F5]">Tanlangan jihoz</p>
                 <p className="mt-1 text-[14px] font-semibold">{selectedLabel?.title ?? "Jihoz tanlanmagan"}</p>
                 <p className="mt-0.5 text-[12.5px] leading-snug text-slate-400">
                   {selectedLabel?.text ?? "Katalogdan yoki stoldan jihozni tanlang; mavjud amallar shu yerda ko‘rinadi."}
@@ -709,7 +728,7 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
                     type="button"
                     onClick={() => addReagent(selected.id)}
                     disabled={busy}
-                    className="mt-2.5 w-full rounded-lg bg-teal-500/80 py-2 text-[13px] font-semibold text-[#04211f] hover:bg-teal-400"
+                    className="mt-2.5 w-full rounded-lg bg-gradient-to-r from-[#4F46E5] to-[#713CF4] py-2 text-[13px] font-semibold text-white hover:brightness-110"
                   >
                     Idishga qo‘shish
                   </button>
@@ -750,7 +769,7 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
                               <span className="block text-[13.5px] font-semibold">{vesselInfo[id].name}</span>
                               <span className="block text-[12px] leading-snug text-slate-400">{vesselInfo[id].description}</span>
                             </span>
-                            <span className="ml-auto shrink-0 text-[11.5px] font-semibold text-teal-300">
+                            <span className="ml-auto shrink-0 text-[11.5px] font-semibold text-[#20D7F5]">
                               {vessel === id ? "stolda" : scenario.vessel === id ? "kerakli" : "qo‘yish"}
                             </span>
                           </button>
@@ -772,11 +791,11 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
                           type="button"
                           onClick={() => addReagent(id)}
                           disabled={busy}
-                          className={cn(panel, "flex w-full items-center gap-2.5 px-3 py-2 text-left hover:bg-white/[0.06]", contents.includes(id) && "border-teal-400/40")}
+                          className={cn(panel, "flex w-full items-center gap-2.5 px-3 py-2 text-left hover:bg-white/[0.06]", contents.includes(id) && "border-[#20D7F5]/45")}
                         >
                           <span className="w-16 shrink-0 text-[13.5px] font-semibold">{substances[id].formula}</span>
                           <span className="min-w-0 flex-1 truncate text-[12px] text-slate-400">{substances[id].name}</span>
-                          <Plus className="size-4 shrink-0 text-teal-300" aria-hidden="true" />
+                          <Plus className="size-4 shrink-0 text-[#20D7F5]" aria-hidden="true" />
                         </button>
                       </li>
                     ))}
@@ -837,7 +856,7 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
                     }}
                     rows={8}
                     placeholder="Kuzatuvlaringizni yozing — ular shu brauzerda saqlanadi."
-                    className="mt-3 w-full resize-y rounded-xl border border-white/10 bg-[#0b1622] p-3 text-[13.5px] text-slate-100 placeholder:text-slate-500"
+                    className="mt-3 w-full resize-y rounded-xl border border-white/10 bg-[#071638] p-3 text-[13.5px] text-slate-100 placeholder:text-slate-500"
                   />
                 </div>
               ) : null}
@@ -877,7 +896,7 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
                         type="button"
                         onClick={() => addReagent(id)}
                         aria-label={`${s.formula} qo‘shish`}
-                        className="absolute -right-1.5 top-0 flex size-6 items-center justify-center rounded-full bg-teal-400 text-[#04211f] shadow hover:bg-teal-300"
+                        className="absolute -right-1.5 top-0 flex size-6 items-center justify-center rounded-full bg-gradient-to-r from-[#2563EB] to-[#713CF4] text-white shadow hover:brightness-110"
                       >
                         <Plus className="size-3.5" strokeWidth={3} aria-hidden="true" />
                       </button>
@@ -907,45 +926,45 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
           </div>
 
           {/* Control strip */}
-          <div className="flex shrink-0 flex-wrap items-center gap-2 border-y border-white/10 bg-[#101e2d] px-3 py-2">
-            <div className="flex items-center rounded-xl border border-white/10">
-              <button type="button" onClick={() => setZoom((z) => Math.max(60, z - 10))} aria-label="Kichraytirish" className="flex size-9 items-center justify-center hover:bg-white/[0.07]">
+          <div className="flex shrink-0 flex-wrap items-center gap-2 border-y border-white/10 bg-[#0B1F4D]/80 px-3 py-2 backdrop-blur-md">
+            <div className="flex items-center rounded-xl border border-white/10 bg-white/[0.04]">
+              <button type="button" onClick={() => setZoom((z) => Math.max(60, z - 10))} aria-label="Kichraytirish" className="flex size-9 items-center justify-center hover:bg-white/[0.08]">
                 <Minus className="size-4" aria-hidden="true" />
               </button>
               <span className="w-12 text-center text-[13px] font-semibold">{zoom}%</span>
-              <button type="button" onClick={() => setZoom((z) => Math.min(150, z + 10))} aria-label="Kattalashtirish" className="flex size-9 items-center justify-center hover:bg-white/[0.07]">
+              <button type="button" onClick={() => setZoom((z) => Math.min(150, z + 10))} aria-label="Kattalashtirish" className="flex size-9 items-center justify-center hover:bg-white/[0.08]">
                 <Plus className="size-4" aria-hidden="true" />
               </button>
             </div>
-            <button type="button" onClick={() => setZoom(100)} className="rounded-xl border border-white/10 px-3 py-2 text-[13px] font-semibold hover:bg-white/[0.07]">
+            <button type="button" onClick={() => setZoom(100)} className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-[13px] font-semibold hover:bg-white/[0.08]">
               Qurilmani to‘liq ko‘rsatish
             </button>
-            <div className="ml-auto flex items-center gap-1 rounded-xl border border-white/10 p-1">
+            <div className="ml-auto flex items-center gap-1 rounded-xl border border-white/10 bg-white/[0.03] p-1">
               <span className="px-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Boshqarish</span>
               <button
                 type="button"
                 onClick={() => setGuided(true)}
-                className={cn("rounded-lg px-2.5 py-1 text-[12.5px] font-semibold", guided ? "bg-teal-400 text-[#04211f]" : "text-slate-300")}
+                className={cn("rounded-lg px-2.5 py-1 text-[12.5px] font-semibold transition-all", guided ? "bg-gradient-to-r from-[#4F46E5] to-[#713CF4] text-white" : "text-slate-300")}
               >
                 Yo‘riqnoma bilan
               </button>
               <button
                 type="button"
                 onClick={() => setGuided(false)}
-                className={cn("rounded-lg px-2.5 py-1 text-[12.5px] font-semibold", !guided ? "bg-teal-400 text-[#04211f]" : "text-slate-300")}
+                className={cn("rounded-lg px-2.5 py-1 text-[12.5px] font-semibold transition-all", !guided ? "bg-gradient-to-r from-[#4F46E5] to-[#713CF4] text-white" : "text-slate-300")}
               >
                 Qo‘lda
               </button>
             </div>
-            <button type="button" onClick={toggleFullscreen} aria-label="To‘liq ekran" className="flex size-9 items-center justify-center rounded-xl border border-white/10 hover:bg-white/[0.07]">
+            <button type="button" onClick={toggleFullscreen} aria-label="To‘liq ekran" className="flex size-9 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.08]">
               <Maximize className="size-4" aria-hidden="true" />
             </button>
           </div>
 
           {/* Bench */}
-          <div className="relative flex min-h-[420px] flex-1 flex-col items-center justify-end overflow-hidden bg-[radial-gradient(ellipse_at_50%_80%,#26313d_0%,#141c25_70%)] px-4 pb-4 pt-28 sm:pt-16">
+          <div className="relative flex min-h-[420px] flex-1 flex-col items-center justify-end overflow-hidden bg-[radial-gradient(ellipse_at_50%_78%,rgba(22,139,255,0.24)_0%,#091A40_58%,#071638_100%)] px-4 pb-4 pt-28 sm:pt-16">
             <p
-              className="absolute left-1/2 top-3 z-10 max-w-[calc(100%-2rem)] -translate-x-1/2 rounded-xl border border-teal-400/30 bg-[#0f2a2c]/90 px-4 py-2 text-center text-[13px] font-medium text-teal-100"
+              className="absolute left-1/2 top-3 z-10 max-w-[calc(100%-2rem)] -translate-x-1/2 rounded-xl border border-[#20D7F5]/35 bg-[#091A40]/90 px-4 py-2 text-center text-[13px] font-medium text-cyan-100 shadow-[0_0_24px_-8px_rgba(32,215,245,0.5)] backdrop-blur-md"
               aria-live="polite"
             >
               {statusText}
@@ -992,7 +1011,7 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
                 type="button"
                 onClick={startReaction}
                 disabled={busy}
-                className="inline-flex items-center gap-2 rounded-xl bg-teal-400 px-5 py-2.5 text-[14px] font-semibold text-[#04211f] hover:bg-teal-300 disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#4F46E5] via-[#713CF4] to-[#2563EB] px-5 py-2.5 text-[14px] font-bold text-white shadow-[0_10px_28px_-6px_rgba(113,60,244,0.85)] transition-all hover:brightness-110 active:scale-95 disabled:opacity-50"
               >
                 <Play className="size-4" aria-hidden="true" />
                 {running ? "Reaksiya ketmoqda…" : demoPlaying ? "Namoyish…" : "Reaksiyani boshlash"}
@@ -1053,7 +1072,7 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
                         onClick={() => setCatalogCategory(category)}
                         className={cn(
                           "whitespace-nowrap rounded-lg px-3 py-2 text-[12.5px] font-semibold",
-                          catalogCategory === category ? "bg-teal-400 text-[#04211f]" : "border border-white/10 text-slate-300 hover:bg-white/[0.06]"
+                          catalogCategory === category ? "bg-gradient-to-r from-[#4F46E5] to-[#713CF4] text-white" : "border border-white/10 text-slate-300 hover:bg-white/[0.06]"
                         )}
                       >
                         {category}
@@ -1075,7 +1094,7 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
                                 type="button"
                                 onClick={() => placeVessel(id)}
                                 aria-label={`${vesselInfo[id].name}ni qo‘yish`}
-                                className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-teal-400 text-[#04211f] hover:bg-teal-300"
+                                className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-r from-[#2563EB] to-[#713CF4] text-white hover:brightness-110"
                               >
                                 <Plus className="size-4" strokeWidth={3} aria-hidden="true" />
                               </button>
@@ -1094,7 +1113,7 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
                                 type="button"
                                 onClick={() => addReagent(id)}
                                 aria-label={`${substances[id].formula} qo‘shish`}
-                                className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-teal-400 text-[#04211f] hover:bg-teal-300"
+                                className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-r from-[#2563EB] to-[#713CF4] text-white hover:brightness-110"
                               >
                                 <Plus className="size-4" strokeWidth={3} aria-hidden="true" />
                               </button>
@@ -1108,7 +1127,7 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
         </section>
 
         {/* Right panel */}
-        <aside className="order-3 flex min-h-0 flex-col border-white/10 bg-[#0d1a2a] lg:border-l">
+        <aside className="order-3 flex min-h-0 flex-col border-white/10 bg-[#091A40] lg:border-l">
           <div className="flex items-center justify-between gap-2 border-b border-white/10 p-3">
             {rightOpen ? <h2 className="pl-1 text-[15px] font-bold">Tajriba jarayoni</h2> : null}
             <button
@@ -1128,12 +1147,12 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
                   <p className={sectionLabel}>Joriy ssenariy</p>
                   <p className="mt-1 text-[17px] font-bold">{scenario.title}</p>
                   <div className="mt-2 flex flex-wrap items-center gap-2">
-                    <span className="rounded-full border border-teal-400/40 px-2.5 py-0.5 text-[12px] font-semibold text-teal-200">{scenario.tag}</span>
+                    <span className="rounded-full border border-[#20D7F5]/45 px-2.5 py-0.5 text-[12px] font-semibold text-cyan-200">{scenario.tag}</span>
                     <select
                       value={scenario.id}
                       onChange={(e) => selectScenario(e.target.value)}
                       aria-label="Ssenariyni almashtirish"
-                      className="ml-auto rounded-lg border border-white/10 bg-[#0b1622] px-2 py-1 text-[12.5px] text-slate-300"
+                      className="ml-auto rounded-lg border border-white/10 bg-[#071638] px-2 py-1 text-[12.5px] text-slate-300"
                     >
                       {scenarios.map((s) => (
                         <option key={s.id} value={s.id}>
@@ -1202,7 +1221,7 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
                       <select
                         value={hints}
                         onChange={(e) => setHints(e.target.value as Hints)}
-                        className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#0b1622] px-3 py-2.5 text-[13.5px] text-slate-200"
+                        className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#071638] px-3 py-2.5 text-[13.5px] text-slate-200"
                       >
                         <option value="short">Qisqa maslahatlar</option>
                         <option value="detailed">Batafsil izohlar</option>
@@ -1225,9 +1244,9 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
                           const ok = contents.includes(id) || history.includes(scenario.targets[0]);
                           return (
                             <p key={id} className="flex items-center gap-2 px-3 py-2">
-                              {ok ? <CheckCircle2 className="size-4 text-teal-400" aria-hidden="true" /> : <Circle className="size-4 text-slate-600" aria-hidden="true" />}
+                              {ok ? <CheckCircle2 className="size-4 text-[#20D7F5]" aria-hidden="true" /> : <Circle className="size-4 text-slate-600" aria-hidden="true" />}
                               {substances[id].formula}
-                              <span className={cn("ml-auto text-[11px] font-bold uppercase", ok ? "text-teal-300" : "text-amber-300")}>{ok ? "qo‘shildi" : "kerak"}</span>
+                              <span className={cn("ml-auto text-[11px] font-bold uppercase", ok ? "text-[#20D7F5]" : "text-amber-300")}>{ok ? "qo‘shildi" : "kerak"}</span>
                             </p>
                           );
                         })}
@@ -1235,9 +1254,9 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
                           <>
                             <p className={cn(sectionLabel, "px-3 py-2")}>Jihoz</p>
                             <p className="flex items-center gap-2 px-3 py-2">
-                              {vessel === scenario.vessel ? <CheckCircle2 className="size-4 text-teal-400" aria-hidden="true" /> : <Circle className="size-4 text-slate-600" aria-hidden="true" />}
+                              {vessel === scenario.vessel ? <CheckCircle2 className="size-4 text-[#20D7F5]" aria-hidden="true" /> : <Circle className="size-4 text-slate-600" aria-hidden="true" />}
                               {vesselInfo[scenario.vessel].name}
-                              <span className={cn("ml-auto text-[11px] font-bold uppercase", vessel === scenario.vessel ? "text-teal-300" : "text-amber-300")}>
+                              <span className={cn("ml-auto text-[11px] font-bold uppercase", vessel === scenario.vessel ? "text-[#20D7F5]" : "text-amber-300")}>
                                 {vessel === scenario.vessel ? "stolda" : "kerak"}
                               </span>
                             </p>
@@ -1245,7 +1264,7 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
                         ) : null}
                         <p className={cn(sectionLabel, "px-3 py-2")}>Sharoit</p>
                         <p className="flex items-center gap-2 px-3 py-2">
-                          <CheckCircle2 className={cn("size-4", !scenario.heat || heated ? "text-teal-400" : "text-slate-600")} aria-hidden="true" />
+                          <CheckCircle2 className={cn("size-4", !scenario.heat || heated ? "text-[#20D7F5]" : "text-slate-600")} aria-hidden="true" />
                           {scenario.heat ? "Qizdirish kerak" : "Qizdirish talab qilinmaydi"}
                         </p>
                       </div>
@@ -1258,7 +1277,7 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
                           {steps.map((step, i) => (
                             <li key={step.label} className="flex items-start gap-2.5 text-[13.5px]">
                               {doneSteps[i] ? (
-                                <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-teal-400" aria-hidden="true" />
+                                <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#20D7F5]" aria-hidden="true" />
                               ) : (
                                 <Circle className={cn("mt-0.5 size-4 shrink-0", i === nextStepIndex ? "text-amber-300" : "text-slate-600")} aria-hidden="true" />
                               )}
@@ -1312,7 +1331,7 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
                     ) : (
                       lastRun.performed.map((r) => (
                         <div key={r.id} className={cn(panel, "p-4")}>
-                          <p className="text-[11.5px] font-bold uppercase tracking-wider text-teal-300">{r.type}</p>
+                          <p className="text-[11.5px] font-bold uppercase tracking-wider text-[#20D7F5]">{r.type}</p>
                           <p className="mt-2 font-mono text-[14.5px] text-white">{r.equation}</p>
                           <p className={cn(sectionLabel, "mt-3")}>Kuzatuv</p>
                           <p className="mt-1 text-[13px] leading-relaxed text-slate-300">{r.observation}</p>
@@ -1348,7 +1367,7 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
                         <button
                           type="button"
                           onClick={() => window.print()}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-teal-500/30 bg-teal-500/10 px-3 py-1.5 text-[12px] font-semibold text-teal-300 hover:bg-teal-500/20"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-teal-500/30 bg-teal-500/10 px-3 py-1.5 text-[12px] font-semibold text-[#20D7F5] hover:bg-teal-500/20"
                         >
                           <Printer className="size-3.5" aria-hidden="true" />
                           Hisobotni chop etish (PDF)
@@ -1373,7 +1392,7 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
                   <p
                     className={cn(
                       "rounded-xl border px-3 py-2.5 text-[13.5px]",
-                      verdict.ok ? "border-teal-400/40 bg-teal-400/10 text-teal-100" : "border-amber-400/40 bg-amber-400/10 text-amber-100"
+                      verdict.ok ? "border-[#20D7F5]/45 bg-teal-400/10 text-teal-100" : "border-amber-400/40 bg-amber-400/10 text-amber-100"
                     )}
                   >
                     {verdict.text}

@@ -8,7 +8,11 @@ import { DatabaseSync } from "node:sqlite";
  * The schema is created/migrated automatically on first use.
  */
 
-const SCHEMA_VERSION = 1;
+// Bump whenever the schema below changes. Every statement is idempotent
+// (IF NOT EXISTS), so existing databases are brought up to date in place.
+// v2: quiz_results
+// v3: classes, class_members, assignments, error_notebook, xp_events, ai_conversations, ai_messages
+const SCHEMA_VERSION = 3;
 
 function migrate(db: DatabaseSync) {
   db.exec("PRAGMA journal_mode = WAL;");
@@ -92,12 +96,92 @@ function migrate(db: DatabaseSync) {
     );
     CREATE INDEX IF NOT EXISTS idx_results_user ON lab_results(user_id, created_at DESC);
 
+    CREATE TABLE IF NOT EXISTS quiz_results (
+      id          TEXT PRIMARY KEY,
+      user_id     TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      quiz_id     TEXT NOT NULL,
+      correct     INTEGER NOT NULL,
+      total       INTEGER NOT NULL,
+      score       INTEGER NOT NULL,
+      created_at  TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_quiz_user ON quiz_results(user_id, created_at DESC);
+
     CREATE TABLE IF NOT EXISTS email_outbox (
       id          TEXT PRIMARY KEY,
       to_email    TEXT NOT NULL,
       subject     TEXT NOT NULL,
       body        TEXT NOT NULL,
       created_at  TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS classes (
+      id          TEXT PRIMARY KEY,
+      teacher_id  TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      name        TEXT NOT NULL,
+      grade       TEXT NOT NULL DEFAULT '9-sinf',
+      join_code   TEXT NOT NULL UNIQUE COLLATE NOCASE,
+      created_at  TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_classes_teacher ON classes(teacher_id);
+
+    CREATE TABLE IF NOT EXISTS class_members (
+      id          TEXT PRIMARY KEY,
+      class_id    TEXT NOT NULL REFERENCES classes(id) ON DELETE CASCADE,
+      student_id  TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      joined_at   TEXT NOT NULL,
+      UNIQUE(class_id, student_id)
+    );
+    CREATE INDEX IF NOT EXISTS idx_class_members_student ON class_members(student_id);
+
+    CREATE TABLE IF NOT EXISTS assignments (
+      id          TEXT PRIMARY KEY,
+      class_id    TEXT NOT NULL REFERENCES classes(id) ON DELETE CASCADE,
+      title       TEXT NOT NULL,
+      type        TEXT NOT NULL CHECK (type IN ('experiment','quiz','course','dtm')),
+      ref_id      TEXT NOT NULL,
+      due_at      TEXT,
+      created_at  TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_assignments_class ON assignments(class_id);
+
+    CREATE TABLE IF NOT EXISTS error_notebook (
+      id              TEXT PRIMARY KEY,
+      user_id         TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      topic           TEXT NOT NULL,
+      question        TEXT NOT NULL,
+      wrong_answer    TEXT NOT NULL,
+      correct_answer  TEXT NOT NULL,
+      explanation     TEXT NOT NULL,
+      mastered        INTEGER NOT NULL DEFAULT 0,
+      created_at      TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_errors_user ON error_notebook(user_id, created_at DESC);
+
+    CREATE TABLE IF NOT EXISTS xp_events (
+      id          TEXT PRIMARY KEY,
+      user_id     TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      source      TEXT NOT NULL,
+      points      INTEGER NOT NULL,
+      created_at  TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_xp_user ON xp_events(user_id, created_at DESC);
+
+    CREATE TABLE IF NOT EXISTS ai_conversations (
+      id          TEXT PRIMARY KEY,
+      user_id     TEXT REFERENCES users(id) ON DELETE CASCADE,
+      mode        TEXT NOT NULL DEFAULT 'tutor',
+      title       TEXT NOT NULL,
+      created_at  TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS ai_messages (
+      id              TEXT PRIMARY KEY,
+      conversation_id TEXT NOT NULL REFERENCES ai_conversations(id) ON DELETE CASCADE,
+      role            TEXT NOT NULL CHECK (role IN ('user','assistant')),
+      content         TEXT NOT NULL,
+      rating          INTEGER,
+      created_at      TEXT NOT NULL
     );
   `);
   db.exec(`PRAGMA user_version = ${SCHEMA_VERSION};`);
@@ -112,10 +196,13 @@ function open(): DatabaseSync {
 }
 
 // Reuse a single connection across hot reloads in development.
-const globalForDb = globalThis as unknown as { __molaryaDb?: DatabaseSync };
+const globalForDb = globalThis as unknown as { __molaryaDb?: DatabaseSync; __molaryaSchema?: number };
 
 export function getDb(): DatabaseSync {
   if (!globalForDb.__molaryaDb) globalForDb.__molaryaDb = open();
+  // A hot reload can bring a newer schema than the cached connection was opened with.
+  else if (globalForDb.__molaryaSchema !== SCHEMA_VERSION) migrate(globalForDb.__molaryaDb);
+  globalForDb.__molaryaSchema = SCHEMA_VERSION;
   return globalForDb.__molaryaDb;
 }
 

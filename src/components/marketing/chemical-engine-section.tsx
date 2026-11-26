@@ -1,180 +1,88 @@
-"use client";
+import { Atom, Cpu, FlaskConical, Gauge, Sparkles } from "lucide-react";
+import { Link } from "@/i18n/navigation";
 
-import { Check, Circle } from "lucide-react";
+const ENGINE_LAYERS = [
+  {
+    title: "Deterministik Reaksiya Dvigateli",
+    desc: "Har bir tajriba haqiqiy stexiometrik qonunlar, eruvchanlik jadvali va metallar aktivlik qatoriga tayanadi.",
+    icon: Cpu,
+  },
+  {
+    title: "Kuzatuv ↔ Tenglama Bog‘liqligi",
+    desc: "Idishda cho‘kma yoki gaz paydo bo‘lgan zahoti uning balanslangan tenglamasi va ionli mexanizmi ko‘rsatiladi.",
+    icon: FlaskConical,
+  },
+  {
+    title: "Real pH & Harorat Modeli",
+    desc: "Kislota-asos balansi, indikator ranglari va termik parchalanish harorati aniq hisoblanadi.",
+    icon: Gauge,
+  },
+  {
+    title: "AI + Python Tekshiruvi",
+    desc: "AI Kimyo Ustoz javoblari deterministik hisoblash moduli orqali tekshiriladi — xato formulalar rad etiladi.",
+    icon: Atom,
+  },
+];
 
 export function ChemicalEngineSection() {
   return (
-    <section id="texnologiya" className="relative overflow-hidden bg-[#030c1e] text-white py-16 lg:py-24">
-      {/* Background radial gradient glow & grid overlay */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-20"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, rgba(56, 189, 248, 0.1) 1px, transparent 1px), linear-gradient(to bottom, rgba(56, 189, 248, 0.1) 1px, transparent 1px)",
-          backgroundSize: "32px 32px",
-        }}
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute top-1/4 left-1/2 -translate-x-1/2 h-[450px] w-[650px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(6,182,212,0.18),transparent_70%)] blur-3xl"
-        aria-hidden="true"
-      />
+    <section id="texnologiya" className="bg-background py-14 sm:py-20">
+      <div className="container-page">
+        <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-br from-[#071638] via-[#091A40] to-[#1A1652] p-6 text-white shadow-[0_30px_80px_-30px_rgba(7,22,56,0.75)] sm:p-10 lg:p-14">
+          <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#713CF4]/30 blur-[120px]" aria-hidden="true" />
+          <div className="pointer-events-none absolute -bottom-24 left-1/4 h-72 w-72 rounded-full bg-[#20D7F5]/20 blur-[110px]" aria-hidden="true" />
 
-      <div className="container-page relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Top Area: 2 Columns */}
-        <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-14">
-          {/* Left Column: Heading, description, callout */}
-          <div className="lg:col-span-6 max-w-xl">
-            <span className="text-[12px] font-bold tracking-widest text-[#38BDF8] uppercase">
-              TAJRIBA QANDAY ISHLAYDI
-            </span>
-
-            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl leading-[1.12]">
-              Molarya Chemical Engine
-            </h2>
-
-            <p className="mt-3 text-base sm:text-lg font-bold text-slate-100 leading-snug">
-              Kuzatuvni reaksiyaning kimyoviy mazmuni bilan bog&lsquo;laydi.
-            </p>
-
-            <p className="mt-4 text-[14.5px] leading-relaxed text-slate-300">
-              Mexanizm moddalar xossalari, tajriba sharoitlari va reaksiya mahsulotlarini
-              bog&lsquo;laydi. Bu kuzatuvni shunchaki animatsiya orqali emas, uning sababini
-              tushuntirish orqali o&lsquo;rganishga yordam beradi.
-            </p>
-
-            {/* Status callout banner */}
-            <div className="mt-7 rounded-xl border border-cyan-800/40 bg-cyan-950/25 p-4 text-[13px] text-slate-300 leading-relaxed backdrop-blur-xs">
-              <strong className="text-white font-semibold">Platforma rivojlanmoqda.</strong>{" "}
-              Quyida mavjud imkoniyatlar va rejalashtirilgan ishlar alohida
-              ko&lsquo;rsatilgan. Yangi hisoblash modellari ilmiy tekshiruvni talab qiladi.
-            </div>
-          </div>
-
-          {/* Right Column: Engine Architecture Diagram */}
-          <div className="lg:col-span-6 flex justify-center">
-            <div className="w-full max-w-[500px] rounded-2xl border border-cyan-900/40 bg-[#06152d]/80 p-6 sm:p-7 shadow-2xl backdrop-blur-md">
-              {/* Top 3 Input boxes */}
-              <div className="grid grid-cols-3 gap-3">
-                <div className="rounded-xl border border-cyan-800/50 bg-[#0a1e3b]/90 p-3 text-center">
-                  <div className="text-[12.5px] font-semibold text-white">Moddalar</div>
-                  <div className="text-[11px] text-cyan-200/70">(xossalar)</div>
-                </div>
-                <div className="rounded-xl border border-cyan-800/50 bg-[#0a1e3b]/90 p-3 text-center">
-                  <div className="text-[12.5px] font-semibold text-white">Reaksiyalar</div>
-                  <div className="text-[11px] text-cyan-200/70">(sharoitlar)</div>
-                </div>
-                <div className="rounded-xl border border-cyan-800/50 bg-[#0a1e3b]/90 p-3 text-center">
-                  <div className="text-[12.5px] font-semibold text-white">Natijalar</div>
-                  <div className="text-[11px] text-cyan-200/70">(mahsulotlar)</div>
-                </div>
-              </div>
-
-              {/* Connecting Down Arrows */}
-              <div className="my-2.5 flex justify-around text-cyan-400">
-                <span className="text-xs">↓</span>
-                <span className="text-xs">↓</span>
-                <span className="text-xs">↓</span>
-              </div>
-
-              {/* Central Glowing Engine Node */}
-              <div className="rounded-xl border-2 border-cyan-400/80 bg-gradient-to-b from-[#0a2c5a] to-[#04152e] py-3.5 px-6 text-center shadow-[0_0_30px_rgba(6,182,212,0.3)]">
-                <div className="text-[15px] font-bold text-white tracking-wide">Molarya</div>
-                <div className="text-[15px] font-extrabold text-cyan-300 tracking-wide">
+          <div className="relative grid items-center gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#20D7F5]/35 bg-[#20D7F5]/10 px-3.5 py-1 text-xs font-bold text-[#20D7F5]">
+                <Sparkles className="size-3.5" />
+                Kimyo-Lab Core
+              </span>
+              <h2 className="mt-4 text-3xl font-black leading-tight tracking-tight sm:text-4xl">
+                Molarya{" "}
+                <span className="bg-gradient-to-r from-[#20D7F5] via-[#60A5FA] to-[#A855F7] bg-clip-text text-transparent">
                   Chemical Engine
-                </div>
+                </span>
+              </h2>
+              <p className="mt-3 text-[15px] leading-relaxed text-slate-300">
+                Kuzatuvni reaksiyaning kimyoviy mazmuni bilan bog‘laydi. O‘quvchi shunchaki animatsiya emas, balki har bir atom va ionning mantiqini tushunadi.
+              </p>
+
+              <div className="mt-6 rounded-2xl border border-white/10 bg-white/5 p-4 font-mono text-xs text-cyan-200 backdrop-blur">
+                <p className="text-slate-400">{"// Real vaqtdagi reaksiya oqimi"}</p>
+                <p className="mt-1.5">Input: [CuSO₄(aq), NaOH(aq)] + Δ(t°)</p>
+                <p className="text-[#20D7F5]">→ Cu(OH)₂↓ (havorang) → CuO↓ (qora) + H₂O</p>
               </div>
 
-              {/* Connecting Down Arrows */}
-              <div className="my-2.5 flex justify-around text-cyan-400">
-                <span className="text-xs">↓</span>
-                <span className="text-xs">↓</span>
-                <span className="text-xs">↓</span>
+              <div className="mt-6">
+                <Link
+                  href="/reactions"
+                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#4F46E5] to-[#713CF4] px-5 py-3 text-sm font-bold text-white shadow-[0_10px_28px_-8px_rgba(113,60,244,0.85)] transition-all hover:brightness-110"
+                >
+                  Reaksiyalar Ensiklopediyasini ochish →
+                </Link>
               </div>
+            </div>
 
-              {/* Bottom 3 Output boxes */}
-              <div className="grid grid-cols-3 gap-3">
-                <div className="rounded-xl border border-cyan-800/50 bg-[#0a1e3b]/90 p-3 text-center">
-                  <div className="text-[12.5px] font-semibold text-white">2D</div>
-                  <div className="text-[11px] text-cyan-200/70">tasvirlash</div>
-                </div>
-                <div className="rounded-xl border border-cyan-800/50 bg-[#0a1e3b]/90 p-3 text-center">
-                  <div className="text-[12.5px] font-semibold text-white">3D</div>
-                  <div className="text-[11px] text-cyan-200/70">tasvirlash</div>
-                </div>
-                <div className="rounded-xl border border-cyan-800/50 bg-[#0a1e3b]/90 p-3 text-center">
-                  <div className="text-[12.5px] font-semibold text-white">O&lsquo;rganish</div>
-                  <div className="text-[11px] text-cyan-200/70">interfeys</div>
-                </div>
-              </div>
+            <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+              {ENGINE_LAYERS.map((layer) => {
+                const Icon = layer.icon;
+                return (
+                  <div
+                    key={layer.title}
+                    className="rounded-2xl border border-white/10 bg-white/[0.05] p-5 backdrop-blur-md transition-all hover:border-[#20D7F5]/40 hover:bg-white/[0.08]"
+                  >
+                    <span className="flex size-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#2563EB] to-[#713CF4] text-[#20D7F5]">
+                      <Icon className="size-5" />
+                    </span>
+                    <h3 className="mt-4 text-base font-extrabold text-white">{layer.title}</h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-slate-300">{layer.desc}</p>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
-
-        {/* Divider */}
-        <div className="my-12 border-t border-cyan-900/40" />
-
-        {/* Bottom Area: 2 Columns (Current vs Roadmap) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14">
-          {/* Column 1: Mexanizm hozir */}
-          <div>
-            <div className="flex items-center gap-2.5 text-base font-bold text-white">
-              <span className="size-2 rounded-full bg-emerald-400" aria-hidden="true" />
-              <span>Mexanizm hozir:</span>
-            </div>
-
-            <ul className="mt-4 space-y-3">
-              <li className="flex items-start gap-2.5 text-[14px] text-slate-300">
-                <Check className="size-4 shrink-0 text-emerald-400 mt-0.5" aria-hidden="true" />
-                <span>Moddalar, reaksiyalar va ularning natijalarini bog&lsquo;laydi.</span>
-              </li>
-              <li className="flex items-start gap-2.5 text-[14px] text-slate-300">
-                <Check className="size-4 shrink-0 text-emerald-400 mt-0.5" aria-hidden="true" />
-                <span>Virtual tajribalar uchun yagona mantiqni ta&lsquo;minlaydi.</span>
-              </li>
-              <li className="flex items-start gap-2.5 text-[14px] text-slate-300">
-                <Check className="size-4 shrink-0 text-emerald-400 mt-0.5" aria-hidden="true" />
-                <span>Ilmiy modelni tasvirlashdan bosqichma-bosqich ajratmoqda.</span>
-              </li>
-            </ul>
-          </div>
-
-          {/* Column 2: Rivojlanish yo'nalishlari */}
-          <div>
-            <div className="flex items-center gap-2.5 text-base font-bold text-white">
-              <Circle className="size-2.5 text-sky-400" aria-hidden="true" />
-              <span>Rivojlanish yo&lsquo;nalishlari:</span>
-            </div>
-
-            <ul className="mt-4 space-y-3">
-              <li className="flex items-start gap-2.5 text-[14px] text-slate-300">
-                <Circle className="size-3 shrink-0 text-sky-400 mt-1" aria-hidden="true" />
-                <span>Modda miqdori va reaksiya sharoitlarini tekshirish.</span>
-              </li>
-              <li className="flex items-start gap-2.5 text-[14px] text-slate-300">
-                <Circle className="size-3 shrink-0 text-sky-400 mt-1" aria-hidden="true" />
-                <span>Moddalarning agregat holatlarini qo&lsquo;llab-quvvatlash.</span>
-              </li>
-              <li className="flex items-start gap-2.5 text-[14px] text-slate-300">
-                <Circle className="size-3 shrink-0 text-sky-400 mt-1" aria-hidden="true" />
-                <span>Termodinamika, kinetika va muvozanat.</span>
-              </li>
-              <li className="flex items-start gap-2.5 text-[14px] text-slate-300">
-                <Circle className="size-3 shrink-0 text-sky-400 mt-1" aria-hidden="true" />
-                <span>Tashqi ilovalar uchun API.</span>
-              </li>
-              <li className="flex items-start gap-2.5 text-[14px] text-slate-300">
-                <Circle className="size-3 shrink-0 text-sky-400 mt-1" aria-hidden="true" />
-                <span>Ilmiy tekshiruvdan keyingi maxsus yechimlar.</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        {/* Disclaimer Note at the Bottom */}
-        <p className="mt-12 text-xs text-slate-400">
-          O&lsquo;quv platformasi. Sanoat jarayonlarini aniq modellashtirish uchun mo&lsquo;ljallanmagan.
-        </p>
       </div>
     </section>
   );

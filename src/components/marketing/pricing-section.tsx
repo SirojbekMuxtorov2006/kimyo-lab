@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Check } from "lucide-react";
+import { Check, Crown, Sparkles } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
@@ -11,7 +11,6 @@ interface Plan {
   id: string;
   name: string;
   audience: string;
-  /** Monthly price in UZS; null means the price is negotiated. */
   monthly: number | null;
   unit: string;
   features: string[];
@@ -29,42 +28,42 @@ const plans: Plan[] = [
     unit: "doimiy",
     features: [
       "Oyiga 5 ta virtual tajriba",
-      "Davriy jadval va moddalar katalogi",
-      "Reaksiya tenglamalari va izohlar",
+      "118 element davriy jadvali",
+      "Asosiy kalkulyator va reaksiyalar",
     ],
-    cta: "Laboratoriyani ochish",
+    cta: "Bepul boshlash",
     href: "/virtual-lab",
   },
   {
     id: "student",
     name: "O‘quvchi Pro",
-    audience: "Mustaqil o‘rganuvchilar",
-    monthly: 29_000,
+    audience: "Abituriyent va o‘quvchilar",
+    monthly: 39_000,
     unit: "so‘m / oy",
     features: [
-      "Cheksiz tajribalar",
-      "2D va 3D modellar",
-      "Tajribalar jurnali va tarixi",
-      "Imtihonga tayyorlov ssenariylari",
+      "Cheksiz virtual tajribalar & 3D molekulalar",
+      "AI Kimyo Ustoz + Masala Yechuvchi (OCR)",
+      "DTM / BMB, Milliy Sertifikat va Olimpiada",
+      "Shaxsiy XP, tahlil va xatolar daftari",
     ],
     cta: "Pro’ni boshlash",
     href: "/register?plan=student",
+    highlighted: true,
   },
   {
     id: "teacher",
-    name: "O‘qituvchi",
+    name: "O‘qituvchi Pro",
     audience: "Sinf bilan ishlash",
-    monthly: 59_000,
+    monthly: 79_000,
     unit: "so‘m / oy",
     features: [
-      "Katta ekran uchun namoyish rejimi",
-      "35 tagacha o‘quvchi uchun sinf",
-      "Topshiriqlar va baholash",
-      "Tayyor dars ssenariylari",
+      "Katta ekran namoyish rejimi",
+      "Cheksiz sinf va o‘quvchilar boshqaruvi",
+      "Test konstruktori va avtomatik baholash",
+      "Excel / PDF sinf hisobotlari",
     ],
     cta: "O‘qituvchi tarifini tanlash",
     href: "/register?plan=teacher",
-    highlighted: true,
   },
   {
     id: "school",
@@ -73,173 +72,135 @@ const plans: Plan[] = [
     monthly: null,
     unit: "yillik litsenziya",
     features: [
-      "Cheksiz o‘qituvchi va o‘quvchilar",
-      "Muassasa bo‘yicha tahlillar",
+      "200+ o‘quvchi va barcha o‘qituvchilar",
+      "Maktab admin paneli va tahlillar",
       "O‘qituvchilarni o‘qitish (onboarding)",
-      "3 oylik bepul pilot",
+      "3 oylik bepul pilot sinovi",
     ],
     cta: "Pilot so‘rash",
     href: "/contact?topic=school",
   },
 ];
 
-const strategy = [
-  {
-    step: "01",
-    title: "Bepul pilot",
-    description:
-      "Maktablarga 3 oylik bepul sinov. Hisor tajribasi kabi real darsda natija ko‘rsatamiz va o‘qituvchi fikrini yig‘amiz.",
-  },
-  {
-    step: "02",
-    title: "Maktab litsenziyasi (B2B)",
-    description:
-      "Asosiy daromad: yillik litsenziya — 1 o‘quvchi uchun ~6 000 so‘m/yil. Kimyo kabineti jihozlaridan 50 baravar arzon.",
-  },
-  {
-    step: "03",
-    title: "Hududiy shartnomalar (B2G)",
-    description:
-      "Xalq ta’limi bo‘limlari bilan tuman va viloyat miqyosida ulgurji litsenziyalar. Sotuv sikli uzun, lekin hajm katta.",
-  },
-  {
-    step: "04",
-    title: "Freemium o‘quvchilar (B2C)",
-    description:
-      "Bepul tarif maktabdan uyga o‘tadi: o‘quvchi uyda takrorlash va imtihonga tayyorlov uchun Pro’ga o‘tadi.",
-  },
-];
-
-// Fixed grouping so server and browser render identical text ("29 000").
-function formatSum(value: number) {
-  return String(value).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-}
-
-function priceLabel(plan: Plan, billing: Billing) {
-  if (plan.monthly === null) return "Kelishuv";
-  if (plan.monthly === 0) return "0";
-  // Yearly billing: two months free (≈17% off), shown as the monthly equivalent.
-  const value = billing === "yearly" ? Math.round((plan.monthly * 10) / 12 / 100) * 100 : plan.monthly;
-  return formatSum(value);
+function formatUzs(amount: number): string {
+  return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 }
 
 export function PricingSection() {
   const [billing, setBilling] = React.useState<Billing>("monthly");
 
   return (
-    <section id="narxlar" className="scroll-mt-20 border-t border-slate-100 bg-white py-14 lg:py-20">
-      <div className="container-page mx-auto max-w-7xl">
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-          <div className="max-w-2xl">
-            <h2 className="text-2xl font-bold leading-tight tracking-tight text-slate-900 sm:text-3xl lg:text-4xl">
-              Oddiy va tushunarli narxlar
-            </h2>
-            <p className="mt-2 text-[14.5px] text-slate-500 sm:text-base">
-              Bepul boshlang. Sinf yoki butun maktab uchun kerak bo‘lganda kengaytiring.
-            </p>
-          </div>
+    <section id="narxlar" className="bg-background py-14 sm:py-20">
+      <div className="container-page">
+        <div className="mx-auto max-w-2xl text-center">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#713CF4]/10 px-3.5 py-1 text-xs font-bold text-[#713CF4] dark:text-violet-300">
+            <Sparkles className="size-3.5" />
+            Shaffof Tariflar
+          </span>
+          <h2 className="mt-4 text-3xl font-black tracking-tight text-foreground sm:text-4xl">
+            Oddiy va{" "}
+            <span className="bg-gradient-to-r from-[#2563EB] to-[#713CF4] bg-clip-text text-transparent">
+              tushunarli narxlar.
+            </span>
+          </h2>
+          <p className="mt-3 text-sm text-muted-foreground sm:text-base">
+            Click, Payme va Uzum orqali xavfsiz to‘lov. Istalgan vaqtda o‘zgartirish mumkin.
+          </p>
 
-          <div
-            role="radiogroup"
-            aria-label="To‘lov davri"
-            className="inline-grid w-fit grid-cols-2 rounded-xl border border-slate-200 bg-slate-50 p-1"
-          >
-            {(["monthly", "yearly"] as const).map((mode) => (
-              <button
-                key={mode}
-                type="button"
-                role="radio"
-                aria-checked={billing === mode}
-                onClick={() => setBilling(mode)}
-                className={cn(
-                  "rounded-lg px-4 py-2 text-[13px] font-semibold transition-colors",
-                  billing === mode ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-900"
-                )}
-              >
-                {mode === "monthly" ? "Oylik" : "Yillik · 2 oy bepul"}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:mt-10 lg:grid-cols-4">
-          {plans.map((plan) => (
-            <div
-              key={plan.id}
+          <div className="mt-6 inline-flex items-center gap-1 rounded-full border border-[#DCE3F6] bg-card p-1 shadow-sm dark:border-border">
+            <button
+              type="button"
+              onClick={() => setBilling("monthly")}
               className={cn(
-                "relative flex flex-col rounded-2xl border bg-white p-6",
-                plan.highlighted ? "border-brand ring-1 ring-brand" : "border-slate-200/80"
+                "rounded-full px-4 py-1.5 text-xs font-bold transition-all",
+                billing === "monthly" ? "bg-gradient-to-r from-[#4F46E5] to-[#713CF4] text-white shadow-sm" : "text-muted-foreground hover:text-foreground"
               )}
             >
-              {plan.highlighted ? (
-                <span className="absolute -top-3 left-6 rounded-full bg-brand-gradient px-2.5 py-0.5 text-[11px] font-semibold text-white">
-                  Tavsiya etiladi
-                </span>
-              ) : null}
-              <h3 className="text-[16px] font-bold text-slate-900">{plan.name}</h3>
-              <p className="mt-1 text-[13px] text-slate-500">{plan.audience}</p>
+              Oylik to‘lov
+            </button>
+            <button
+              type="button"
+              onClick={() => setBilling("yearly")}
+              className={cn(
+                "rounded-full px-4 py-1.5 text-xs font-bold transition-all",
+                billing === "yearly" ? "bg-gradient-to-r from-[#4F46E5] to-[#713CF4] text-white shadow-sm" : "text-muted-foreground hover:text-foreground"
+              )}
+            >
+              Yillik (−20% chegirma)
+            </button>
+          </div>
+        </div>
 
-              <p className="mt-5 flex items-baseline gap-1.5">
-                <span className="text-[30px] font-extrabold tracking-tight text-slate-900">
-                  {priceLabel(plan, billing)}
-                </span>
-                <span className="text-[13px] font-medium text-slate-500">
-                  {plan.monthly ? plan.unit : plan.monthly === 0 ? "so‘m" : ""}
-                </span>
-              </p>
-              <p className="mt-0.5 h-4 text-[12px] text-slate-400">
-                {plan.monthly === null
-                  ? plan.unit
-                  : plan.monthly > 0 && billing === "yearly"
-                    ? `yiliga ${formatSum(plan.monthly * 10)} so‘m`
-                    : plan.monthly === 0
-                      ? plan.unit
-                      : ""}
-              </p>
-
-              <ul className="mt-6 flex flex-1 flex-col gap-2.5">
-                {plan.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-2.5 text-[14px] leading-snug text-slate-600">
-                    <Check className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden="true" />
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-
-              <Link
-                href={plan.href}
+        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          {plans.map((plan) => {
+            const price =
+              plan.monthly === null
+                ? null
+                : billing === "yearly"
+                  ? Math.round(plan.monthly * 0.8)
+                  : plan.monthly;
+            return (
+              <div
+                key={plan.id}
                 className={cn(
-                  "mt-7 inline-flex items-center justify-center rounded-xl px-4 py-3 text-[14px] font-semibold transition-colors",
+                  "relative flex flex-col justify-between rounded-3xl border p-6 transition-all duration-300 hover:-translate-y-1",
                   plan.highlighted
-                    ? "btn-brand text-white"
-                    : "border border-slate-200 text-slate-800 hover:bg-slate-50"
+                    ? "border-[#713CF4]/60 bg-gradient-to-b from-[#071638] via-[#0E1E52] to-[#1E1B5E] text-white shadow-[0_24px_60px_-20px_rgba(113,60,244,0.65)]"
+                    : "border-[#DCE3F6] bg-card text-foreground shadow-[0_14px_38px_-22px_rgba(7,22,56,0.18)] dark:border-border"
                 )}
               >
-                {plan.cta}
-              </Link>
-            </div>
-          ))}
-        </div>
+                {plan.highlighted && (
+                  <span className="absolute -top-3 left-1/2 inline-flex -translate-x-1/2 items-center gap-1 rounded-full bg-gradient-to-r from-[#20D7F5] to-[#713CF4] px-3 py-0.5 text-[11px] font-bold text-white shadow-md">
+                    <Crown className="size-3" /> Eng mashhur
+                  </span>
+                )}
 
-        <div className="mt-14 rounded-2xl border border-slate-200/80 bg-slate-50/60 p-6 sm:p-8 lg:mt-16">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
-            <h3 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">Biznes strategiya</h3>
-            <p className="text-[13.5px] text-slate-500">Pilotdan hududiy miqyosgacha — to‘rt bosqich</p>
-          </div>
-          <ol className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {strategy.map((item) => (
-              <li key={item.step}>
-                <span className="text-[13px] font-bold text-brand">{item.step}</span>
-                <p className="mt-1.5 text-[15px] font-bold text-slate-900">{item.title}</p>
-                <p className="mt-1.5 text-[13.5px] leading-relaxed text-slate-500">{item.description}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
+                <div>
+                  <p className={cn("text-xs font-bold uppercase tracking-wider", plan.highlighted ? "text-[#20D7F5]" : "text-[#713CF4] dark:text-violet-300")}>
+                    {plan.audience}
+                  </p>
+                  <h3 className="mt-1 text-xl font-black">{plan.name}</h3>
 
-        <p className="mt-6 text-[12.5px] text-slate-400">
-          Narxlar QQSsiz ko‘rsatilgan. Maktab va oliygohlar uchun narx o‘quvchilar soniga qarab belgilanadi.
-        </p>
+                  <div className="mt-4 flex items-baseline gap-1.5">
+                    {price === null ? (
+                      <span className="text-2xl font-black">Kelishuv asosida</span>
+                    ) : price === 0 ? (
+                      <span className="text-3xl font-black">0 so‘m</span>
+                    ) : (
+                      <>
+                        <span className="text-3xl font-black">{formatUzs(price)}</span>
+                        <span className={cn("text-xs font-medium", plan.highlighted ? "text-slate-300" : "text-muted-foreground")}>
+                          {plan.unit}
+                        </span>
+                      </>
+                    )}
+                  </div>
+
+                  <ul className="mt-6 space-y-2.5 text-sm">
+                    {plan.features.map((feat) => (
+                      <li key={feat} className="flex items-start gap-2">
+                        <Check className={cn("mt-0.5 size-4 shrink-0", plan.highlighted ? "text-[#20D7F5]" : "text-emerald-500")} />
+                        <span className={plan.highlighted ? "text-slate-200" : "text-muted-foreground"}>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <Link
+                  href={plan.href}
+                  className={cn(
+                    "mt-7 inline-flex w-full items-center justify-center rounded-xl py-3 text-sm font-bold transition-all active:scale-95",
+                    plan.highlighted
+                      ? "bg-gradient-to-r from-[#4F46E5] via-[#713CF4] to-[#20D7F5] text-white shadow-lg hover:brightness-110"
+                      : "border border-[#DCE3F6] bg-muted/60 text-foreground hover:border-[#713CF4]/50 hover:bg-[#713CF4] hover:text-white dark:border-border"
+                  )}
+                >
+                  {plan.cta}
+                </Link>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
