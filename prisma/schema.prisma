@@ -1,0 +1,285 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  student
+  parent
+  teacher
+  tutor
+  school_admin
+  district_admin
+  admin
+}
+
+enum SubscriptionPlan {
+  free
+  student_pro
+  teacher_pro
+  family
+  school
+  whitelabel
+}
+
+enum SubscriptionStatus {
+  active
+  past_due
+  canceled
+  expired
+  trialing
+}
+
+enum PaymentProvider {
+  click
+  payme
+  uzum
+  promo
+  referral
+}
+
+enum PaymentStatus {
+  pending
+  paid
+  failed
+  refunded
+}
+
+enum QuestionType {
+  mcq
+  numeric
+  open
+}
+
+enum QuestionSource {
+  dtm
+  olympiad
+  school
+  ai
+}
+
+model School {
+  id          String    @id @default(uuid())
+  name        String
+  region      String
+  district    String
+  type        String    @default("general")
+  plan        String    @default("free")
+  pilotEndsAt DateTime?
+  createdAt   DateTime  @default(now())
+
+  users   User[]
+  classes Class[]
+}
+
+model User {
+  id           String    @id @default(uuid())
+  name         String
+  email        String    @unique
+  passwordHash String
+  emailVerified Boolean  @default(false)
+  phone        String?   @unique
+  telegramId   String?   @unique
+  role         UserRole  @default(student)
+  grade        String?
+  region       String?
+  district     String?
+  schoolId     String?
+  locale       String    @default("uz")
+  avatarUrl    String?
+  referralCode String?   @unique
+  referredById String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  school         School?           @relation(fields: [schoolId], references: [id], onDelete: SetNull)
+  referredBy     User?             @relation("UserReferrals", fields: [referredById], references: [id], onDelete: SetNull)
+  referrals      User[]            @relation("UserReferrals")
+  subscriptions  Subscription[]
+  payments       Payment[]
+  events         Event[]
+  attempts       Attempt[]
+  mistakes       MistakeNotebook[]
+  topicMasteries TopicMastery[]
+  taughtClasses  Class[]           @relation("TeacherClasses")
+  classMembers   ClassMember[]
+  parentLinks    ParentLink[]      @relation("ParentToStudent")
+  studentParents ParentLink[]      @relation("StudentToParent")
+}
+
+model Subscription {
+  id       String             @id @default(uuid())
+  userId   String
+  plan     SubscriptionPlan   @default(free)
+  status   SubscriptionStatus @default(active)
+  startsAt DateTime           @default(now())
+  endsAt   DateTime?
+  provider PaymentProvider?
+  amount   Int                @default(0)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, status])
+}
+
+model Payment {
+  id         String          @id @default(uuid())
+  userId     String
+  amount     Int
+  provider   PaymentProvider
+  status     PaymentStatus   @default(pending)
+  externalId String?         @unique
+  meta       Json?
+  createdAt  DateTime        @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model Event {
+  id        String   @id @default(uuid())
+  userId    String?
+  type      String
+  payload   Json?
+  createdAt DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([type, createdAt])
+  @@index([userId, createdAt])
+}
+
+model Topic {
+  id       String  @id @default(uuid())
+  slug     String  @unique
+  title_uz String
+  title_ru String
+  title_en String
+  grade    Int
+  parentId String?
+
+  parent    Topic?         @relation("TopicHierarchy", fields: [parentId], references: [id], onDelete: SetNull)
+  children  Topic[]        @relation("TopicHierarchy")
+  questions Question[]
+  masteries TopicMastery[]
+}
+
+model Question {
+  id          String         @id @default(uuid())
+  topicId     String
+  type        QuestionType   @default(mcq)
+  difficulty  Int            @default(1)
+  body        Json
+  options     Json?
+  answer      Json
+  explanation Json
+  source      QuestionSource @default(school)
+  dtmWeight   Float          @default(3.1)
+  createdAt   DateTime       @default(now())
+
+  topic    Topic             @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  answers  AttemptAnswer[]
+  mistakes MistakeNotebook[]
+
+  @@index([topicId, difficulty])
+}
+
+model Attempt {
+  id          String    @id @default(uuid())
+  userId      String
+  quizId      String?
+  examId      String?
+  score       Float
+  maxScore    Float
+  durationSec Int       @default(0)
+  startedAt   DateTime  @default(now())
+  finishedAt  DateTime?
+
+  user     User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  answers  AttemptAnswer[]
+  mistakes MistakeNotebook[]
+
+  @@index([userId, startedAt])
+}
+
+model AttemptAnswer {
+  id         String  @id @default(uuid())
+  attemptId  String
+  questionId String
+  answer     Json
+  isCorrect  Boolean
+  timeSec    Int     @default(0)
+
+  attempt  Attempt  @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@index([attemptId])
+}
+
+model MistakeNotebook {
+  id         String   @id @default(uuid())
+  userId     String
+  questionId String
+  attemptId  String?
+  resolved   Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  attempt  Attempt? @relation(fields: [attemptId], references: [id], onDelete: SetNull)
+
+  @@index([userId, resolved])
+}
+
+model TopicMastery {
+  userId    String
+  topicId   String
+  mastery   Int      @default(0)
+  updatedAt DateTime @updatedAt
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  topic Topic @relation(fields: [topicId], references: [id], onDelete: Cascade)
+
+  @@id([userId, topicId])
+}
+
+model Class {
+  id        String   @id @default(uuid())
+  schoolId  String?
+  teacherId String
+  name      String
+  grade     String
+  joinCode  String   @unique
+  createdAt DateTime @default(now())
+
+  school  School?       @relation(fields: [schoolId], references: [id], onDelete: SetNull)
+  teacher User          @relation("TeacherClasses", fields: [teacherId], references: [id], onDelete: Cascade)
+  members ClassMember[]
+}
+
+model ClassMember {
+  classId  String
+  userId   String
+  joinedAt DateTime @default(now())
+
+  classroom Class @relation(fields: [classId], references: [id], onDelete: Cascade)
+  user      User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([classId, userId])
+}
+
+model ParentLink {
+  parentId  String
+  studentId String
+  createdAt DateTime @default(now())
+
+  parent  User @relation("ParentToStudent", fields: [parentId], references: [id], onDelete: Cascade)
+  student User @relation("StudentToParent", fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@id([parentId, studentId])
+}

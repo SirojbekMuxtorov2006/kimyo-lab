@@ -126,7 +126,7 @@ export function HeroShowcase() {
               </div>
               <div className="flex items-center gap-2 rounded-lg bg-white/5 px-4 py-1 font-mono text-[11px] sm:text-xs text-slate-300 border border-white/5">
                 <span className="text-emerald-400">https://</span>
-                <span className="text-white font-semibold">molarya.uz</span>
+                <span className="text-white font-semibold">kimyolab.uz</span>
                 <span className="text-slate-400">/virtual-lab</span>
               </div>
               <div className="flex items-center gap-1.5 text-[11px] text-emerald-400 font-semibold bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
@@ -139,7 +139,7 @@ export function HeroShowcase() {
             <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-950">
               <Image
                 src="/images/product/virtual-lab.jpg"
-                alt="Molarya UZ Virtual Kimyo Laboratoriyasi"
+                alt="KimyoLab Virtual Kimyo Laboratoriyasi"
                 width={2880}
                 height={1720}
                 priority

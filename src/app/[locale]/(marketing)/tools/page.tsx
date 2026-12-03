@@ -1,20 +1,25 @@
-import { SparklesIcon, WrenchIcon } from "lucide-react";
+import type { Metadata } from "next";
+import { WrenchIcon } from "lucide-react";
+import { getTranslations } from "next-intl/server";
 import { PageHero } from "@/components/shared/page-hero";
 import { ToolsHub } from "@/components/tools/tools-hub";
 
-export const metadata = {
-  title: "Kimyogar Asboblari — Molar massa, Balanslagich, Eruvchanlik | Molarya UZ",
-  description:
-    "Molar massa hisoblagich, kimyoviy tenglama muvozanatlagich, eruvchanlik jadvali va eritmalar konsentratsiyasi kalkulyatori.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("SecondaryPages.tools");
+  return {
+    title: t("metaTitle"),
+    description: t("metaDesc"),
+  };
+}
 
-export default function ToolsPage() {
+export default async function ToolsPage() {
+  const t = await getTranslations("SecondaryPages.tools");
   return (
     <>
       <PageHero
-        eyebrow="Interaktiv Asboblar to‘plami"
-        title="Kimyogarning Raqamli Ish Stoli"
-        description="Kimyoviy tenglamalarni bir zumda muvozanatlang, molar massani hisoblang, eruvchanlik jadvalini o‘rganing va DTM testlarida o‘z bilimingizni sinang."
+        eyebrow={t("eyebrow")}
+        title={t("title")}
+        description={t("description")}
         icon={WrenchIcon}
       />
       <div className="container-page py-10 sm:py-14">

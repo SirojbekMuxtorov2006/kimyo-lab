@@ -1,16 +1,16 @@
 export const siteConfig = {
-  name: "MOLARYA UZ",
+  name: "KimyoLab",
   tagline: "Kimyoni ko‘r, tajriba qil va tushun!",
   description:
     "Virtual kimyo laboratoriyasi, interaktiv 3D molekulalar va AI repetitor — O‘zbekiston ta’limi uchun.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://molarya.uz",
-  email: "hello@molarya.uz",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://kimyolab.uz",
+  email: "hello@kimyolab.uz",
   phone: "+998 (71) 200-00-00",
-  location: "Toshkent, O‘zbekiston",
+  location: "Samarqand, O‘zbekiston",
   social: {
-    telegram: "https://t.me/molarya_uz",
-    instagram: "https://instagram.com/molarya_uz",
-    youtube: "https://youtube.com/@molarya_uz",
+    telegram: "https://t.me/kimyolab_uz",
+    instagram: "https://instagram.com/kimyolab_uz",
+    youtube: "https://youtube.com/@kimyolab_uz",
   },
 } as const;
 

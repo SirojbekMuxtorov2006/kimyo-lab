@@ -59,9 +59,9 @@ export function clientIp(request: Request): string {
 }
 
 /* Simple fixed-window in-memory rate limiter (per process). */
-const buckets = (globalThis as unknown as { __molaryaRate?: Map<string, { count: number; reset: number }> })
-  .__molaryaRate ?? new Map<string, { count: number; reset: number }>();
-(globalThis as unknown as { __molaryaRate?: typeof buckets }).__molaryaRate = buckets;
+const buckets = (globalThis as unknown as { __kimyolabRate?: Map<string, { count: number; reset: number }> })
+  .__kimyolabRate ?? new Map<string, { count: number; reset: number }>();
+(globalThis as unknown as { __kimyolabRate?: typeof buckets }).__kimyolabRate = buckets;
 
 export function rateLimit(request: Request, scope: string, limit: number, windowMs: number): Response | null {
   const key = `${scope}:${clientIp(request)}`;

@@ -130,7 +130,7 @@ const INITIAL_MESSAGES: Message[] = [
     role: "assistant",
     mode: "tutor",
     content:
-      "Assalomu alaykum! Men **MOLARYA AI 2.0** — O‘zbekiston kimyo ta’lim ekotizimining 10 ta maxsus rejimda ishlovchi sun’iy intellekt ustoziman.\n\n- **Masala Yechuvchi:** 9 bosqichli standart yechim (*Berilgan → Topish kerak → Formula → Hisoblash → Tekshirish*)\n- **Daftar Tekshiruvchi:** Daftaringizdagi masala rasmini yuklang — xato joylarini topib, to‘g‘ri yechimni ko‘rsataman\n- **Ovozli Ustoz:** Mikrofon orqali ovozli savol bering yoki javobni ovozli tinglang!",
+      "Assalomu alaykum! Men **KimyoLab** — O‘zbekiston kimyo ta’lim ekotizimining 10 ta maxsus rejimda ishlovchi sun’iy intellekt ustoziman.\n\n- **Masala Yechuvchi:** 9 bosqichli standart yechim (*Berilgan → Topish kerak → Formula → Hisoblash → Tekshirish*)\n- **Daftar Tekshiruvchi:** Daftaringizdagi masala rasmini yuklang — xato joylarini topib, to‘g‘ri yechimni ko‘rsataman\n- **Ovozli Ustoz:** Mikrofon orqali ovozli savol bering yoki javobni ovozli tinglang!",
   },
 ];
 
@@ -327,7 +327,7 @@ export function InteractiveAiTutor() {
         <div className="flex items-center justify-between mb-3">
           <span className="text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-1.5">
             <SparklesIcon className="size-3.5" />
-            MOLARYA AI — 10 ta Intellektual Rejim
+            KimyoLab — 10 ta Intellektual Rejim
           </span>
           <Badge variant="accent" className="text-[11px]">
             Faol: {activeModeObj.label}

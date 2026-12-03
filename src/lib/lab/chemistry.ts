@@ -1,19 +1,41 @@
 /**
  * Educational reaction engine for the virtual lab.
- * Amounts are not modelled: each substance is one "portion", and a reaction
- * consumes its reactants and adds its products to the vessel.
+ * Includes all 118 IUPAC chemical elements alongside core laboratory reagents.
  */
 
+import { elements, type ChemicalElement } from "../../data/elements";
+import {
+  ELEMENT_BY_SYMBOL,
+  INACTIVE_METALS,
+  getElementColor,
+  getElementLabState,
+  getElementValenceInfo,
+} from "./elements-lab";
+
 export type SubstanceState = "aq" | "s" | "l" | "g";
+
+export type SubstanceCategory =
+  | "Kislotalar"
+  | "Asoslar"
+  | "Tuzlar"
+  | "Indikatorlar"
+  | "Metallar"
+  | "Metallmaslar"
+  | "Inert gazlar"
+  | "Oksidlar"
+  | "Suv"
+  | "Mahsulot";
 
 export interface Substance {
   id: string;
   formula: string;
   name: string;
-  category: "Kislotalar" | "Asoslar" | "Tuzlar" | "Indikatorlar" | "Metallar" | "Oksidlar" | "Suv" | "Mahsulot";
+  category: SubstanceCategory;
   state: SubstanceState;
   /** Colour in solution, or the colour of the solid. Undefined means colourless. */
   color?: string;
+  /** Atomic number (1–118) when this substance represents a pure chemical element. */
+  atomicNumber?: number;
 }
 
 export interface Reaction {
@@ -27,20 +49,27 @@ export interface Reaction {
   requiresHeat?: boolean;
 }
 
-export const substances: Record<string, Substance> = {
+const baseSubstances: Record<string, Substance> = {
   HCl: { id: "HCl", formula: "HCl", name: "Xlorid kislota", category: "Kislotalar", state: "aq" },
   H2SO4: { id: "H2SO4", formula: "H₂SO₄", name: "Sulfat kislota", category: "Kislotalar", state: "aq" },
   NaOH: { id: "NaOH", formula: "NaOH", name: "Natriy gidroksid", category: "Asoslar", state: "aq" },
+  KOH: { id: "KOH", formula: "KOH", name: "Kaliy gidroksid", category: "Asoslar", state: "aq" },
+  LiOH: { id: "LiOH", formula: "LiOH", name: "Litiy gidroksid", category: "Asoslar", state: "aq" },
+  CaOH2: { id: "CaOH2", formula: "Ca(OH)₂", name: "Kalsiy gidroksid (ohakli suv)", category: "Asoslar", state: "aq" },
+  BaOH2: { id: "BaOH2", formula: "Ba(OH)₂", name: "Bariy gidroksid", category: "Asoslar", state: "aq" },
   NaCl: { id: "NaCl", formula: "NaCl", name: "Natriy xlorid", category: "Tuzlar", state: "aq" },
+  KCl: { id: "KCl", formula: "KCl", name: "Kaliy xlorid", category: "Mahsulot", state: "aq" },
+  KBr: { id: "KBr", formula: "KBr", name: "Kaliy bromid", category: "Mahsulot", state: "aq" },
   AgNO3: { id: "AgNO3", formula: "AgNO₃", name: "Kumush nitrat", category: "Tuzlar", state: "aq" },
   CuSO4: { id: "CuSO4", formula: "CuSO₄", name: "Mis(II) sulfat", category: "Tuzlar", state: "aq", color: "#2f80ed" },
   BaCl2: { id: "BaCl2", formula: "BaCl₂", name: "Bariy xlorid", category: "Tuzlar", state: "aq" },
   Na2CO3: { id: "Na2CO3", formula: "Na₂CO₃", name: "Natriy karbonat", category: "Tuzlar", state: "aq" },
   CaCO3: { id: "CaCO3", formula: "CaCO₃", name: "Kalsiy karbonat (marmar)", category: "Tuzlar", state: "s", color: "#f1f5f9" },
-  Zn: { id: "Zn", formula: "Zn", name: "Rux donachalari", category: "Metallar", state: "s", color: "#94a3b8" },
+  Zn: { id: "Zn", formula: "Zn", name: "Rux donachalari", category: "Metallar", state: "s", color: "#94a3b8", atomicNumber: 30 },
   Phph: { id: "Phph", formula: "Fenolftalein", name: "Indikator", category: "Indikatorlar", state: "aq" },
-  Mg: { id: "Mg", formula: "Mg", name: "Magniy lentasi", category: "Metallar", state: "s", color: "#cbd5e1" },
-  Fe: { id: "Fe", formula: "Fe", name: "Temir qipiqlari", category: "Metallar", state: "s", color: "#57534e" },
+  Mg: { id: "Mg", formula: "Mg", name: "Magniy lentasi", category: "Metallar", state: "s", color: "#cbd5e1", atomicNumber: 12 },
+  Fe: { id: "Fe", formula: "Fe", name: "Temir qipiqlari", category: "Metallar", state: "s", color: "#57534e", atomicNumber: 26 },
+  Cu: { id: "Cu", formula: "Cu", name: "Mis plastinkasi", category: "Metallar", state: "s", color: "#c2410c", atomicNumber: 29 },
   KI: { id: "KI", formula: "KI", name: "Kaliy yodid", category: "Tuzlar", state: "aq" },
   PbNO32: { id: "PbNO32", formula: "Pb(NO₃)₂", name: "Qo‘rg‘oshin(II) nitrat", category: "Tuzlar", state: "aq" },
   FeCl3: { id: "FeCl3", formula: "FeCl₃", name: "Temir(III) xlorid", category: "Tuzlar", state: "aq", color: "#d97706" },
@@ -55,14 +84,19 @@ export const substances: Record<string, Substance> = {
   CaCl2: { id: "CaCl2", formula: "CaCl₂", name: "Kalsiy xlorid", category: "Mahsulot", state: "aq" },
   ZnCl2: { id: "ZnCl2", formula: "ZnCl₂", name: "Rux xlorid", category: "Mahsulot", state: "aq" },
   ZnSO4: { id: "ZnSO4", formula: "ZnSO₄", name: "Rux sulfat", category: "Mahsulot", state: "aq" },
+  AlCl3: { id: "AlCl3", formula: "AlCl₃", name: "Alyuminiy xlorid", category: "Mahsulot", state: "aq" },
+  Al2SO43: { id: "Al2SO43", formula: "Al₂(SO₄)₃", name: "Alyuminiy sulfat", category: "Mahsulot", state: "aq" },
   CuCl2: { id: "CuCl2", formula: "CuCl₂", name: "Mis(II) xlorid", category: "Mahsulot", state: "aq", color: "#14b8a6" },
+  CuNO32: { id: "CuNO32", formula: "Cu(NO₃)₂", name: "Mis(II) nitrat", category: "Mahsulot", state: "aq", color: "#38bdf8" },
   AgCl: { id: "AgCl", formula: "AgCl", name: "Kumush xlorid", category: "Mahsulot", state: "s", color: "#f8fafc" },
   BaSO4: { id: "BaSO4", formula: "BaSO₄", name: "Bariy sulfat", category: "Mahsulot", state: "s", color: "#f8fafc" },
   BaCO3: { id: "BaCO3", formula: "BaCO₃", name: "Bariy karbonat", category: "Mahsulot", state: "s", color: "#f1f5f9" },
   CuOH2: { id: "CuOH2", formula: "Cu(OH)₂", name: "Mis(II) gidroksid", category: "Mahsulot", state: "s", color: "#38bdf8" },
   CuO: { id: "CuO", formula: "CuO", name: "Mis(II) oksid", category: "Mahsulot", state: "s", color: "#1f2937" },
-  Cu: { id: "Cu", formula: "Cu", name: "Mis", category: "Mahsulot", state: "s", color: "#c2410c" },
   CaO: { id: "CaO", formula: "CaO", name: "Kalsiy oksid", category: "Mahsulot", state: "s", color: "#e2e8f0" },
+  MgO: { id: "MgO", formula: "MgO", name: "Magniy oksid", category: "Mahsulot", state: "s", color: "#f8fafc" },
+  FeS: { id: "FeS", formula: "FeS", name: "Temir(II) sulfid", category: "Mahsulot", state: "s", color: "#1e293b" },
+  ZnS: { id: "ZnS", formula: "ZnS", name: "Rux sulfid", category: "Mahsulot", state: "s", color: "#f1f5f9" },
   MgCl2: { id: "MgCl2", formula: "MgCl₂", name: "Magniy xlorid", category: "Mahsulot", state: "aq" },
   FeCl2: { id: "FeCl2", formula: "FeCl₂", name: "Temir(II) xlorid", category: "Mahsulot", state: "aq", color: "#bef264" },
   FeSO4: { id: "FeSO4", formula: "FeSO₄", name: "Temir(II) sulfat", category: "Mahsulot", state: "aq", color: "#d9f99d" },
@@ -71,19 +105,126 @@ export const substances: Record<string, Substance> = {
   AgI: { id: "AgI", formula: "AgI", name: "Kumush yodid", category: "Mahsulot", state: "s", color: "#fde68a" },
   FeOH3: { id: "FeOH3", formula: "Fe(OH)₃", name: "Temir(III) gidroksid", category: "Mahsulot", state: "s", color: "#92400e" },
   CO2: { id: "CO2", formula: "CO₂", name: "Karbonat angidrid", category: "Mahsulot", state: "g" },
+  SO2: { id: "SO2", formula: "SO₂", name: "Oltingugurt(IV) oksid", category: "Mahsulot", state: "g" },
   H2: { id: "H2", formula: "H₂", name: "Vodorod", category: "Mahsulot", state: "g" },
   O2: { id: "O2", formula: "O₂", name: "Kislorod", category: "Mahsulot", state: "g" },
   MgSO4: { id: "MgSO4", formula: "MgSO₄", name: "Magniy sulfat", category: "Mahsulot", state: "aq" },
   Fe2O3: { id: "Fe2O3", formula: "Fe₂O₃", name: "Temir(III) oksid", category: "Mahsulot", state: "s", color: "#9a3412" },
 };
 
-/** Reagents on the shelf, in display order. */
+function mapElementCategory(el: ChemicalElement): SubstanceCategory {
+  if (el.category === "noble") return "Inert gazlar";
+  if (el.category === "nonmetal" || el.category === "halogen" || el.category === "metalloid") {
+    return "Metallmaslar";
+  }
+  return "Metallar";
+}
+
+function toSub(n: number): string {
+  if (n <= 1) return "";
+  const digits: Record<string, string> = {
+    "0": "₀", "1": "₁", "2": "₂", "3": "₃", "4": "₄",
+    "5": "₅", "6": "₆", "7": "₇", "8": "₈", "9": "₉",
+  };
+  return String(n)
+    .split("")
+    .map((c) => digits[c] ?? c)
+    .join("");
+}
+
+/** Build the complete substances dictionary including all 118 elements and their dynamic reaction products. */
+function createSubstances(): Record<string, Substance> {
+  const dict: Record<string, Substance> = { ...baseSubstances };
+
+  for (const el of elements) {
+    if (!dict[el.symbol]) {
+      dict[el.symbol] = {
+        id: el.symbol,
+        formula: el.symbol,
+        name: el.name.uz,
+        category: mapElementCategory(el),
+        state: getElementLabState(el),
+        color: getElementColor(el),
+        atomicNumber: el.atomicNumber,
+      };
+    }
+
+    // Pre-register dynamic hydroxide, chloride, sulfate, and oxide products for elements Z < 104
+    if (el.atomicNumber < 104 && el.category !== "noble") {
+      const valence = getElementValenceInfo(el).typicalValence || 2;
+      const ohId = `dyn_${el.symbol}_OH`;
+      if (!dict[ohId]) {
+        dict[ohId] = {
+          id: ohId,
+          formula: valence === 1 ? `${el.symbol}OH` : `${el.symbol}(OH)${toSub(valence)}`,
+          name: `${el.name.uz} gidroksid`,
+          category: "Asoslar",
+          state: "aq",
+        };
+      }
+
+      const clId = `dyn_${el.symbol}_Cl`;
+      if (!dict[clId]) {
+        dict[clId] = {
+          id: clId,
+          formula: `${el.symbol}Cl${toSub(valence)}`,
+          name: `${el.name.uz} xlorid`,
+          category: "Mahsulot",
+          state: "aq",
+          color: el.category === "transition" ? "#bae6fd" : undefined,
+        };
+      }
+
+      const so4Id = `dyn_${el.symbol}_SO4`;
+      if (!dict[so4Id]) {
+        const so4Formula =
+          valence === 1
+            ? `${el.symbol}₂SO₄`
+            : valence === 2
+              ? `${el.symbol}SO₄`
+              : valence === 3
+                ? `${el.symbol}₂(SO₄)₃`
+                : `${el.symbol}(SO₄)₂`;
+        dict[so4Id] = {
+          id: so4Id,
+          formula: so4Formula,
+          name: `${el.name.uz} sulfat`,
+          category: "Mahsulot",
+          state: "aq",
+        };
+      }
+
+      const oxInfo = getElementValenceInfo(el).sampleCompound;
+      const oxId = `dyn_${el.symbol}_Ox`;
+      if (!dict[oxId]) {
+        dict[oxId] = {
+          id: oxId,
+          formula: oxInfo.displayFormula,
+          name: oxInfo.nameUz,
+          category: "Mahsulot",
+          state: el.symbol === "C" || el.symbol === "S" || el.symbol === "N" ? "g" : "s",
+          color: "#e2e8f0",
+        };
+      }
+    }
+  }
+
+  return dict;
+}
+
+export const substances: Record<string, Substance> = createSubstances();
+
+/** All 118 chemical element IDs in atomic-number order (H = 1 … Og = 118). */
+export const elementShelf: string[] = elements.map((el) => el.symbol);
+
+/** Core reagents on the main laboratory shelf, in display order. */
 export const shelf = [
   "HCl", "H2SO4", "NaOH", "NaCl",
   "AgNO3", "CuSO4", "BaCl2", "Na2CO3",
   "CaCO3", "Zn", "KI", "Phph",
   "PbNO32", "FeCl3", "NaHCO3", "Mg", "Fe", "H2O",
   "H2O2", "MnO2",
+  "Li", "Na", "K", "Ca", "Ba", "Al", "Cu", "S", "Cl", "Br", "O",
 ];
 
 export const reactions: Reaction[] = [
@@ -379,7 +520,276 @@ export const reactions: Reaction[] = [
     observation: "Qora kukun atrofida jadal ko‘pik va pufakchalar paydo bo‘ladi; cho‘g‘langan cho‘p alangalanadi.",
     explanation: "MnO₂ katalizator: reaksiyani tezlashtiradi, lekin o‘zi sarflanmaydi. Ajralgan gaz — kislorod.",
   },
+  // 118-element reactions (alkali, alkaline-earth, transition, post-transition, halogens, nonmetals)
+  {
+    id: "lithium-water",
+    reactants: ["Li", "H2O"],
+    products: ["LiOH", "H2"],
+    equation: "2Li + 2H₂O → 2LiOH + H₂↑",
+    type: "O‘rin olish (ishqoriy metall)",
+    observation: "Litiy suv yuzasida suzib, vishillab vodorod pufakchalari ajratadi; fenolftalein pushti rangga kiradi.",
+    explanation: "1-guruh ishqoriy metalli suvdan vodorodni siqib chiqarib, eruvchan ishqor (LiOH) hosil qiladi.",
+  },
+  {
+    id: "sodium-water",
+    reactants: ["Na", "H2O"],
+    products: ["NaOH", "H2"],
+    equation: "2Na + 2H₂O → 2NaOH + H₂↑",
+    type: "O‘rin olish (ishqoriy metall)",
+    observation: "Natriy kumushsimon sharcha bo‘lib suv betida tez yuguradi, gaz ajraladi; fenolftalein to‘q pushti bo‘ladi.",
+    explanation: "Natriy suv bilan ekzotermik reaksiyaga kirishib kuchli ishqor (NaOH) va vodorod gazini hosil qiladi.",
+  },
+  {
+    id: "potassium-water",
+    reactants: ["K", "H2O"],
+    products: ["KOH", "H2"],
+    equation: "2K + 2H₂O → 2KOH + H₂↑",
+    type: "O‘rin olish (ishqoriy metall)",
+    observation: "Kaliy suvga tegishi bilan binafsha alanga chiqarib shiddatli reaksiyaga kirishadi.",
+    explanation: "Davr ortishi bilan ishqoriy metall faolligi kuchayadi: kaliy natriydan ham tezroq elektron beradi.",
+  },
+  {
+    id: "calcium-water",
+    reactants: ["Ca", "H2O"],
+    products: ["CaOH2", "H2"],
+    equation: "Ca + 2H₂O → Ca(OH)₂ + H₂↑",
+    type: "O‘rin olish (ishqoriy-yer metalli)",
+    observation: "Kalsiy suv tubida pufakchalar chiqarib eriydi, eritma biroz oqish (ohakli suv) bo‘ladi.",
+    explanation: "2-guruh faol metalli oddiy haroratdayoq suv bilan reaksiyaga kirishib Ca(OH)₂ hosil qiladi.",
+  },
+  {
+    id: "barium-water",
+    reactants: ["Ba", "H2O"],
+    products: ["BaOH2", "H2"],
+    equation: "Ba + 2H₂O → Ba(OH)₂ + H₂↑",
+    type: "O‘rin olish (ishqoriy-yer metalli)",
+    observation: "Bariy suv bilan jadal ta’sirlashib, rangsiz gaz va kuchli ishqoriy eritma beradi.",
+    explanation: "2-guruhda yuqoridan pastga tushgan sari metallik xossa kuchayadi, Ba suv bilan tez reaksiyaga kirishadi.",
+  },
+  {
+    id: "aluminium-hcl",
+    reactants: ["Al", "HCl"],
+    products: ["AlCl3", "H2"],
+    equation: "2Al + 6HCl → 2AlCl₃ + 3H₂↑",
+    type: "O‘rin olish",
+    observation: "Alyuminiy sirtidagi oksid parda erigach, ko‘p miqdorda vodorod pufakchalari ajralib chiqadi.",
+    explanation: "3 valentli alyuminiy kislotadan 3 mol H₂ ajratib alyuminiy xlorid tuzini hosil qiladi.",
+  },
+  {
+    id: "aluminium-copper",
+    reactants: ["Al", "CuSO4"],
+    products: ["Al2SO43", "Cu"],
+    equation: "2Al + 3CuSO₄ → Al₂(SO₄)₃ + 3Cu",
+    type: "O‘rin olish",
+    observation: "Alyuminiy sirtida qizg‘ish-qo‘ng‘ir mis cho‘kmasi hosil bo‘ladi, ko‘k rang ochlashadi.",
+    explanation: "Alyuminiy Beketov qatorida misdan ancha chapda joylashgan va uni tuzidan qaytaradi.",
+  },
+  {
+    id: "copper-silver",
+    reactants: ["Cu", "AgNO3"],
+    products: ["CuNO32", "Ag"],
+    equation: "Cu + 2AgNO₃ → Cu(NO₃)₂ + 2Ag↓",
+    type: "O‘rin olish",
+    observation: "Mis plastinka sirtida yaltiroq “kumush daraxti” o‘sadi, eritma havorang tusga kiradi.",
+    explanation: "Mis vodoroddan keyin tursa ham kumushdan faolroq, shuning uchun Ag⁺ ionlarini metall kumushgacha qaytaradi.",
+  },
+  {
+    id: "chlorine-iodide",
+    reactants: ["Cl", "KI"],
+    products: ["KCl", "I"],
+    equation: "Cl₂ + 2KI → 2KCl + I₂",
+    type: "O‘rin olish (galogenlar)",
+    observation: "Rangsiz eritma to‘q jigarrang-binafsha tus oladi va qoramtir yod kristallari ajraladi.",
+    explanation: "17-guruhda yuqoridagi faolroq galogen (Cl) o‘zidan pastdagi galogenni (I) tuzidan siqib chiqaradi.",
+  },
+  {
+    id: "bromine-iodide",
+    reactants: ["Br", "KI"],
+    products: ["KBr", "I"],
+    equation: "Br₂ + 2KI → 2KBr + I₂",
+    type: "O‘rin olish (galogenlar)",
+    observation: "Eritmada yod ajralib chiqishi hisobiga to‘q qo‘ng‘ir-binafsha rang paydo bo‘ladi.",
+    explanation: "Bromning oksidlovchilik xossasi yodnikidan kuchli bo‘lgani uchun I⁻ ionini I₂ gacha oksidlaydi.",
+  },
+  {
+    id: "iron-sulfur",
+    reactants: ["Fe", "S"],
+    products: ["FeS"],
+    equation: "Fe + S →(t°) FeS",
+    type: "Birikish (qizdirish)",
+    observation: "Qizdirilganda aralashma cho‘g‘lanib, magnitga tortilmaydigan qora FeS hosil bo‘ladi.",
+    explanation: "Qizdirish natijasida metall (Fe) va metallmas (S) to‘g‘ridan-to‘g‘ri birikib sulfid hosil qiladi.",
+    requiresHeat: true,
+  },
+  {
+    id: "zinc-sulfur",
+    reactants: ["Zn", "S"],
+    products: ["ZnS"],
+    equation: "Zn + S →(t°) ZnS",
+    type: "Birikish (qizdirish)",
+    observation: "Qizdirilganda chaqnash bilan oqish rux sulfid kukuni hosil bo‘ladi.",
+    explanation: "Rux oltingugurtga elektron berib, ion bog‘lanishli ZnS birikmasini hosil qiladi.",
+    requiresHeat: true,
+  },
+  {
+    id: "copper-oxygen",
+    reactants: ["Cu", "O"],
+    products: ["CuO"],
+    equation: "2Cu + O₂ →(t°) 2CuO",
+    type: "Birikish (oksidlanish)",
+    observation: "Qizdirilganda qizg‘ish mis yuzasi qora mis(II) oksid qatlami bilan qoplanadi.",
+    explanation: "Mis qizdirilganda kislorod bilan birikib CuO hosil qiladi.",
+    requiresHeat: true,
+  },
+  {
+    id: "magnesium-oxygen",
+    reactants: ["Mg", "O"],
+    products: ["MgO"],
+    equation: "2Mg + O₂ →(t°) 2MgO",
+    type: "Birikish (yonish)",
+    observation: "Magniy ko‘zni qamashtiradigan oq alanga bilan yonib, oq kukun (MgO) hosil qiladi.",
+    explanation: "Faol magniy kislorodda shiddatli oksidlanib magniy oksidga aylanadi.",
+    requiresHeat: true,
+  },
+  {
+    id: "sulfur-oxygen",
+    reactants: ["S", "O"],
+    products: ["SO2"],
+    equation: "S + O₂ →(t°) SO₂↑",
+    type: "Birikish (yonish)",
+    observation: "Oltingugurt havorang alanga bilan eriydi va o‘tkir hidli gaz (SO₂) ajraladi.",
+    explanation: "Metallmas oltingugurt kislorodda yonib kislotali oksid — oltingugurt(IV) oksid hosil qiladi.",
+    requiresHeat: true,
+  },
 ];
+
+/**
+ * Dynamic reaction matcher for the remaining elements of the 118 periodic table
+ * (e.g. Rb, Cs, Sr, Ti, Cr, Mn, Co, Ni, Ga, La, Ce, Nd, U, C, P, Si, etc.).
+ */
+function findDynamicElementReaction(current: string[], heated: boolean): Reaction | null {
+  for (const id of current) {
+    const el = ELEMENT_BY_SYMBOL[id];
+    if (!el || el.atomicNumber >= 104 || el.category === "noble") continue;
+    const valence = getElementValenceInfo(el).typicalValence || 2;
+
+    // 1. Remaining alkali / heavier alkaline-earth metals + H2O
+    if (
+      current.includes("H2O") &&
+      (el.category === "alkali" || (el.category === "alkaline" && el.atomicNumber >= 38))
+    ) {
+      const ohId = `dyn_${el.symbol}_OH`;
+      const eq =
+        valence === 1
+          ? `2${el.symbol} + 2H₂O → 2${el.symbol}OH + H₂↑`
+          : `${el.symbol} + 2H₂O → ${el.symbol}(OH)₂ + H₂↑`;
+      return {
+        id: `dyn-${el.symbol.toLowerCase()}-water`,
+        reactants: [el.symbol, "H2O"],
+        products: [ohId, "H2"],
+        equation: eq,
+        type: "O‘rin olish (faol metall + suv)",
+        observation: `${el.name.uz} suv bilan shiddatli ta’sirlashib, ishqoriy muhit va H₂ pufakchalarini hosil qiladi.`,
+        explanation: `${el.name.uz} (${el.period}-davr faol metalli) suvdan vodorodni siqib chiqaradi va gidroksid hosil qiladi.`,
+      };
+    }
+
+    // 2. Active metals (alkali, alkaline, lanthanide, actinide, active d/p metals) + HCl or H2SO4
+    const isMetal =
+      el.category === "alkali" ||
+      el.category === "alkaline" ||
+      el.category === "lanthanide" ||
+      el.category === "actinide" ||
+      el.category === "transition" ||
+      el.category === "postTransition";
+
+    if (isMetal && !INACTIVE_METALS.has(el.symbol)) {
+      if (current.includes("HCl")) {
+        const clId = `dyn_${el.symbol}_Cl`;
+        const eq =
+          valence === 1
+            ? `2${el.symbol} + 2HCl → 2${el.symbol}Cl + H₂↑`
+            : valence === 2
+              ? `${el.symbol} + 2HCl → ${el.symbol}Cl₂ + H₂↑`
+              : valence === 3
+                ? `2${el.symbol} + 6HCl → 2${el.symbol}Cl₃ + 3H₂↑`
+                : `${el.symbol} + 4HCl → ${el.symbol}Cl₄ + 2H₂↑`;
+        return {
+          id: `dyn-${el.symbol.toLowerCase()}-hcl`,
+          reactants: [el.symbol, "HCl"],
+          products: [clId, "H2"],
+          equation: eq,
+          type: "O‘rin olish (metall + kislota)",
+          observation: `${el.name.uz} sirtidan vodorod pufakchalari ajralib chiqadi va ${substances[clId].formula} eritmasi hosil bo‘ladi.`,
+          explanation: `${el.name.uz} (Z=${el.atomicNumber}) vodoroddan faolroq bo‘lgani uchun xlorid kislotadan H₂ gazini siqib chiqaradi.`,
+        };
+      }
+
+      if (current.includes("H2SO4")) {
+        const so4Id = `dyn_${el.symbol}_SO4`;
+        const eq =
+          valence === 1
+            ? `2${el.symbol} + H₂SO₄ → ${substances[so4Id].formula} + H₂↑`
+            : valence === 2
+              ? `${el.symbol} + H₂SO₄ → ${substances[so4Id].formula} + H₂↑`
+              : valence === 3
+                ? `2${el.symbol} + 3H₂SO₄ → ${substances[so4Id].formula} + 3H₂↑`
+                : `${el.symbol} + 2H₂SO₄ → ${substances[so4Id].formula} + 2H₂↑`;
+        return {
+          id: `dyn-${el.symbol.toLowerCase()}-h2so4`,
+          reactants: [el.symbol, "H2SO4"],
+          products: [so4Id, "H2"],
+          equation: eq,
+          type: "O‘rin olish (metall + kislota)",
+          observation: `${el.name.uz} suyultirilgan sulfat kislotada erib, vodorod pufakchalari ajratadi.`,
+          explanation: `${el.name.uz} suyultirilgan H₂SO₄ dan vodorodni siqib chiqarib sulfat tuzini hosil qiladi.`,
+        };
+      }
+    }
+
+    // 3. Heating elements with Oxygen (O)
+    if (heated && id !== "O" && current.includes("O") && el.symbol !== "Au" && el.symbol !== "Pt" && el.symbol !== "He") {
+      if (el.symbol === "H") {
+        return {
+          id: "dyn-hydrogen-oxygen",
+          reactants: ["H", "O"],
+          products: ["H2O"],
+          equation: "2H₂ + O₂ →(t°) 2H₂O",
+          type: "Birikish (suv sintezi)",
+          observation: "Vodorod va kislorod qizdirilganda chaqnash bilan suv tomchilarini hosil qiladi.",
+          explanation: "Vodorod kislorodda yonib toza H₂O hosil qiladi.",
+          requiresHeat: true,
+        };
+      }
+      if (el.symbol === "C") {
+        return {
+          id: "dyn-carbon-oxygen",
+          reactants: ["C", "O"],
+          products: ["CO2"],
+          equation: "C + O₂ →(t°) CO₂↑",
+          type: "Birikish (yonish)",
+          observation: "Ko‘mir cho‘g‘lanib yonadi va rangsiz karbonat angidrid (CO₂) gazi ajraladi.",
+          explanation: "Uglerod kislorodda to‘liq yonganda +4 oksidlanish darajasidagi CO₂ hosil bo‘ladi.",
+          requiresHeat: true,
+        };
+      }
+      const oxId = `dyn_${el.symbol}_Ox`;
+      if (substances[oxId]) {
+        return {
+          id: `dyn-${el.symbol.toLowerCase()}-oxygen`,
+          reactants: [el.symbol, "O"],
+          products: [oxId],
+          equation: `${el.symbol} + O₂ →(t°) ${substances[oxId].formula}`,
+          type: "Birikish (oksidlanish)",
+          observation: `Qizdirilganda ${el.name.uz.toLowerCase()} kislorod bilan birikib ${substances[oxId].formula} hosil qiladi.`,
+          explanation: `${el.name.uz} (Z=${el.atomicNumber}) yuqori haroratda kislorod bilan oksid hosil qiladi.`,
+          requiresHeat: true,
+        };
+      }
+    }
+  }
+  return null;
+}
 
 export interface ReactionRun {
   contents: string[];
@@ -395,15 +805,24 @@ export function runReactions(contents: string[], heated: boolean): ReactionRun {
   const performed: Reaction[] = [];
 
   for (let pass = 0; pass < 6; pass++) {
-    const reaction = reactions.find(
+    const predefined = reactions.find(
       (r) =>
         (!r.requiresHeat || heated) &&
         r.reactants.every((id) => current.includes(id)) &&
         // A heating-only decomposition should not pre-empt an available solution reaction.
-        !(r.requiresHeat && r.reactants.length === 1 && reactions.some(
-          (other) => !other.requiresHeat && other.reactants.includes(r.reactants[0]) && other.reactants.every((id) => current.includes(id))
-        ))
+        !(
+          r.requiresHeat &&
+          r.reactants.length === 1 &&
+          reactions.some(
+            (other) =>
+              !other.requiresHeat &&
+              other.reactants.includes(r.reactants[0]) &&
+              other.reactants.every((id) => current.includes(id))
+          )
+        )
     );
+
+    const reaction = predefined ?? findDynamicElementReaction(current, heated);
     if (!reaction) break;
 
     const next = [...current];
@@ -421,7 +840,10 @@ export function runReactions(contents: string[], heated: boolean): ReactionRun {
 
 /** Phenolphthalein turns pink in basic solution. */
 export function isBasic(contents: string[]) {
-  return contents.includes("NaOH") || contents.includes("Na2CO3");
+  return (
+    contents.some((id) => ["NaOH", "KOH", "LiOH", "CaOH2", "BaOH2", "Na2CO3"].includes(id)) ||
+    contents.some((id) => id.startsWith("dyn_") && id.endsWith("_OH"))
+  );
 }
 
 /** Rough school-level pH estimate of the solution; null when there is no liquid. */
@@ -429,12 +851,13 @@ export function estimatePh(contents: string[]): number | null {
   if (!contents.some((id) => ["aq", "l"].includes(substances[id].state))) return null;
   const has = (...ids: string[]) => ids.some((id) => contents.includes(id));
   if (has("HCl", "H2SO4", "HNO3")) return 1;
-  if (has("NaOH")) return 13;
+  if (has("NaOH", "KOH", "LiOH", "BaOH2") || contents.some((id) => id.startsWith("dyn_") && id.endsWith("_OH"))) return 13;
+  if (has("CaOH2")) return 12;
   if (has("Na2CO3")) return 11;
   if (has("H2O2")) return 6;
   if (has("NaHCO3")) return 8.3;
   if (has("FeCl3")) return 2.5;
-  if (has("CuSO4", "CuCl2", "ZnCl2", "ZnSO4", "FeCl2", "FeSO4")) return 5;
+  if (has("CuSO4", "CuCl2", "CuNO32", "ZnCl2", "ZnSO4", "FeCl2", "FeSO4", "AlCl3", "Al2SO43")) return 5;
   return 7;
 }
 
@@ -502,6 +925,40 @@ export const scenarios: Scenario[] = [
       "NaOH eritmasi va fenolftalein qo‘shing — eritma pushti bo‘ladi.",
       "Xlorid kislotani pipetka bilan qo‘shing va reaksiyani boshlang.",
       "Rangsizlanish — muhit neytral bo‘lganini bildiradi.",
+    ],
+  },
+  {
+    id: "alkali-water",
+    title: "Ishqoriy metall va suv (Na + H₂O)",
+    tag: "118 element · 1-guruh",
+    goal: "Natriyning suv bilan shiddatli reaksiyasini va ishqor hosil bo‘lishini kuzatish.",
+    equation: "2Na(s) + 2H₂O(l) → 2NaOH(aq) + H₂(g)",
+    reagents: ["H2O", "Phph", "Na"],
+    vessel: "beaker",
+    heat: false,
+    targets: ["sodium-water"],
+    instructions: [
+      "Kimyoviy stakanni stolga qo‘ying.",
+      "Distillangan suv (H₂O) va fenolftalein indikatorini qo‘shing.",
+      "118 element ichidan Natriy (Na) bo‘lakchasini qo‘shing va reaksiyani boshlang.",
+      "Vodorod ajralib, eritma pushti rangga kirishini kuzating va masalasini ishlang!",
+    ],
+  },
+  {
+    id: "silver-tree",
+    title: "“Kumush daraxti” (Cu + AgNO₃)",
+    tag: "118 element · d-blok",
+    goal: "Mis plastinka yordamida kumush nitrat eritmasidan kumush ajratib olish.",
+    equation: "Cu(s) + 2AgNO₃(aq) → Cu(NO₃)₂(aq) + 2Ag(s)",
+    reagents: ["AgNO3", "Cu"],
+    vessel: "tube",
+    heat: false,
+    targets: ["copper-silver"],
+    instructions: [
+      "Probirkani stolga qo‘ying.",
+      "Kumush nitrat (AgNO₃) eritmasini pipetka bilan quying.",
+      "Mis (Cu) plastinkasini soling va reaksiyani boshlang.",
+      "Kumush cho‘kishi va eritma havorang Cu(NO₃)₂ ga o‘tishini kuzating.",
     ],
   },
   {
@@ -653,16 +1110,16 @@ export const scenarios: Scenario[] = [
   },
   {
     id: "free",
-    title: "Erkin tajriba",
+    title: "Erkin tajriba (118 element + reaktivlar)",
     tag: "erkin rejim",
-    goal: "Istalgan reaktivlarni aralashtirib, nima sodir bo‘lishini tekshirish.",
+    goal: "118 ta element va reaktivlarni erkin aralashtirib, reaksiyalar hamda masalalarni o‘rganish.",
     reagents: [],
     heat: false,
     targets: [],
     instructions: [
-      "Idish tanlang va kamida ikkita reaktiv qo‘shing.",
+      "Idish tanlang va 118 ta element yoki reaktivlardan qo‘shing.",
       "Kerak bo‘lsa qizdirishni yoqing va reaksiyani boshlang.",
-      "Natija bo‘limida tenglama va izohni o‘qing.",
+      "Natija va Masala bo‘limida tenglama hamda bosqichma-bosqich hisoblashni o‘rganing.",
     ],
   },
 ];

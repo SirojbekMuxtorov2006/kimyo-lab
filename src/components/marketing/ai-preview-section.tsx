@@ -68,7 +68,7 @@ export function AiPreviewSection() {
                     <BotIcon className="size-4" aria-hidden="true" />
                   </span>
                   <span className="font-display text-[13px] font-bold text-white">
-                    MOLARYA <span className="text-cyan-300">AI</span>
+                    Kimyo<span className="text-cyan-300">Lab</span>
                   </span>
                 </div>
                 <Badge variant="demo">{t("badge")}</Badge>

@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import {
   AlertTriangleIcon,
@@ -34,22 +35,9 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { Link, useRouter } from "@/i18n/navigation";
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { useSession } from "@/lib/api/client";
 import { cn } from "@/lib/utils";
-
-const SIDEBAR_ITEMS = [
-  { href: "/account", label: "Boshqaruv paneli", icon: LayoutDashboardIcon, active: true },
-  { href: "/account", label: "Mening profilim", icon: UserRoundIcon },
-  { href: "/courses", label: "Kurslar", icon: BookOpenIcon },
-  { href: "/quizzes", label: "Testlar", icon: CheckSquareIcon },
-  { href: "/virtual-lab", label: "Laboratoriya", icon: FlaskConicalIcon },
-  { href: "/ai-tutor", label: "AI Yordamchi", icon: BotIcon },
-  { href: "/tools", label: "Kutubxona", icon: LibraryIcon },
-  { href: "/quizzes", label: "Reyting", icon: TrophyIcon },
-  { href: "/pricing", label: "To‘lovlar", icon: CreditCardIcon },
-  { href: "/account", label: "Sozlamalar", icon: SettingsIcon },
-] as const;
 
 const MINI_SPARK = [
   { d: "1", v: 32 },
@@ -61,30 +49,30 @@ const MINI_SPARK = [
   { d: "7", v: 85 },
 ];
 
-type PeriodKey = "Hafta" | "Oy" | "3 oy" | "Yil";
+type PeriodId = "week" | "month" | "quarter" | "year";
 
-const DYNAMICS_DATA: Record<PeriodKey, { label: string; score: number }[]> = {
-  Hafta: [
-    { label: "Dush", score: 24 },
-    { label: "Sesh", score: 38 },
-    { label: "Chor", score: 34 },
-    { label: "Pay", score: 54 },
-    { label: "Jum", score: 66 },
-    { label: "Shan", score: 78 },
-    { label: "Yak", score: 92 },
+const DYNAMICS_DATA: Record<PeriodId, { label: string; score: number }[]> = {
+  week: [
+    { label: "D1", score: 24 },
+    { label: "D2", score: 38 },
+    { label: "D3", score: 34 },
+    { label: "D4", score: 54 },
+    { label: "D5", score: 66 },
+    { label: "D6", score: 78 },
+    { label: "D7", score: 92 },
   ],
-  Oy: [
-    { label: "1-hafta", score: 45 },
-    { label: "2-hafta", score: 62 },
-    { label: "3-hafta", score: 74 },
-    { label: "4-hafta", score: 92 },
+  month: [
+    { label: "W1", score: 45 },
+    { label: "W2", score: 62 },
+    { label: "W3", score: 74 },
+    { label: "W4", score: 92 },
   ],
-  "3 oy": [
-    { label: "Sent", score: 52 },
-    { label: "Okt", score: 71 },
-    { label: "Noy", score: 92 },
+  quarter: [
+    { label: "M1", score: 52 },
+    { label: "M2", score: 71 },
+    { label: "M3", score: 92 },
   ],
-  Yil: [
+  year: [
     { label: "Q1", score: 42 },
     { label: "Q2", score: 64 },
     { label: "Q3", score: 81 },
@@ -92,56 +80,77 @@ const DYNAMICS_DATA: Record<PeriodKey, { label: string; score: number }[]> = {
   ],
 };
 
-const WEAK_TOPICS = [
-  { name: "Organik kimyo", percent: 40, barClass: "from-amber-400 to-orange-500", href: "/tools" },
-  { name: "Kimyoviy reaksiyalar", percent: 60, barClass: "from-amber-400 to-yellow-500", href: "/tools" },
-  { name: "Eritmalar", percent: 70, barClass: "from-blue-500 to-cyan-400", href: "/tools" },
-];
-
-const RECOMMENDED = [
-  { title: "Kimyoviy reaksiyalar", meta: "7–8 daqiqa · 95%", href: "/virtual-lab", gradient: "from-amber-500 to-rose-600" },
-  { title: "Periodik jadval", meta: "10 daqiqa · 98%", href: "/periodic-table", gradient: "from-sky-500 to-indigo-600" },
-  { title: "Molekulyar tuzilish", meta: "12 daqiqa · 97%", href: "/molecules", gradient: "from-violet-600 to-cyan-500" },
-];
-
 export function StudentDashboardPreview() {
+  const t = useTranslations("DashboardMenu");
+  const tRoles = useTranslations("Account.roles");
+  const pathname = usePathname();
   const { data: session } = useSession();
   const router = useRouter();
-  const [period, setPeriod] = React.useState<PeriodKey>("Hafta");
+  const [period, setPeriod] = React.useState<PeriodId>("week");
   const [search, setSearch] = React.useState("");
   const [rewardClaimed, setRewardClaimed] = React.useState(false);
   const [bonusXp, setBonusXp] = React.useState(0);
 
+  const sidebarItems = [
+    { href: "/dashboard", label: t("dashboard"), icon: LayoutDashboardIcon },
+    { href: "/account/profile", label: t("profile"), icon: UserRoundIcon },
+    { href: "/courses", label: t("courses"), icon: BookOpenIcon },
+    { href: "/quizzes", label: t("quizzes"), icon: CheckSquareIcon },
+    { href: "/virtual-lab", label: t("lab"), icon: FlaskConicalIcon },
+    { href: "/ai-tutor", label: t("aiTutor"), icon: BotIcon },
+    { href: "/library", label: t("library"), icon: LibraryIcon },
+    { href: "/leaderboard", label: t("leaderboard"), icon: TrophyIcon },
+    { href: "/pricing", label: t("billing"), icon: CreditCardIcon },
+    { href: "/account/settings", label: t("settings"), icon: SettingsIcon },
+  ] as const;
+
+  const weakTopics = [
+    { name: t("weak1"), percent: 40, barClass: "from-amber-400 to-orange-500", href: "/library" },
+    { name: t("weak2"), percent: 60, barClass: "from-amber-400 to-yellow-500", href: "/virtual-lab" },
+    { name: t("weak3"), percent: 70, barClass: "from-blue-500 to-cyan-400", href: "/tools" },
+  ];
+
+  const recommended = [
+    { title: t("rec1Title"), meta: t("rec1Meta"), href: "/virtual-lab", gradient: "from-amber-500 to-rose-600" },
+    { title: t("rec2Title"), meta: t("rec2Meta"), href: "/periodic-table", gradient: "from-sky-500 to-indigo-600" },
+    { title: t("rec3Title"), meta: t("rec3Meta"), href: "/molecules", gradient: "from-violet-600 to-cyan-500" },
+  ];
+
   const displayName = session?.fullName ?? "Azizbek Karimov";
   const firstName = displayName.split(" ")[0];
-  const roleLabel = session ? (session.role === "teacher" ? "O‘qituvchi" : session.role === "admin" ? "Admin" : "O‘quvchi") : "O‘quvchi (Demo)";
-  const xpValue = 12450 + bonusXp;
-  const xpPercent = Math.min(100, Math.round((xpValue / 15000) * 100));
+  const roleLabel = session ? tRoles(session.role) : t("demoRole");
+  const xpValue = (session ? 480 : 1200) + bonusXp;
+  const xpPercent = Math.min(100, Math.round((xpValue / 2500) * 100));
 
   function handleClaimReward() {
     if (rewardClaimed) {
-      toast.info("Bugungi kunlik mukofot allaqachon olingan!");
+      toast.info(t("alreadyClaimedToast"));
       return;
     }
     setRewardClaimed(true);
     setBonusXp((v) => v + 500);
-    toast.success("+500 XP kunlik mukofot hisobingizga qo‘shildi!");
+    toast.success(t("claimedToast"));
   }
 
   function handleSearchSubmit(e: React.FormEvent) {
     e.preventDefault();
     const q = search.trim().toLowerCase();
     if (!q) return;
-    if (q.includes("test") || q.includes("dtm") || q.includes("olimp")) {
+    if (q.includes("test") || q.includes("dtm") || q.includes("olimp") || q.includes("quiz")) {
       router.push("/quizzes");
-    } else if (q.includes("h2o") || q.includes("molek")) {
+    } else if (q.includes("h2o") || q.includes("molek") || q.includes("molec")) {
       router.push("/molecules");
-    } else if (q.includes("lab") || q.includes("tajriba")) {
+    } else if (q.includes("lab") || q.includes("tajriba") || q.includes("опыт")) {
       router.push("/virtual-lab");
+    } else if (q.includes("kutub") || q.includes("lib") || q.includes("библ")) {
+      router.push("/library");
     } else {
       router.push("/tools");
     }
   }
+
+  const isSidebarActive = (href: string) =>
+    pathname === href || (pathname === "/" && href === "/dashboard");
 
   return (
     <section className="py-6 sm:py-10">
@@ -153,23 +162,24 @@ export function StudentDashboardPreview() {
               <div>
                 <div className="flex items-center gap-2.5 px-2 pb-5">
                   <span className="flex size-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#20D7F5] to-[#713CF4]">
-                    <FlaskConicalIcon className="size-4 text-white" />
+                    <FlaskConicalIcon className="size-4 text-white" aria-hidden="true" />
                   </span>
                   <span className="text-[16px] font-black tracking-tight">
-                    Kimyo<span className="text-[#20D7F5]">-Lab</span>
+                    Kimyo<span className="text-[#20D7F5]">Lab</span>
                   </span>
                 </div>
 
-                <nav className="flex gap-1.5 overflow-x-auto pb-2 lg:grid lg:grid-cols-1 lg:gap-1 lg:overflow-visible lg:pb-0" aria-label="Dashboard menyusi">
-                  {SIDEBAR_ITEMS.map((item) => {
+                <nav className="flex gap-1.5 overflow-x-auto pb-2 lg:grid lg:grid-cols-1 lg:gap-1 lg:overflow-visible lg:pb-0" aria-label={t("ariaLabel")}>
+                  {sidebarItems.map((item) => {
                     const Icon = item.icon;
+                    const active = isSidebarActive(item.href);
                     return (
                       <Link
-                        key={item.label}
+                        key={item.href}
                         href={item.href}
                         className={cn(
                           "flex shrink-0 items-center gap-2 rounded-xl px-3 py-2 text-[12.5px] font-medium transition-all lg:gap-2.5 lg:py-2.5 lg:text-[13px]",
-                          "active" in item && item.active
+                          active
                             ? "bg-gradient-to-r from-[#4F46E5] to-[#713CF4] font-semibold text-white shadow-[0_8px_22px_-6px_rgba(113,60,244,0.85)]"
                             : "text-slate-300 hover:bg-white/10 hover:text-white"
                         )}
@@ -182,37 +192,36 @@ export function StudentDashboardPreview() {
                 </nav>
               </div>
 
-              {/* Pro Subscription Card */}
               <div className="mt-6 rounded-2xl border border-white/10 bg-gradient-to-br from-[#1C2A5E] via-[#262063] to-[#141E46] p-4">
                 <div className="flex items-center gap-2">
                   <span className="flex size-8 items-center justify-center rounded-lg bg-amber-400/20 text-amber-400">
-                    <CrownIcon className="size-4" />
+                    <CrownIcon className="size-4" aria-hidden="true" />
                   </span>
                   <div>
-                    <p className="text-xs font-extrabold text-white">Pro obuna</p>
-                    <p className="text-[10.5px] text-slate-300">Yanada ko‘proq imkoniyatlar!</p>
+                    <p className="text-xs font-extrabold text-white">{t("proTitle")}</p>
+                    <p className="text-[10.5px] text-slate-300">{t("proSubtitle")}</p>
                   </div>
                 </div>
                 <Link
                   href="/pricing"
                   className="mt-3 inline-flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-[#4F46E5] to-[#713CF4] py-2 text-xs font-bold text-white shadow-sm transition-all hover:brightness-110"
                 >
-                  Faollashtirish
+                  {t("activate")}
                 </Link>
               </div>
             </aside>
 
             {/* MAIN DASHBOARD AREA */}
             <div className="min-w-0 space-y-5 p-4 sm:p-6 lg:col-span-9 xl:col-span-10">
-              {/* Dashboard Topbar */}
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <form onSubmit={handleSearchSubmit} className="relative flex-1 sm:max-w-md">
-                  <SearchIcon className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#687694]" />
+                  <SearchIcon className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#687694]" aria-hidden="true" />
                   <input
                     type="search"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    placeholder="Qidiruv... (masalan: H₂O, reaksiya, test...)"
+                    placeholder={t("searchPlaceholder")}
+                    aria-label={t("searchPlaceholder")}
                     className="h-10 w-full rounded-xl border border-[#DCE3F6] bg-card pl-10 pr-4 text-xs text-foreground placeholder:text-muted-foreground focus:border-[#713CF4] focus:outline-none dark:border-border"
                   />
                 </form>
@@ -220,18 +229,18 @@ export function StudentDashboardPreview() {
                 <div className="flex items-center justify-end gap-3">
                   <button
                     type="button"
-                    onClick={() => toast.info("3 ta yangi bildirishnoma: DTM mock testi va kunlik vazifa tayyor!")}
-                    aria-label="Bildirishnomalar"
+                    onClick={() => toast.info(t("notificationsToast"))}
+                    aria-label={t("notificationsAria")}
                     className="relative inline-flex size-10 items-center justify-center rounded-xl border border-[#DCE3F6] bg-card text-foreground transition-colors hover:border-[#713CF4]/40 dark:border-border"
                   >
-                    <BellIcon className="size-4" />
+                    <BellIcon className="size-4" aria-hidden="true" />
                     <span className="absolute -right-1 -top-1 flex size-4 items-center justify-center rounded-full bg-rose-500 text-[10px] font-bold text-white">
                       3
                     </span>
                   </button>
 
                   <Link
-                    href="/account"
+                    href="/account/profile"
                     className="flex items-center gap-2.5 rounded-xl border border-[#DCE3F6] bg-card px-3 py-1.5 transition-colors hover:border-[#713CF4]/40 dark:border-border"
                   >
                     <span className="flex size-8 items-center justify-center rounded-full bg-gradient-to-br from-[#2563EB] to-[#713CF4] text-xs font-black text-white">
@@ -245,9 +254,7 @@ export function StudentDashboardPreview() {
                 </div>
               </div>
 
-              {/* Row 1: Welcome + Today Progress + Daily Reward */}
               <div className="grid gap-4 xl:grid-cols-12">
-                {/* Welcome Card */}
                 <div className="flex flex-col justify-between rounded-2xl border border-[#E2E8F8] bg-card p-5 shadow-sm dark:border-border xl:col-span-6">
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex items-center gap-4">
@@ -256,27 +263,27 @@ export function StudentDashboardPreview() {
                       </div>
                       <div>
                         <h2 className="text-lg font-extrabold text-foreground sm:text-xl">
-                          Assalomu alaykum, {firstName}! 👋
+                          {t("hello", { name: firstName })}
                         </h2>
                         <p className="mt-0.5 text-xs text-muted-foreground sm:text-sm">
-                          Kimyo olamida yangi marralarni zabt etishga tayyormisiz?
+                          {t("readySubtitle")}
                         </p>
                       </div>
                     </div>
                     <span className="hidden size-12 shrink-0 items-center justify-center rounded-2xl bg-amber-400/15 text-amber-500 sm:flex">
-                      <AwardIcon className="size-7" />
+                      <AwardIcon className="size-7" aria-hidden="true" />
                     </span>
                   </div>
 
                   <div className="mt-5 space-y-2">
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                       <span className="inline-flex items-center gap-1.5 font-semibold text-foreground">
-                        Sizning darajangiz:
-                        <StarIcon className="size-3.5 fill-amber-400 text-amber-400" />
-                        <strong className="text-[#713CF4] dark:text-violet-400">Master Chemist</strong>
+                        {t("yourLevel")}
+                        <StarIcon className="size-3.5 fill-amber-400 text-amber-400" aria-hidden="true" />
+                        <strong className="text-[#713CF4] dark:text-violet-400">KimyoLab Explorer</strong>
                       </span>
                       <span className="font-mono font-bold text-muted-foreground">
-                        XP: {xpValue.toLocaleString()} / 15,000
+                        XP: {xpValue.toLocaleString()} / 2,500
                       </span>
                     </div>
                     <div className="h-2.5 overflow-hidden rounded-full bg-muted">
@@ -288,11 +295,10 @@ export function StudentDashboardPreview() {
                   </div>
                 </div>
 
-                {/* Today Progress Purple Card */}
                 <div className="flex flex-col justify-between rounded-2xl bg-gradient-to-br from-[#4F46E5] via-[#6D28D9] to-[#2563EB] p-5 text-white shadow-[0_14px_34px_-12px_rgba(113,60,244,0.65)] xl:col-span-3">
                   <div className="flex items-start justify-between">
                     <div>
-                      <p className="text-xs font-semibold text-indigo-100">Bugungi progress</p>
+                      <p className="text-xs font-semibold text-indigo-100">{t("todayProgress")}</p>
                       <div className="mt-1 flex items-baseline gap-2">
                         <span className="text-3xl font-black">85%</span>
                         <span className="rounded-full bg-white/15 px-2 py-0.5 text-[11px] font-bold text-[#20D7F5]">
@@ -300,7 +306,7 @@ export function StudentDashboardPreview() {
                         </span>
                       </div>
                     </div>
-                    <TrophyIcon className="size-7 text-amber-300" />
+                    <TrophyIcon className="size-7 text-amber-300" aria-hidden="true" />
                   </div>
                   <div className="mt-2 h-16 w-full">
                     <ResponsiveContainer width="100%" height="100%">
@@ -311,17 +317,14 @@ export function StudentDashboardPreview() {
                   </div>
                 </div>
 
-                {/* Daily Reward Card */}
                 <div className="relative flex flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-br from-[#0B1B42] via-[#1E1B5E] to-[#3B1D7A] p-5 text-white shadow-md xl:col-span-3">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <p className="text-sm font-extrabold">Kunlik mukofot</p>
-                      <p className="mt-1 text-xs text-indigo-200">
-                        Bugun <strong className="text-white">500 XP</strong> olish uchun!
-                      </p>
+                      <p className="text-sm font-extrabold">{t("dailyReward")}</p>
+                      <p className="mt-1 text-xs text-indigo-200">{t("dailyRewardDesc")}</p>
                     </div>
                     <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-amber-400/20 text-amber-300">
-                      <GiftIcon className="size-6" />
+                      <GiftIcon className="size-6" aria-hidden="true" />
                     </span>
                   </div>
                   <button
@@ -334,18 +337,17 @@ export function StudentDashboardPreview() {
                         : "bg-gradient-to-r from-[#6366F1] to-[#8B5CF6] text-white shadow-sm hover:brightness-110"
                     )}
                   >
-                    {rewardClaimed ? "Mukofot olindi ✓" : "Mukofot olish →"}
+                    {rewardClaimed ? t("rewardClaimed") : t("claimReward")}
                   </button>
                 </div>
               </div>
 
-              {/* Row 2: 4 Statistics Cards */}
               <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 lg:grid-cols-4">
                 {[
-                  { label: "Tugatilgan darslar", value: "24", delta: "↑ +2", icon: BookOpenIcon, iconCls: "bg-blue-500/10 text-blue-600" },
-                  { label: "Test natijalari", value: "92%", delta: "↑ +3%", icon: CheckCircle2Icon, iconCls: "bg-emerald-500/10 text-emerald-600" },
-                  { label: "Umumiy XP", value: xpValue.toLocaleString(), delta: `↑ +${480 + bonusXp}`, icon: FlaskConicalIcon, iconCls: "bg-violet-500/10 text-violet-600" },
-                  { label: "Reytingdagi o‘rin", value: "#12", delta: "↑ +1", icon: TrophyIcon, iconCls: "bg-amber-500/10 text-amber-600" },
+                  { label: t("statLessons"), value: "45+", delta: "118 el.", icon: BookOpenIcon, iconCls: "bg-blue-500/10 text-blue-600" },
+                  { label: t("statQuiz"), value: "92%", delta: "↑ +3%", icon: CheckCircle2Icon, iconCls: "bg-emerald-500/10 text-emerald-600" },
+                  { label: t("statXp"), value: xpValue.toLocaleString(), delta: `+${bonusXp}`, icon: FlaskConicalIcon, iconCls: "bg-violet-500/10 text-violet-600" },
+                  { label: t("statRank"), value: "Silver", delta: "/leaderboard", icon: TrophyIcon, iconCls: "bg-amber-500/10 text-amber-600" },
                 ].map((stat) => {
                   const Icon = stat.icon;
                   return (
@@ -354,7 +356,7 @@ export function StudentDashboardPreview() {
                       className="flex items-center gap-3.5 rounded-2xl border border-[#E2E8F8] bg-card p-4 shadow-sm dark:border-border"
                     >
                       <span className={cn("flex size-11 shrink-0 items-center justify-center rounded-xl", stat.iconCls)}>
-                        <Icon className="size-5" />
+                        <Icon className="size-5" aria-hidden="true" />
                       </span>
                       <div className="min-w-0">
                         <p className="truncate text-[11.5px] font-medium text-muted-foreground">{stat.label}</p>
@@ -368,14 +370,12 @@ export function StudentDashboardPreview() {
                 })}
               </div>
 
-              {/* Row 3: Learning Analytics + Weak Topics + Recommended Lessons */}
               <div className="grid gap-4 xl:grid-cols-12">
-                {/* Learning Dynamics Line Chart */}
                 <div className="rounded-2xl border border-[#E2E8F8] bg-card p-5 shadow-sm dark:border-border xl:col-span-5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="text-sm font-extrabold text-foreground">O‘qish dinamikasi</h3>
+                    <h3 className="text-sm font-extrabold text-foreground">{t("dynamicsTitle")}</h3>
                     <div className="flex items-center gap-1 rounded-lg bg-muted p-0.5">
-                      {(["Hafta", "Oy", "3 oy", "Yil"] as const).map((p) => (
+                      {(["week", "month", "quarter", "year"] as const).map((p) => (
                         <button
                           key={p}
                           type="button"
@@ -387,7 +387,7 @@ export function StudentDashboardPreview() {
                               : "text-muted-foreground hover:text-foreground"
                           )}
                         >
-                          {p}
+                          {t(`periods.${p}`)}
                         </button>
                       ))}
                     </div>
@@ -405,7 +405,7 @@ export function StudentDashboardPreview() {
                         <CartesianGrid strokeDasharray="3 3" opacity={0.25} />
                         <XAxis dataKey="label" tick={{ fontSize: 11 }} />
                         <YAxis domain={[0, 100]} tick={{ fontSize: 11 }} />
-                        <Tooltip formatter={(val) => [`${val}%`, "O‘zlashtirish"]} />
+                        <Tooltip formatter={(val) => [`${val}%`, t("masteryLabel")]} />
                         <Area
                           type="monotone"
                           dataKey="score"
@@ -419,19 +419,18 @@ export function StudentDashboardPreview() {
                   </div>
                 </div>
 
-                {/* Weak Topics */}
                 <div className="rounded-2xl border border-[#E2E8F8] bg-card p-5 shadow-sm dark:border-border xl:col-span-3">
                   <div className="flex items-center gap-2">
-                    <AlertTriangleIcon className="size-4 text-rose-500" />
-                    <h3 className="text-sm font-extrabold text-foreground">Zaif mavzular</h3>
+                    <AlertTriangleIcon className="size-4 text-rose-500" aria-hidden="true" />
+                    <h3 className="text-sm font-extrabold text-foreground">{t("weakTopicsTitle")}</h3>
                   </div>
                   <p className="mt-1 text-[11.5px] font-semibold text-amber-600 dark:text-amber-400">
-                    Ehtibor bering!
+                    {t("weakTopicsNote")}
                   </p>
 
                   <div className="mt-4 space-y-4">
-                    {WEAK_TOPICS.map((topic) => (
-                      <Link key={topic.name} href={topic.href} className="block group">
+                    {weakTopics.map((topic) => (
+                      <Link key={topic.name} href={topic.href} className="group block">
                         <div className="flex items-center justify-between text-xs font-semibold">
                           <span className="text-foreground group-hover:text-primary">{topic.name}</span>
                           <span className="font-mono font-bold text-foreground">{topic.percent}%</span>
@@ -447,25 +446,24 @@ export function StudentDashboardPreview() {
                   </div>
                 </div>
 
-                {/* Recommended Lessons */}
                 <div className="rounded-2xl border border-[#E2E8F8] bg-card p-5 shadow-sm dark:border-border xl:col-span-4">
                   <div className="flex items-center justify-between">
-                    <h3 className="text-sm font-extrabold text-foreground">Tavsiya etilgan darslar</h3>
+                    <h3 className="text-sm font-extrabold text-foreground">{t("recTitle")}</h3>
                     <Link href="/courses" className="text-xs font-bold text-[#2563EB] hover:underline">
-                      Barchasi →
+                      {t("viewAll")}
                     </Link>
                   </div>
 
                   <div className="mt-3.5 space-y-2.5">
-                    {RECOMMENDED.map((lesson) => (
+                    {recommended.map((lesson) => (
                       <Link
                         key={lesson.title}
                         href={lesson.href}
                         className="group flex items-center justify-between gap-3 rounded-xl border border-border/60 bg-muted/30 p-2.5 transition-all hover:border-[#713CF4]/40 hover:bg-primary/5"
                       >
-                        <div className="flex items-center gap-3 min-w-0">
+                        <div className="flex min-w-0 items-center gap-3">
                           <span className={`flex size-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${lesson.gradient} text-white shadow-sm`}>
-                            <FlaskConicalIcon className="size-5" />
+                            <FlaskConicalIcon className="size-5" aria-hidden="true" />
                           </span>
                           <div className="min-w-0">
                             <p className="truncate text-xs font-bold text-foreground group-hover:text-[#713CF4]">
@@ -475,7 +473,7 @@ export function StudentDashboardPreview() {
                           </div>
                         </div>
                         <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#713CF4]/10 text-[#713CF4] transition-colors group-hover:bg-[#713CF4] group-hover:text-white">
-                          <PlayIcon className="ml-0.5 size-3.5 fill-current" />
+                          <PlayIcon className="ml-0.5 size-3.5 fill-current" aria-hidden="true" />
                         </span>
                       </Link>
                     ))}

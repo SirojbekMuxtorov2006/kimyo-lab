@@ -1,14 +1,14 @@
 {
   "Metadata": {
-    "siteName": "MOLARYA UZ",
-    "title": "MOLARYA UZ — Virtual Chemistry Lab & Learning Platform",
-    "titleTemplate": "%s · MOLARYA UZ",
+    "siteName": "KimyoLab",
+    "title": "KimyoLab — Virtual Chemistry Lab & Learning Platform",
+    "titleTemplate": "%s · KimyoLab",
     "description": "Learn chemistry in Uzbek, Russian and English with virtual labs, interactive 3D molecules and an AI tutor.",
     "keywords": "chemistry, virtual lab, AI tutor, periodic table, 3D molecules, chemistry education, Uzbekistan, EdTech",
-    "ogAlt": "MOLARYA UZ — virtual chemistry laboratory"
+    "ogAlt": "KimyoLab — virtual chemistry laboratory"
   },
   "Common": {
-    "brand": "MOLARYA UZ",
+    "brand": "KimyoLab",
     "tagline": "See chemistry, experiment and understand!",
     "loading": "Loading...",
     "login": "Sign in",
@@ -83,7 +83,9 @@
     "schools": "For schools",
     "mobileTitle": "Navigation",
     "mobileDescription": "Platform sections and quick links",
-    "quizzes": "Quizzes"
+    "quizzes": "Quizzes",
+    "library": "Library",
+    "leaderboard": "Leaderboard"
   },
   "Actions": {
     "tryLab": "Try the laboratory",
@@ -146,9 +148,9 @@
       "already": "You’re already subscribed.",
       "failed": "Could not subscribe. Please try again."
     },
-    "copyright": "© {year} MOLARYA UZ. All rights reserved.",
+    "copyright": "© {year} KimyoLab. All rights reserved.",
     "madeIn": "Made in Uzbekistan, for education",
-    "legalNotice": "MOLARYA UZ is an educational platform. Virtual experiments do not replace real laboratory safety rules."
+    "legalNotice": "KimyoLab is an educational platform. Virtual experiments do not replace real laboratory safety rules."
   },
   "Hero": {
     "eyebrow": "A virtual chemistry lab built for Uzbekistan",
@@ -604,8 +606,8 @@
     "cta": "Still have questions?",
     "questions": {
       "what": {
-        "question": "What is MOLARYA UZ?",
-        "answer": "MOLARYA UZ is a virtual chemistry laboratory and learning platform for students, teachers and schools. It combines theory with interactive experiments, 3D molecules and an AI assistant."
+        "question": "What is KimyoLab?",
+        "answer": "KimyoLab is a virtual chemistry laboratory and learning platform for students, teachers and schools. It combines theory with interactive experiments, 3D molecules and an AI assistant."
       },
       "safe": {
         "question": "Is the virtual laboratory safe?",
@@ -649,9 +651,9 @@
     "about": {
       "eyebrow": "About us",
       "title": "Making chemistry education easier to understand",
-      "description": "MOLARYA UZ is being built to create a modern, safe and engaging chemistry environment for students in Uzbekistan.",
+      "description": "KimyoLab is being built to create a modern, safe and engaging chemistry environment for students in Uzbekistan.",
       "metaTitle": "About us",
-      "metaDescription": "Discover the mission, values and approach of MOLARYA UZ to chemistry education in Uzbekistan."
+      "metaDescription": "Discover the mission, values and approach of KimyoLab to chemistry education in Uzbekistan."
     },
     "features": {
       "eyebrow": "Features",
@@ -665,7 +667,7 @@
       "title": "Real understanding in a safe environment",
       "description": "Run experiments in your browser, observe every step and connect the result to a chemical equation.",
       "metaTitle": "Virtual chemistry laboratory",
-      "metaDescription": "The MOLARYA UZ virtual lab: safe experiments, step-by-step scenarios and visual results."
+      "metaDescription": "The KimyoLab virtual lab: safe experiments, step-by-step scenarios and visual results."
     },
     "chemistry": {
       "eyebrow": "Learning chemistry",
@@ -721,63 +723,63 @@
       "title": "Transparent and flexible plans",
       "description": "Start for free or request a tailored offer for your school.",
       "metaTitle": "Pricing",
-      "metaDescription": "MOLARYA UZ plans: free start, Premium and special offers for schools."
+      "metaDescription": "KimyoLab plans: free start, Premium and special offers for schools."
     },
     "contact": {
       "eyebrow": "Contact",
       "title": "Have a question? Let’s talk",
       "description": "We answer questions about partnerships, school deployment and the platform.",
       "metaTitle": "Contact",
-      "metaDescription": "Contact the MOLARYA UZ team about partnerships, school deployment and support."
+      "metaDescription": "Contact the KimyoLab team about partnerships, school deployment and support."
     },
     "faq": {
       "eyebrow": "FAQ",
       "title": "Answers to all your questions",
       "description": "Key information about the platform, safety, pricing and deployment.",
       "metaTitle": "FAQ",
-      "metaDescription": "Frequently asked questions and answers about MOLARYA UZ."
+      "metaDescription": "Frequently asked questions and answers about KimyoLab."
     },
     "login": {
       "eyebrow": "Welcome back",
       "title": "Sign in to your account",
       "description": "Sign in to continue your learning journey.",
       "metaTitle": "Sign in",
-      "metaDescription": "Sign in to your MOLARYA UZ account."
+      "metaDescription": "Sign in to your KimyoLab account."
     },
     "register": {
       "eyebrow": "Start for free",
       "title": "Create an account",
       "description": "Register in minutes and try the virtual laboratory.",
       "metaTitle": "Create account",
-      "metaDescription": "Create a free MOLARYA UZ account."
+      "metaDescription": "Create a free KimyoLab account."
     },
     "forgotPassword": {
       "eyebrow": "Password recovery",
       "title": "Forgot your password?",
       "description": "Enter your email address and we’ll send a recovery link.",
       "metaTitle": "Password recovery",
-      "metaDescription": "Recover your MOLARYA UZ account password."
+      "metaDescription": "Recover your KimyoLab account password."
     },
     "resetPassword": {
       "eyebrow": "New password",
       "title": "Set a new password",
       "description": "Choose a secure new password for your account.",
       "metaTitle": "New password",
-      "metaDescription": "Set a new password for your MOLARYA UZ account."
+      "metaDescription": "Set a new password for your KimyoLab account."
     },
     "verifyEmail": {
       "eyebrow": "Verification",
       "title": "Verify your email address",
       "description": "Open the link in your email to activate your account.",
       "metaTitle": "Verify email",
-      "metaDescription": "Verify the email address for your MOLARYA UZ account."
+      "metaDescription": "Verify the email address for your KimyoLab account."
     },
     "privacy": {
       "eyebrow": "Privacy",
       "title": "Privacy policy",
-      "description": "How MOLARYA UZ processes data and how it stays protected.",
+      "description": "How KimyoLab processes data and how it stays protected.",
       "metaTitle": "Privacy policy",
-      "metaDescription": "MOLARYA UZ privacy policy — how data is collected and protected.",
+      "metaDescription": "KimyoLab privacy policy — how data is collected and protected.",
       "updated": "Last updated: January 1, 2026. Drafted for demo purposes.",
       "intro": "This privacy policy is shown in demo mode and describes the pre-launch stage. A full data policy will be reviewed before launch.",
       "sections": {
@@ -795,11 +797,11 @@
         },
         "rights": {
           "title": "Your rights",
-          "body": "You may request to view, correct or delete your data. Requests are accepted at hello@molarya.uz."
+          "body": "You may request to view, correct or delete your data. Requests are accepted at hello@kimyolab.uz."
         },
         "contact": {
           "title": "Contact",
-          "body": "For privacy questions, write to hello@molarya.uz."
+          "body": "For privacy questions, write to hello@kimyolab.uz."
         }
       },
       "back": "Back to homepage"
@@ -809,7 +811,7 @@
       "title": "Terms of use",
       "description": "Key rules for using the platform — a demo version before launch.",
       "metaTitle": "Terms of use",
-      "metaDescription": "Terms of use for the MOLARYA UZ platform.",
+      "metaDescription": "Terms of use for the KimyoLab platform.",
       "updated": "Last updated: January 1, 2026. Drafted for demo purposes.",
       "intro": "These terms are provided in demo mode and will receive a final legal review after launch.",
       "sections": {
@@ -827,7 +829,7 @@
         },
         "ip": {
           "title": "Intellectual property",
-          "body": "The design, code and materials on the site belong to MOLARYA UZ. Personal educational use is allowed; commercial copying is prohibited."
+          "body": "The design, code and materials on the site belong to KimyoLab. Personal educational use is allowed; commercial copying is prohibited."
         },
         "disclaimer": {
           "title": "Limitation of liability",
@@ -835,7 +837,7 @@
         },
         "contact": {
           "title": "Contact",
-          "body": "Questions about these terms: hello@molarya.uz."
+          "body": "Questions about these terms: hello@kimyolab.uz."
         }
       },
       "back": "Back to homepage"
@@ -844,7 +846,7 @@
   "About": {
     "missionEyebrow": "Our mission",
     "missionTitle": "Every student can understand chemistry",
-    "missionText": "For many people, chemistry looks like a collection of difficult formulas and intimidating symbols. We want to turn it into a science you can see, try and understand. MOLARYA UZ is built on that idea.",
+    "missionText": "For many people, chemistry looks like a collection of difficult formulas and intimidating symbols. We want to turn it into a science you can see, try and understand. KimyoLab is built on that idea.",
     "values": {
       "clarity": {
         "title": "Clarity",
@@ -913,9 +915,9 @@
     },
     "info": {
       "emailTitle": "Email",
-      "email": "hello@molarya.uz",
+      "email": "hello@kimyolab.uz",
       "locationTitle": "Location",
-      "location": "Tashkent, Uzbekistan",
+      "location": "Samarkand, Uzbekistan",
       "hoursTitle": "Office hours",
       "hours": "Monday–Friday, 09:00–18:00 (UTC+5)"
     },
@@ -940,7 +942,12 @@
     "roleLabel": "Choose your role",
     "roles": {
       "student": "Student",
-      "teacher": "Teacher"
+      "teacher": "Teacher",
+      "parent": "Parent",
+      "tutor": "Tutor",
+      "school_admin": "School Admin",
+      "district_admin": "District Admin",
+      "admin": "Administrator"
     },
     "terms": "I agree to the terms of use and privacy policy.",
     "submitRegister": "Create account",
@@ -1016,7 +1023,7 @@
     "syllabus": "Course syllabus",
     "enroll": "Enrol in course",
     "demoNotice": "Enrolment is unavailable in demo mode. Create an account to explore the platform.",
-    "metaDescription": "{title} — a MOLARYA UZ chemistry course. {description}"
+    "metaDescription": "{title} — a KimyoLab chemistry course. {description}"
   },
   "Account": {
     "title": "My account",
@@ -1028,7 +1035,11 @@
     "roles": {
       "student": "Student",
       "teacher": "Teacher",
-      "admin": "Administrator"
+      "admin": "Administrator",
+      "parent": "Parent",
+      "tutor": "Tutor",
+      "school_admin": "School Admin",
+      "district_admin": "District Admin"
     },
     "memberSince": "Member since",
     "emailVerified": "Email confirmed",
@@ -1082,5 +1093,557 @@
     "quizResults": "Recent quiz results",
     "noQuizResults": "No quizzes taken yet.",
     "openQuizzes": "Open quizzes"
+  },
+  "HeaderV2": {
+    "subtitle": "Chemistry Education Platform",
+    "home": "Home",
+    "courses": "Courses",
+    "aiTutor": "AI Tutor",
+    "lab": "Virtual Lab",
+    "quizzes": "Quizzes",
+    "library": "Library",
+    "leaderboard": "Leaderboard",
+    "contact": "Contact",
+    "searchLabel": "Search",
+    "login": "Sign in",
+    "register": "Sign up",
+    "searchDialogTitle": "Quick Search across KimyoLab",
+    "searchPlaceholder": "Search... (e.g. H₂O, reaction, quiz, calculator...)",
+    "openAction": "Open →",
+    "quickLinks": {
+      "labTitle": "Virtual Laboratory",
+      "labSub": "Interactive experiments & all 118 elements",
+      "aiTitle": "AI Chemistry Tutor & Problem Solver",
+      "aiSub": "Step-by-step solutions and notebook OCR",
+      "periodicTitle": "118-Element Periodic Table",
+      "periodicSub": "Bohr shell model and side-by-side comparison",
+      "moleculesTitle": "3D Molecule Studio",
+      "moleculesSub": "H₂O, CH₄, benzene, ethanol in 3D",
+      "libraryTitle": "Library & Substances Encyclopedia",
+      "librarySub": "Textbooks, formulas, and chemical reference",
+      "toolsTitle": "Calculator Pro & Equation Balancer",
+      "toolsSub": "Molar mass, titration, organic studio",
+      "quizzesTitle": "DTM, National Certificate & Olympiad",
+      "quizzesSub": "Timed exams and mistake analysis",
+      "leaderboardTitle": "Leagues & Leaderboard",
+      "leaderboardSub": "Top chemistry learners ranking"
+    }
+  },
+  "FooterV2": {
+    "subtitle": "Chemistry Education Platform",
+    "description": "Modern AI chemistry education ecosystem for students, applicants, and teachers in Uzbekistan — virtual laboratory, 3D molecules, and exam preparation hub.",
+    "location": "Samarkand, Uzbekistan",
+    "telegramBot": "Telegram Bot: @KimyoLabBot",
+    "colPlatform": "Platform",
+    "colEducation": "Learning & Exams",
+    "colCompany": "Company",
+    "links": {
+      "lab": "Virtual Laboratory",
+      "ai": "AI Chemistry Tutor",
+      "molecules": "3D Molecule Studio",
+      "periodic": "118-Element Periodic Table",
+      "tools": "Calculator Pro",
+      "library": "Chemistry Library",
+      "courses": "Chemistry Courses",
+      "quizzes": "DTM & National Certificate",
+      "dashboard": "Student Dashboard",
+      "leaderboard": "Leaderboard",
+      "teachers": "For Teachers",
+      "schools": "For Schools",
+      "pricing": "Plans & Pro Subscription",
+      "about": "About Us",
+      "faq": "FAQ",
+      "contact": "Contact",
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Use"
+    },
+    "copyright": "© {year} KimyoLab. All rights reserved.",
+    "madeFor": "Built for chemistry education in Uzbekistan"
+  },
+  "MobileNav": {
+    "ariaLabel": "Mobile navigation",
+    "home": "Home",
+    "lab": "Lab",
+    "ai": "AI Tutor",
+    "quizzes": "Quizzes",
+    "dashboard": "Dashboard"
+  },
+  "HeroV2": {
+    "titleLine1": "Master chemistry —",
+    "titleHighlight": "build your",
+    "titleLine2End": "future!",
+    "description": "KimyoLab is an interactive, intelligent learning platform: explore all 118 elements, run safe reactions, and master step-by-step chemistry problem solving!",
+    "startCta": "Get Started",
+    "videoCta": "Platform Tour",
+    "pilotBadge": "In Pilot Stage",
+    "liveStatsNote": "Real-time platform activity counters",
+    "usersLabel": "Registered learners & educators",
+    "experimentsLabel": "Virtual experiments run",
+    "solvedLabel": "Quizzes & AI questions solved",
+    "motto1": "Chemistry",
+    "motto2": "is the key",
+    "motto3": "to the future!",
+    "flaskAria": "KimyoLab 3D conical flask",
+    "quick": {
+      "labTitle": "Virtual Lab",
+      "labDesc": "Live reactions & 118 elements",
+      "aiTitle": "AI Solver",
+      "aiDesc": "Smart chemistry problem solving",
+      "calcTitle": "Calculator Pro",
+      "calcDesc": "Stoichiometry & molar tools",
+      "molTitle": "3D Molecules",
+      "molDesc": "Interactive 3D structures",
+      "olympTitle": "Olympiad & Exams",
+      "olympDesc": "DTM & advanced problems",
+      "libTitle": "Library",
+      "libDesc": "Textbooks & study guides"
+    },
+    "modalTitle": "KimyoLab — Platform Overview",
+    "modalEyebrow": "Interactive Ecosystem",
+    "modalHeading": "Every chemistry learning tool in one place",
+    "modalItem1": "Virtual Chemistry Lab — all 118 elements, safe glassware & guided problem solving",
+    "modalItem2": "AI Chemistry Tutor — step-by-step solver, notebook OCR & 10 study modes",
+    "modalItem3": "118-Element Periodic Table + 3D Molecule Studio",
+    "modalItem4": "DTM, National Certificate & Olympiad mock exams",
+    "modalCta": "Try the Virtual Lab →"
+  },
+  "DashboardMenu": {
+    "ariaLabel": "Dashboard navigation",
+    "dashboard": "Dashboard",
+    "profile": "My Profile",
+    "courses": "Courses",
+    "quizzes": "Quizzes",
+    "lab": "Virtual Lab",
+    "aiTutor": "AI Tutor",
+    "library": "Library",
+    "leaderboard": "Leaderboard",
+    "billing": "Pricing",
+    "settings": "Settings",
+    "proTitle": "Pro Plan",
+    "proSubtitle": "Unlock unlimited experiments & AI!",
+    "activate": "Upgrade",
+    "searchPlaceholder": "Search... (e.g. H₂O, reaction, quiz...)",
+    "notificationsAria": "Notifications",
+    "notificationsToast": "New tasks ready: virtual lab scenarios and topic quizzes!",
+    "demoRole": "Student (Preview)",
+    "hello": "Welcome, {name}!",
+    "readySubtitle": "Ready to reach new milestones in chemistry today?",
+    "yourLevel": "Current rank:",
+    "todayProgress": "Mastery index",
+    "dailyReward": "Daily challenge",
+    "dailyRewardDesc": "Complete an experiment today for +500 XP!",
+    "rewardClaimed": "Reward claimed ✓",
+    "claimReward": "Claim reward →",
+    "alreadyClaimedToast": "Today's daily reward has already been claimed!",
+    "claimedToast": "+500 XP added to your session!",
+    "statLessons": "Lessons & reactions",
+    "statQuiz": "Average score",
+    "statXp": "Current XP",
+    "statRank": "League tier",
+    "dynamicsTitle": "Learning progress",
+    "masteryLabel": "Mastery",
+    "periods": {
+      "week": "Week",
+      "month": "Month",
+      "quarter": "3 mo",
+      "year": "Year"
+    },
+    "weakTopicsTitle": "Topics to review",
+    "weakTopicsNote": "Recommended practice",
+    "weak1": "Organic chemistry",
+    "weak2": "Chemical reactions",
+    "weak3": "Solution concentration",
+    "recTitle": "Recommended modules",
+    "viewAll": "View all →",
+    "rec1Title": "Chemical reactions & stoichiometry",
+    "rec1Meta": "Virtual Lab · 118 elements",
+    "rec2Title": "Interactive periodic table",
+    "rec2Meta": "Electron shells · Groups",
+    "rec3Title": "3D molecular geometry",
+    "rec3Meta": "Spatial bonding · WebGL"
+  },
+  "HomeV2": {
+    "bento": {
+      "eyebrow": "Unified Ecosystem",
+      "titleStart": "Everything needed for",
+      "titleHighlight": "chemistry class",
+      "subtitle": "Virtual lab, 118-element periodic table, and 3D molecules — seamlessly connected right in your browser.",
+      "open": "Open",
+      "arenaCta": "DTM, National Certificate & Olympiad Arena →",
+      "c1Title": "Virtual Laboratory",
+      "c1Desc": "Run safe live reactions with test tubes, flasks, all 118 elements, and step-by-step problem solving.",
+      "c1Badge": "Interactive",
+      "c2Title": "118-Element Periodic Table",
+      "c2Desc": "Bohr electron shell models, category filters, and side-by-side element comparison.",
+      "c2Badge": "IUPAC",
+      "c3Title": "3D Molecule Studio",
+      "c3Desc": "Explore H₂O, CH₄, benzene, ethanol, and 22+ molecules with 360° WebGL rotation.",
+      "c3Badge": "WebGL 3D",
+      "c4Title": "AI Chemistry Tutor & Solver",
+      "c4Desc": "Step-by-step problem solving, handwritten notebook OCR check, and Socratic mentoring.",
+      "c4Badge": "AI Powered",
+      "c5Title": "Library & Calculator Pro",
+      "c5Desc": "Curriculum textbooks, equation balancer, stoichiometry, and solubility matrix.",
+      "c5Badge": "Pro Tools"
+    },
+    "safeLab": {
+      "eyebrow": "Zero-Risk Lab",
+      "titleStart": "Understand chemistry in a",
+      "titleHighlight": "safe environment.",
+      "description": "Many schools skip hands-on experiments due to missing reagents or safety hazards. KimyoLab gives every student a personal, risk-free laboratory.",
+      "cta": "Launch Virtual Lab →",
+      "p1Title": "100% Safe Experiments",
+      "p1Desc": "Work with strong acids, bases, and burners without burns, spills, or toxic fumes.",
+      "p2Title": "Unlimited Retries",
+      "p2Desc": "No broken glassware or wasted reagents — reset and test hypotheses in one click.",
+      "p3Title": "Authentic Chemical Visuals",
+      "p3Desc": "Precipitate colors, gas bubbles, indicator shifts, and temperature follow real chemical rules."
+    },
+    "uzbekistan": {
+      "eyebrow": "Aligned with Uzbekistan Curriculum",
+      "titleStart": "From middle school to university —",
+      "titleHighlight": "one platform for every learner",
+      "s1Grade": "Grades 7–9",
+      "s1Title": "Core School Chemistry",
+      "s1Desc": "Periodic table, valence, inorganic classes, and textbook laboratory experiments.",
+      "s2Grade": "Grades 10–11 & Applicants",
+      "s2Title": "DTM & National Certificate",
+      "s2Desc": "Organic chemistry, stoichiometry, electrolysis, timed mock exams, and mistake tracking.",
+      "s3Grade": "Lyceums & Olympiads",
+      "s3Title": "Advanced Olympiad Prep",
+      "s3Desc": "Thermodynamics, kinetics, analytical titration, and National/IChO-level problems.",
+      "s4Grade": "Schools & Universities",
+      "s4Title": "Teacher LMS & Institutions",
+      "s4Desc": "Classroom management, student mastery analytics, and 3D classroom demonstrations."
+    },
+    "steps": {
+      "eyebrow": "4 Simple Steps",
+      "titleStart": "From your first reagent to",
+      "titleHighlight": "mastering the reaction",
+      "s1Title": "Pick glassware & elements",
+      "s1Desc": "Place a test tube, flask, or beaker on the bench and add any of the 118 elements or reagents.",
+      "s2Title": "Set reaction conditions",
+      "s2Desc": "Mix solutions, ignite the alcohol burner, or add phenolphthalein indicator.",
+      "s3Title": "Observe live phenomena",
+      "s3Desc": "Watch precipitates settle, gas bubbles rise, colors shift, and pH update in real time.",
+      "s4Title": "Understand & solve problems",
+      "s4Desc": "Read the balanced equation and practice step-by-step stoichiometry right from your experiment."
+    },
+    "experiments": {
+      "eyebrow": "Starter Experiments",
+      "titleStart": "Where to begin",
+      "titleHighlight": "exploring chemistry",
+      "viewAll": "All experiments",
+      "startExp": "Start experiment",
+      "e1Title": "Acid–base neutralization",
+      "e1Tag": "Neutralization",
+      "e1Desc": "Watch pink phenolphthalein turn colorless as acid neutralizes alkali.",
+      "e2Title": "“Golden rain” precipitate",
+      "e2Tag": "Precipitation",
+      "e2Desc": "Mix two colorless solutions to crystallize brilliant yellow lead(II) iodide.",
+      "e3Title": "Hydrogen gas generation",
+      "e3Tag": "Single displacement",
+      "e3Desc": "Observe vigorous hydrogen gas bubbling on zinc granules in hydrochloric acid.",
+      "e4Title": "Copper(II) hydroxide & heating",
+      "e4Tag": "Decomposition",
+      "e4Desc": "Form a sky-blue precipitate and heat it into black copper(II) oxide."
+    },
+    "engine": {
+      "eyebrow": "KimyoLab Core",
+      "description": "Connects visual observations directly to chemical principles so students grasp the logic of every atom and ion.",
+      "codeComment": "// Real-time reaction pipeline",
+      "codeOutput": "→ Cu(OH)₂↓ (sky blue) → CuO↓ (black) + H₂O",
+      "cta": "Open Reaction Encyclopedia →",
+      "l1Title": "Deterministic Reaction Engine",
+      "l1Desc": "Powered by real stoichiometric rules, solubility tables, and metal activity series.",
+      "l2Title": "Observation ↔ Equation Link",
+      "l2Desc": "Every precipitate or gas immediately displays its balanced equation and ionic explanation.",
+      "l3Title": "Live pH & Thermal Model",
+      "l3Desc": "Models acid-base pH shifts, indicator colors, and thermal decomposition conditions.",
+      "l4Title": "AI + Stoichiometric Verification",
+      "l4Desc": "AI Chemistry Tutor explanations are backed by deterministic molar and equation checks."
+    },
+    "audience": {
+      "eyebrow": "Who is it for?",
+      "titleStart": "One laboratory.",
+      "titleHighlight": "Every learning role.",
+      "a1Title": "Students & Applicants",
+      "a1Desc": "Learn faster with virtual experiments, 3D molecules, AI Tutor, and timed DTM mock exams.",
+      "a1Cta": "Student dashboard",
+      "a2Title": "Chemistry Teachers",
+      "a2Desc": "Create classes, demonstrate reactions on a projector, and track student progress effortlessly.",
+      "a2Cta": "Teacher LMS",
+      "a3Title": "Schools & Learning Centers",
+      "a3Desc": "Equip every classroom with a safe digital chemistry lab without recurring reagent costs.",
+      "a3Cta": "School solutions"
+    },
+    "pilot": {
+      "eyebrow": "B2B School Pilot",
+      "titleStart": "Run a",
+      "titleHighlight": "3-month free pilot",
+      "titleEnd": "at your school.",
+      "b1": "100% free access for every grade and classroom for 3 months",
+      "b2": "Free teacher onboarding and ready-to-teach lab lesson plans",
+      "b3": "Monthly mastery and engagement reports per class and student",
+      "primaryCta": "Request free pilot",
+      "secondaryCta": "Learn more"
+    },
+    "pricing": {
+      "eyebrow": "Transparent Pricing",
+      "titleStart": "Simple and",
+      "titleHighlight": "clear plans.",
+      "subtitle": "Secure local payments via Click, Payme, and Uzum. Upgrade or cancel anytime.",
+      "monthly": "Monthly billing",
+      "yearly": "Yearly (−20% off)",
+      "popular": "Most Popular",
+      "customPrice": "Custom quote",
+      "freePrice": "0 UZS",
+      "perMonth": "UZS / mo",
+      "plans": {
+        "freeName": "Free",
+        "freeAud": "Get started",
+        "freeUnit": "forever",
+        "freeF1": "5 virtual experiments per month",
+        "freeF2": "Full 118-element periodic table",
+        "freeF3": "Core calculator & reaction reference",
+        "freeCta": "Start for free",
+        "studentName": "Student Pro",
+        "studentAud": "Students & exam applicants",
+        "studentF1": "Unlimited virtual labs & 3D molecules",
+        "studentF2": "AI Chemistry Tutor + Photo OCR Solver",
+        "studentF3": "DTM, National Certificate & Olympiad prep",
+        "studentF4": "Personal XP, analytics & mistake notebook",
+        "studentCta": "Start Student Pro",
+        "teacherName": "Teacher Pro",
+        "teacherAud": "Classroom teaching",
+        "teacherF1": "Big-screen classroom demo mode",
+        "teacherF2": "Unlimited classes & student rosters",
+        "teacherF3": "Quiz builder & automated grading",
+        "teacherF4": "Excel / PDF class progress exports",
+        "teacherCta": "Choose Teacher Pro",
+        "schoolName": "School / University",
+        "schoolAud": "Institution-wide",
+        "schoolUnit": "annual license",
+        "schoolF1": "200+ students & all chemistry teachers",
+        "schoolF2": "School admin dashboard & analytics",
+        "schoolF3": "Dedicated teacher onboarding",
+        "schoolF4": "3-month complimentary pilot",
+        "schoolCta": "Request school pilot"
+      }
+    },
+    "cta": {
+      "eyebrow": "Start for free",
+      "titleStart": "From formula",
+      "titleHighlight": "to experiment.",
+      "description": "Open the virtual lab, pick from 118 elements and reagents, and watch chemistry come alive.",
+      "primaryCta": "Open Virtual Lab",
+      "secondaryCta": "Explore the technology"
+    }
+  },
+  "Leaderboard": {
+    "eyebrow": "Leagues & Leaderboard",
+    "title": "Top Chemistry Learners",
+    "description": "Earn XP from virtual experiments, problem solving, and quizzes to climb the weekly chemistry leagues.",
+    "pilotBadge": "In Pilot Stage — live learner leaderboard",
+    "regionFilterLabel": "Filter by region",
+    "allRegions": "All regions",
+    "shareCta": "Share leaderboard",
+    "sharedToast": "Leaderboard link copied!",
+    "emptyTitle": "Leaderboard is warming up",
+    "emptyDesc": "Complete your first virtual experiment or quiz to claim the #1 spot!",
+    "startLabCta": "Open Virtual Lab →",
+    "columns": {
+      "rank": "Rank",
+      "user": "Learner",
+      "role": "Role",
+      "region": "Region",
+      "experiments": "Labs",
+      "quizzes": "Quizzes",
+      "xp": "Total XP",
+      "league": "League"
+    },
+    "leagues": {
+      "bronze": "Bronze",
+      "silver": "Silver",
+      "gold": "Gold",
+      "diamond": "Diamond",
+      "master": "Master"
+    }
+  },
+  "ProfilePage": {
+    "eyebrow": "Personal Profile",
+    "title": "My Profile",
+    "description": "Manage your full name, grade level, region, and personal referral code.",
+    "phoneLabel": "Phone number",
+    "phonePlaceholder": "+998 90 123 45 67",
+    "gradeLabel": "Grade / Level",
+    "gradePlaceholder": "e.g. Grade 10 or Applicant",
+    "regionLabel": "Region / City",
+    "regionPlaceholder": "e.g. Samarkand",
+    "districtLabel": "District",
+    "districtPlaceholder": "e.g. Samarkand City",
+    "referralLabel": "Personal referral code",
+    "copyCode": "Copy code",
+    "copied": "Referral code copied!"
+  },
+  "SettingsPage": {
+    "eyebrow": "Account Settings",
+    "title": "Settings & Security",
+    "description": "Configure interface language, color theme, password, and account security.",
+    "appearanceTitle": "Appearance & Language",
+    "appearanceDesc": "Switch platform language and light/dark mode."
+  },
+  "SecondaryPages": {
+    "tools": {
+      "metaTitle": "Chemistry Tools — Molar Mass, Equation Balancer, Solubility | KimyoLab",
+      "metaDesc": "Molar mass calculator, chemical equation balancer, solubility chart, and solution concentration calculator.",
+      "eyebrow": "Interactive Chemistry Toolkit",
+      "title": "Digital Chemist Workbench",
+      "description": "Balance chemical equations instantly, compute molar masses, and inspect the solubility matrix."
+    },
+    "quizzes": {
+      "metaTitle": "Chemistry Quizzes — Topic Assessments | KimyoLab",
+      "eyebrow": "Quizzes",
+      "title": "Test Your Chemistry Knowledge",
+      "description": "{topics} topics, {questions} questions with instant scientific explanations and mistake review."
+    },
+    "library": {
+      "eyebrow": "Learning Library",
+      "title": "Chemistry Library, Textbooks & Substances Hub",
+      "description": "Grades 7–11 study guides, essential formulas, glossary, and detailed substance properties."
+    },
+    "aiSolver": {
+      "eyebrow": "AI Chemistry Solver",
+      "title": "Solve Chemistry Problems with AI",
+      "description": "Enter text, formulas, or upload a photo for step-by-step explanations and verified stoichiometry."
+    },
+    "olympiad": {
+      "eyebrow": "Chemistry Olympiad Arena",
+      "title": "Chemistry Olympiad Arena",
+      "description": "National, Mendeleev, and IChO-level thermodynamics, kinetics, and organic synthesis problems."
+    },
+    "exams": {
+      "eyebrow": "DTM & National Certificate",
+      "title": "Exam & Certification Prep Center",
+      "description": "Timed mock exams, A+ / A / B+ grading, mistake tracking, and step-by-step solutions."
+    },
+    "reactions": {
+      "eyebrow": "Reaction Encyclopedia",
+      "title": "Chemical Reactions Encyclopedia",
+      "description": "Synthesis, decomposition, displacement, redox, neutralization, and organic reaction mechanisms."
+    },
+    "teacher": {
+      "eyebrow": "Teacher LMS",
+      "title": "Teacher Management Dashboard",
+      "description": "Create classes, invite students by code, and monitor virtual lab and quiz performance."
+    },
+    "admin": {
+      "eyebrow": "Super Admin Panel",
+      "title": "KimyoLab Platform Administration",
+      "description": "Manage users, schools, billing, analytics, and security logs with role-based access control."
+    },
+    "accountExtra": {
+      "studentLevel": "Learner Level",
+      "nextLevelHint": "({current}/250 to next level)",
+      "progress": "Progress",
+      "activeStreak": "Activity: {days} sessions",
+      "quickModulesTitle": "Quick Learning Modules",
+      "mAiTitle": "AI Chemistry Tutor",
+      "mAiDesc": "Problem solver, OCR & Socratic mode",
+      "mLabTitle": "Virtual Laboratory",
+      "mLabDesc": "118 elements, safe reactions & problems",
+      "mMolTitle": "3D Molecules",
+      "mMolDesc": "Interactive WebGL structures",
+      "mPerTitle": "118-Element Periodic Table",
+      "mPerDesc": "Bohr shells & comparison",
+      "mLibTitle": "Library",
+      "mLibDesc": "Textbooks, formulas & substances",
+      "mQuizTitle": "Quizzes & Leaderboard",
+      "mQuizDesc": "Timed tests & league rankings"
+    },
+    "calculator": {
+      "eyebrow": "Chemistry Calculator Pro",
+      "title": "Professional Chemistry Calculator Suite",
+      "description": "Molar mass, equation balancer, stoichiometry, limiting reagent, gas laws, solution concentration, and pH calculators."
+    },
+    "teacherCards": {
+      "c1Title": "Classes & Students",
+      "c1Desc": "Invite students with join codes and manage classroom rosters",
+      "c2Title": "Virtual Lab Demonstrations",
+      "c2Desc": "Big-screen projector mode and safe interactive reactions",
+      "c3Title": "Assessment Hub (DTM / BMB)",
+      "c3Desc": "Auto-graded topic quizzes and exam practice",
+      "c4Title": "Courses & Curriculum",
+      "c4Desc": "Grades 7–11 lesson plans and structured study materials",
+      "c5Title": "Student Mastery Analytics",
+      "c5Desc": "Identify weak topics, XP growth, and learning trends",
+      "c6Title": "Chemistry Library",
+      "c6Desc": "Substance properties, formulas, and reference guides"
+    },
+    "adminCards": {
+      "c1Title": "Users & RBAC",
+      "c1Desc": "7 roles: student, parent, teacher, tutor, school, district, and super admin",
+      "c2Title": "Schools & Institutions",
+      "c2Desc": "School licenses, pilot timelines, and institutional stats",
+      "c3Title": "Billing (Click / Payme / Uzum)",
+      "c3Desc": "Webhook verification, payment records, and subscriptions",
+      "c4Title": "Chemistry Core (118 Elements)",
+      "c4Desc": "Reactions, 3D molecules, and virtual lab scenarios",
+      "c5Title": "Event Audit & Security",
+      "c5Desc": "Platform activity events and security logs",
+      "c6Title": "Platform Health",
+      "c6Desc": "API health check, database status, and live counters"
+    }
+  },
+  "DevFx": {
+    "metaTitle": "KimyoLab FX Design System & 3D Foundation | /dev/fx",
+    "metaDesc": "Digital laboratory night: design tokens, 14 FX components, R3F GLSL shader, and GSAP + Lenis showcase.",
+    "eyebrow": "PROMPT 0 · DESIGN & MOTION FOUNDATION",
+    "heroTitle": "Digital Laboratory Night",
+    "heroSubtitle": "Cosmic neon lighting, glassmorphism surfaces, floating atomic particles, GLSL liquid shader, and chemical reaction feedback on every interaction.",
+    "controlsTitle": "Live Runtime & Accessibility Controls",
+    "themeDark": "Night Lab (#070816)",
+    "themeLight": "Day Lab (#F7F7FC)",
+    "liteMode": "Lite Mode (DPR 1 · 3x fewer particles)",
+    "reducedMotion": "Reduced Motion (Simple fade)",
+    "triggerWave": "Test Liquid Wave (PageTransition)",
+    "statusActive": "Active",
+    "statusAuto": "Auto",
+    "tokensTitle": "Design Tokens & Typography",
+    "tokensSub": "CSS custom properties, Space Grotesk / Unbounded display headings, and JetBrains Mono formulas.",
+    "buttonsTitle": "1. MagneticButton — Cursor Pull & Effervescent Splash",
+    "buttonsSub": "Move pointer near buttons (8–12px pull) and click to trigger reaction bubbles.",
+    "btnBrand": "Trigger Reaction →",
+    "btnGlass": "Glass Surface Button",
+    "btnGold": "PbI₂ Golden Rain",
+    "btnPink": "Phenolphthalein Indicator",
+    "tiltTitle": "2–3. TiltCard + Parallax TiltLayer + GlowBorder",
+    "tiltSub": "3D perspective tilt (max 10°), translateZ depth layers, and rotating conic-gradient beam.",
+    "card1Tag": "NEON GLOW · HOVER",
+    "card1Title": "Catalytic Synthesis",
+    "card1Desc": "Smooth pointer-tracked 3D tilt and radial spotlight glare.",
+    "card2Tag": "ALWAYS ON · CONIC",
+    "card2Title": "Golden Rain (PbI₂↓)",
+    "card2Desc": "Continuous rotating neon border with 40px parallax depth.",
+    "card3Tag": "INDICATOR · PH 9.8",
+    "card3Title": "Alkaline Medium",
+    "card3Desc": "Glass card illuminated by phenolphthalein magenta glow.",
+    "spotlightTitle": "4–6. SpotlightGrid + TextReveal + CountUp",
+    "spotlightSub": "Shared cursor spotlight across all grid cards and viewport-triggered counters.",
+    "stat1Label": "Periodic Elements",
+    "stat2Label": "Target Lighthouse Score",
+    "stat3Label": "Max CLS Budget",
+    "stat4Label": "Compositor Frame Rate",
+    "stage3dTitle": "7–9. R3F 3D GLSL Core + ParticleField + BubbleLayer",
+    "stage3dSub": "Dynamic import (ssr: false), Bloom postprocessing, interactive atoms, and rising gas bubbles.",
+    "stage3dCaption": "2H₂ + O₂ → 2H₂O + ΔH · GLSL Liquid Core",
+    "bubbleCardTitle": "Gas Evolution (BubbleLayer + ParticleField)",
+    "bubbleCardDesc": "Rising effervescent bubbles paired with pointer-reactive atomic particles.",
+    "gsapTitle": "GSAP ScrollTrigger + Lenis Smooth Scroll",
+    "gsapSub": "Scroll through this block to scrub the reaction enthalpy timeline smoothly.",
+    "gsapEquation": "Zn + 2HCl → ZnCl₂ + H₂↑",
+    "marqueeTitle": "14. Marquee — Infinite Periodic Element Stream (WCAG Pause/Play)",
+    "pauseTicker": "Pause element marquee",
+    "playTicker": "Play element marquee"
   }
 }

@@ -2,15 +2,27 @@
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 
-export type Role = "student" | "teacher" | "admin";
+export type Role =
+  | "student"
+  | "parent"
+  | "teacher"
+  | "tutor"
+  | "school_admin"
+  | "district_admin"
+  | "admin";
 
 export interface SessionUser {
   id: string;
   email: string;
   fullName: string;
+  phone?: string | null;
   role: Role;
+  grade?: string | null;
+  region?: string | null;
+  district?: string | null;
   emailVerified: boolean;
   locale: string;
+  referralCode?: string | null;
   createdAt: string;
 }
 

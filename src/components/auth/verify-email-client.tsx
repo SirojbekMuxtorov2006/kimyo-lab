@@ -37,7 +37,7 @@ export function VerifyEmailClient() {
       .then(() => {
         setVerifyState("ok");
         try {
-          sessionStorage.removeItem("molarya-dev-link");
+          sessionStorage.removeItem("kimyolab-dev-link");
         } catch {
           /* ignore */
         }
@@ -140,7 +140,7 @@ export function VerifyEmailClient() {
 const noopSubscribe = () => () => {};
 function readStoredDevLink(): string | null {
   try {
-    return sessionStorage.getItem("molarya-dev-link");
+    return sessionStorage.getItem("kimyolab-dev-link");
   } catch {
     return null;
   }

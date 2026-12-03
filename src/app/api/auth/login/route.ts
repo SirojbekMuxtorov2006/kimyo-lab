@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { createSession, findUserByEmail, hashPassword, toPublicUser, verifyPassword } from "@/server/auth";
+import { trackEvent } from "@/server/analytics";
 import { clientIp, fail, handler, ok, parseBody, rateLimit } from "@/server/http";
 
 const schema = z.object({
@@ -32,6 +33,7 @@ export const POST = handler(
       userAgent: request.headers.get("user-agent"),
       ip: clientIp(request),
     });
+    trackEvent(user.id, "user_login", { role: user.role });
     return ok({ user: toPublicUser(user) });
   },
   { mutating: true }

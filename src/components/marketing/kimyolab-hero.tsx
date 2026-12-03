@@ -2,75 +2,88 @@
 
 import * as React from "react";
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
+import { useQuery } from "@tanstack/react-query";
 import {
   ArrowRightIcon,
   AtomIcon,
   BookOpenIcon,
   BrainCircuitIcon,
   CalculatorIcon,
+  CheckCircle2Icon,
   FlaskConicalIcon,
   PlayIcon,
   RocketIcon,
-  StarIcon,
+  SparklesIcon,
   TrophyIcon,
   UsersIcon,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+import { api } from "@/lib/api/client";
+import type { PublicPlatformMetrics } from "@/server/analytics";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
-const QUICK_FEATURES = [
-  {
-    href: "/virtual-lab",
-    title: "Virtual Laboratoriya",
-    desc: "Real tajribalar simulyatsiyasi",
-    icon: FlaskConicalIcon,
-    iconBg: "from-sky-500/20 to-blue-600/20 text-blue-600 dark:text-sky-400",
-  },
-  {
-    href: "/ai-tutor",
-    title: "AI Yechim",
-    desc: "Kimyo masalalariga aqlli yechim",
-    icon: BrainCircuitIcon,
-    iconBg: "from-emerald-500/20 to-teal-500/20 text-emerald-600 dark:text-emerald-400",
-  },
-  {
-    href: "/tools",
-    title: "Kalkulyator Pro",
-    desc: "Barcha kimyoviy hisob-kitoblar",
-    icon: CalculatorIcon,
-    iconBg: "from-violet-500/20 to-purple-600/20 text-violet-600 dark:text-violet-400",
-  },
-  {
-    href: "/molecules",
-    title: "3D Molekula",
-    desc: "Molekulalarni 3D ko‘rish",
-    icon: AtomIcon,
-    iconBg: "from-cyan-500/20 to-sky-600/20 text-cyan-600 dark:text-cyan-400",
-  },
-  {
-    href: "/quizzes",
-    title: "Olimpiada",
-    desc: "Murakkab masalalar",
-    icon: TrophyIcon,
-    iconBg: "from-amber-500/20 to-orange-500/20 text-amber-600 dark:text-amber-400",
-  },
-  {
-    href: "/courses",
-    title: "Kutubxona",
-    desc: "Darsliklar va materiallar",
-    icon: BookOpenIcon,
-    iconBg: "from-indigo-500/20 to-violet-600/20 text-indigo-600 dark:text-indigo-400",
-  },
-] as const;
-
-export function KimyoLabHero() {
+export function KimyoLabHero({ initialMetrics }: { initialMetrics: PublicPlatformMetrics }) {
+  const t = useTranslations("HeroV2");
   const [videoOpen, setVideoOpen] = React.useState(false);
+
+  const metricsQuery = useQuery({
+    queryKey: ["public-platform-metrics"],
+    queryFn: () => api<PublicPlatformMetrics>("/metrics/public"),
+    initialData: initialMetrics,
+    staleTime: 30_000,
+  });
+
+  const metrics = metricsQuery.data ?? initialMetrics;
+
+  const quickFeatures = [
+    {
+      href: "/virtual-lab",
+      title: t("quick.labTitle"),
+      desc: t("quick.labDesc"),
+      icon: FlaskConicalIcon,
+      iconBg: "from-sky-500/20 to-blue-600/20 text-blue-600 dark:text-sky-400",
+    },
+    {
+      href: "/ai-tutor",
+      title: t("quick.aiTitle"),
+      desc: t("quick.aiDesc"),
+      icon: BrainCircuitIcon,
+      iconBg: "from-emerald-500/20 to-teal-500/20 text-emerald-600 dark:text-emerald-400",
+    },
+    {
+      href: "/tools",
+      title: t("quick.calcTitle"),
+      desc: t("quick.calcDesc"),
+      icon: CalculatorIcon,
+      iconBg: "from-violet-500/20 to-purple-600/20 text-violet-600 dark:text-violet-400",
+    },
+    {
+      href: "/molecules",
+      title: t("quick.molTitle"),
+      desc: t("quick.molDesc"),
+      icon: AtomIcon,
+      iconBg: "from-cyan-500/20 to-sky-600/20 text-cyan-600 dark:text-cyan-400",
+    },
+    {
+      href: "/quizzes",
+      title: t("quick.olympTitle"),
+      desc: t("quick.olympDesc"),
+      icon: TrophyIcon,
+      iconBg: "from-amber-500/20 to-orange-500/20 text-amber-600 dark:text-amber-400",
+    },
+    {
+      href: "/library",
+      title: t("quick.libTitle"),
+      desc: t("quick.libDesc"),
+      icon: BookOpenIcon,
+      iconBg: "from-indigo-500/20 to-violet-600/20 text-indigo-600 dark:text-indigo-400",
+    },
+  ] as const;
 
   return (
     <>
-      {/* Deep Futuristic Navy Hero */}
       <section className="relative overflow-hidden bg-gradient-to-b from-[#071638] via-[#091A40] to-[#0B1F4D] pb-16 pt-10 text-white sm:pb-20 sm:pt-14">
-        {/* Neon ambient glow */}
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
           <div className="absolute -left-24 top-10 h-96 w-96 rounded-full bg-[#713CF4]/20 blur-[120px]" />
           <div className="absolute right-0 top-0 h-[440px] w-[520px] rounded-full bg-[#168BFF]/25 blur-[130px]" />
@@ -78,36 +91,41 @@ export function KimyoLabHero() {
         </div>
 
         <div className="container-page relative grid items-center gap-10 lg:grid-cols-12">
-          {/* Left Column: Copy, CTA, Stats */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55 }}
             className="lg:col-span-6"
           >
+            {metrics.isPilot ? (
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#20D7F5]/40 bg-[#20D7F5]/12 px-3.5 py-1 text-xs font-bold text-cyan-100">
+                <SparklesIcon className="size-3.5 text-[#20D7F5]" aria-hidden="true" />
+                <span>{t("pilotBadge")}</span>
+              </div>
+            ) : null}
+
             <h1 className="text-[36px] font-black leading-[1.08] tracking-[-0.03em] text-white sm:text-5xl lg:text-[56px]">
-              Kimyo ilmini o‘rgan —{" "}
+              {t("titleLine1")}{" "}
               <span className="block">
                 <span className="bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#60A5FA] bg-clip-text text-transparent">
-                  kelajagingni
+                  {t("titleHighlight")}
                 </span>{" "}
-                qur!
+                {t("titleLine2End")}
               </span>
             </h1>
 
             <p className="mt-5 max-w-xl text-[15.5px] leading-relaxed text-slate-300 sm:text-[17px]">
-              Kimyo-Lab — bu zamonaviy, interaktiv va aqlli platforma, kimyoni o‘rganish endi yanada oson va qiziqarli!
+              {t("description")}
             </p>
 
-            {/* Primary & Secondary CTAs */}
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
               <Link
                 href="/virtual-lab"
                 className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#4F46E5] via-[#713CF4] to-[#6366F1] px-7 py-3.5 text-[15px] font-bold text-white shadow-[0_12px_34px_-6px_rgba(113,60,244,0.85)] transition-all hover:scale-[1.03] hover:brightness-110 active:scale-95 sm:w-auto"
               >
-                <RocketIcon className="size-4" />
-                Boshlash
-                <ArrowRightIcon className="size-4" />
+                <RocketIcon className="size-4" aria-hidden="true" />
+                {t("startCta")}
+                <ArrowRightIcon className="size-4" aria-hidden="true" />
               </Link>
 
               <button
@@ -116,41 +134,60 @@ export function KimyoLabHero() {
                 className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-6 py-3.5 text-[15px] font-semibold text-white backdrop-blur-md transition-all hover:border-cyan-400/50 hover:bg-white/15 sm:w-auto"
               >
                 <span className="flex size-6 items-center justify-center rounded-full border border-white/40 bg-white/10">
-                  <PlayIcon className="ml-0.5 size-3 fill-white" />
+                  <PlayIcon className="ml-0.5 size-3 fill-white" aria-hidden="true" />
                 </span>
-                Video ko‘rish
+                {t("videoCta")}
               </button>
             </div>
 
-            {/* 3 Key Metrics — always clean single row on tablet/desktop */}
-            <div className="mt-9 grid grid-cols-1 gap-4 border-t border-white/10 pt-6 sm:grid-cols-3 sm:gap-4">
-              <div className="flex items-center gap-2.5">
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#20D7F5]/15 text-[#20D7F5]">
-                  <UsersIcon className="size-4" />
+            {/* Real Platform Metrics from `users` & `events` tables */}
+            <div className="mt-9 border-t border-white/10 pt-5">
+              <div className="mb-3 flex flex-wrap items-center gap-2">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  {t("liveStatsNote")}
                 </span>
-                <div className="min-w-0">
-                  <p className="text-base font-black leading-none text-white sm:text-lg">100K+</p>
-                  <p className="mt-1 text-[11px] leading-tight text-slate-400">Faol foydalanuvchi</p>
-                </div>
+                {metrics.isPilot ? (
+                  <span className="rounded-full border border-amber-400/35 bg-amber-400/15 px-2.5 py-0.5 text-[10.5px] font-bold text-amber-200">
+                    {t("pilotBadge")}
+                  </span>
+                ) : null}
               </div>
 
-              <div className="flex items-center gap-2.5">
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-amber-400/15 text-amber-400">
-                  <StarIcon className="size-4 fill-amber-400" />
-                </span>
-                <div className="min-w-0">
-                  <p className="text-base font-black leading-none text-white sm:text-lg">4.9/5</p>
-                  <p className="mt-1 text-[11px] leading-tight text-slate-400">Foydalanuvchilar bahosi</p>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-4">
+                <div className="flex items-center gap-2.5">
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#20D7F5]/15 text-[#20D7F5]">
+                    <UsersIcon className="size-4" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="font-mono text-base font-black leading-none text-white tabular-nums sm:text-lg">
+                      {metrics.usersCount.toLocaleString()}
+                    </p>
+                    <p className="mt-1 text-[11px] leading-tight text-slate-400">{t("usersLabel")}</p>
+                  </div>
                 </div>
-              </div>
 
-              <div className="flex items-center gap-2.5">
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-amber-400/15 text-amber-400">
-                  <TrophyIcon className="size-4" />
-                </span>
-                <div className="min-w-0">
-                  <p className="text-base font-black leading-none text-white sm:text-lg">1 000+</p>
-                  <p className="mt-1 text-[11px] leading-tight text-slate-400">Muvaffaqiyatli o‘quvchi</p>
+                <div className="flex items-center gap-2.5">
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-emerald-400/15 text-emerald-300">
+                    <FlaskConicalIcon className="size-4" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="font-mono text-base font-black leading-none text-white tabular-nums sm:text-lg">
+                      {metrics.experimentsCount.toLocaleString()}
+                    </p>
+                    <p className="mt-1 text-[11px] leading-tight text-slate-400">{t("experimentsLabel")}</p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2.5">
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-amber-400/15 text-amber-400">
+                    <CheckCircle2Icon className="size-4" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="font-mono text-base font-black leading-none text-white tabular-nums sm:text-lg">
+                      {metrics.quizzesAndAiCount.toLocaleString()}
+                    </p>
+                    <p className="mt-1 text-[11px] leading-tight text-slate-400">{t("solvedLabel")}</p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -163,12 +200,14 @@ export function KimyoLabHero() {
             transition={{ duration: 0.65, delay: 0.1 }}
             className="relative mx-auto flex min-h-[290px] w-full max-w-[460px] items-center justify-center overflow-visible sm:min-h-[340px] lg:col-span-6 lg:max-w-none"
           >
-            {/* Handwritten-style motto top-right — clear space above element cards */}
             <p className="pointer-events-none absolute right-0 top-0 hidden text-right font-serif text-base italic leading-snug text-cyan-100/90 sm:block">
-              Kimyo –<br />bu kelajak<br />kaliti!
+              {t("motto1")}
+              <br />
+              {t("motto2")}
+              <br />
+              {t("motto3")}
             </p>
 
-            {/* Floating Element Cards (C, H, O) — positioned cleanly with zero overlap */}
             <motion.div
               animate={{ y: [0, -7, 0] }}
               transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
@@ -199,13 +238,12 @@ export function KimyoLabHero() {
               <span className="text-center text-[8.5px] font-semibold text-cyan-100">Oxygen</span>
             </motion.div>
 
-            {/* Floating Atom Model (Top Left) */}
             <motion.div
               animate={{ rotate: 360 }}
               transition={{ duration: 24, repeat: Infinity, ease: "linear" }}
               className="pointer-events-none absolute left-0 top-2 z-10 h-28 w-28 sm:left-10 sm:top-4 sm:h-36 sm:w-36"
             >
-              <svg viewBox="0 0 140 140" className="h-full w-full drop-shadow-[0_0_16px_rgba(32,215,245,0.7)]">
+              <svg aria-hidden="true" viewBox="0 0 140 140" className="h-full w-full drop-shadow-[0_0_16px_rgba(32,215,245,0.7)]">
                 <ellipse cx="70" cy="70" rx="58" ry="22" fill="none" stroke="#20D7F5" strokeWidth="2.5" opacity="0.85" />
                 <ellipse cx="70" cy="70" rx="58" ry="22" fill="none" stroke="#60A5FA" strokeWidth="2.5" opacity="0.85" transform="rotate(60 70 70)" />
                 <ellipse cx="70" cy="70" rx="58" ry="22" fill="none" stroke="#A78BFA" strokeWidth="2.5" opacity="0.85" transform="rotate(120 70 70)" />
@@ -223,25 +261,17 @@ export function KimyoLabHero() {
               </svg>
             </motion.div>
 
-            {/* Centerpiece Neon Glowing Conical Flask */}
             <div className="relative z-10 flex flex-col items-center">
-              <svg viewBox="0 0 260 280" className="h-72 w-64 drop-shadow-[0_0_38px_rgba(22,139,255,0.75)] sm:h-80 sm:w-72" role="img" aria-label="Kimyo-Lab 3D kolba">
-                {/* Neon pedestal ellipse */}
+              <svg viewBox="0 0 260 280" className="h-72 w-64 drop-shadow-[0_0_38px_rgba(22,139,255,0.75)] sm:h-80 sm:w-72" role="img" aria-label={t("flaskAria")}>
                 <ellipse cx="130" cy="248" rx="95" ry="18" fill="url(#podiumGlow)" opacity="0.7" />
                 <ellipse cx="130" cy="246" rx="72" ry="11" fill="none" stroke="#20D7F5" strokeWidth="2" opacity="0.9" />
-                {/* Glowing Blue Liquid inside flask */}
-                <path
-                  d="M72 152 L188 152 L214 222 Q220 238 200 238 L60 238 Q40 238 46 222 Z"
-                  fill="url(#flaskLiquid)"
-                />
-                {/* Bubbles inside liquid */}
+                <path d="M72 152 L188 152 L214 222 Q220 238 200 238 L60 238 Q40 238 46 222 Z" fill="url(#flaskLiquid)" />
                 <circle cx="105" cy="212" r="7" fill="#67E8F9" opacity="0.85" />
                 <circle cx="148" cy="196" r="10" fill="#20D7F5" opacity="0.8" />
                 <circle cx="125" cy="176" r="5.5" fill="#FFFFFF" opacity="0.85" />
                 <circle cx="164" cy="220" r="6" fill="#93C5FD" opacity="0.75" />
                 <circle cx="120" cy="128" r="5" fill="#20D7F5" opacity="0.9" />
                 <circle cx="142" cy="108" r="4" fill="#67E8F9" opacity="0.85" />
-                {/* Glass Flask Body */}
                 <path
                   d="M104 34 L104 92 L46 222 Q38 240 60 240 L200 240 Q222 240 214 222 L156 92 L156 34"
                   fill="url(#glassSheen)"
@@ -249,9 +279,7 @@ export function KimyoLabHero() {
                   strokeWidth="4"
                   strokeLinejoin="round"
                 />
-                {/* Rim */}
                 <rect x="94" y="26" width="72" height="12" rx="6" fill="#DBEAFE" stroke="#60A5FA" strokeWidth="2.5" />
-                {/* Specular glass highlight */}
                 <path d="M112 96 L64 216" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" opacity="0.55" />
                 <defs>
                   <linearGradient id="flaskLiquid" x1="0" y1="0" x2="0" y2="1">
@@ -274,15 +302,14 @@ export function KimyoLabHero() {
         </div>
       </section>
 
-      {/* 6 Quick Access Feature Cards */}
       <section className="relative z-20 -mt-7 bg-transparent pb-6">
         <div className="container-page">
           <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
-            {QUICK_FEATURES.map((item, idx) => {
+            {quickFeatures.map((item, idx) => {
               const Icon = item.icon;
               return (
                 <motion.div
-                  key={item.title}
+                  key={item.href}
                   initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.35, delay: idx * 0.05 }}
@@ -292,7 +319,7 @@ export function KimyoLabHero() {
                     className="group flex h-full items-center gap-2.5 rounded-2xl border border-[#E2E8F8] bg-card p-3 shadow-[0_10px_30px_-14px_rgba(16,27,60,0.16)] transition-all duration-300 hover:-translate-y-1 hover:border-[#713CF4]/40 hover:shadow-[0_18px_36px_-14px_rgba(113,60,244,0.28)] dark:border-border"
                   >
                     <span className={`flex size-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${item.iconBg}`}>
-                      <Icon className="size-5 transition-transform duration-300 group-hover:scale-110" />
+                      <Icon className="size-5 transition-transform duration-300 group-hover:scale-110" aria-hidden="true" />
                     </span>
                     <div className="min-w-0">
                       <p className="text-[12.5px] font-bold leading-snug text-foreground group-hover:text-[#713CF4]">
@@ -310,21 +337,20 @@ export function KimyoLabHero() {
         </div>
       </section>
 
-      {/* Platform Demo Video / Walkthrough Dialog */}
       <Dialog open={videoOpen} onOpenChange={setVideoOpen}>
         <DialogContent className="max-w-xl">
           <DialogHeader>
-            <DialogTitle>Kimyo-Lab — Platforma Imkoniyatlari</DialogTitle>
+            <DialogTitle>{t("modalTitle")}</DialogTitle>
           </DialogHeader>
           <div className="space-y-4">
             <div className="rounded-2xl bg-gradient-to-br from-[#071638] via-[#091A40] to-[#1E1B4B] p-6 text-white">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#20D7F5]">Interaktiv Ekotizim</p>
-              <h3 className="mt-1 text-xl font-extrabold">Barcha kimyo vositalari bitta platformada</h3>
+              <p className="text-xs font-bold uppercase tracking-wider text-[#20D7F5]">{t("modalEyebrow")}</p>
+              <h3 className="mt-1 text-xl font-extrabold">{t("modalHeading")}</h3>
               <ul className="mt-4 space-y-2 text-sm text-slate-200">
-                <li>• Virtual Kimyo Laboratoriyasi — xavfsiz probirka va reaksiyalar</li>
-                <li>• AI Kimyo Ustoz — masala yechish, OCR va 10 ta o‘quv rejimi</li>
-                <li>• 118 Element Davriy Jadvali + 3D Molekula Studiyasi</li>
-                <li>• DTM / BMB, Milliy Sertifikat va Olimpiada Mock Imtihonlari</li>
+                <li>• {t("modalItem1")}</li>
+                <li>• {t("modalItem2")}</li>
+                <li>• {t("modalItem3")}</li>
+                <li>• {t("modalItem4")}</li>
               </ul>
             </div>
             <div className="flex justify-end gap-2">
@@ -333,7 +359,7 @@ export function KimyoLabHero() {
                 onClick={() => setVideoOpen(false)}
                 className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#713CF4] px-5 py-2.5 text-sm font-bold text-white"
               >
-                Laboratoriyani sinab ko‘rish →
+                {t("modalCta")}
               </Link>
             </div>
           </div>

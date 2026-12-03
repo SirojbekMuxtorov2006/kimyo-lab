@@ -12,6 +12,7 @@ import {
   MenuIcon,
   MessageCircleIcon,
   SearchIcon,
+  TrophyIcon,
   UserRoundIcon,
 } from "lucide-react";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
@@ -24,27 +25,9 @@ import { LocaleSwitcher } from "./locale-switcher";
 import { ThemeToggle } from "./theme-toggle";
 import { cn } from "@/lib/utils";
 
-const NAV_ITEMS = [
-  { href: "/", label: "Bosh sahifa", icon: HomeIcon },
-  { href: "/courses", label: "Kurslar", icon: BookOpenIcon },
-  { href: "/ai-tutor", label: "AI Yordamchi", icon: BotIcon },
-  { href: "/virtual-lab", label: "Laboratoriya", icon: FlaskConicalIcon },
-  { href: "/quizzes", label: "Testlar", icon: CheckSquareIcon },
-  { href: "/tools", label: "Kutubxona", icon: LibraryIcon },
-  { href: "/contact", label: "Aloqa", icon: MessageCircleIcon },
-] as const;
-
-const QUICK_SEARCH_LINKS = [
-  { title: "Virtual Laboratoriya", subtitle: "Interaktiv kimyoviy tajribalar", href: "/virtual-lab" },
-  { title: "AI Kimyo Ustoz & Masala Yechuvchi", subtitle: "Bosqichma-bosqich yechim va OCR", href: "/ai-tutor" },
-  { title: "118 Element Davriy Jadvali", subtitle: "Bor modeli va solishtirish", href: "/periodic-table" },
-  { title: "3D Molekula Studiyasi", subtitle: "H₂O, CH₄, benzol, etanol 3D", href: "/molecules" },
-  { title: "Kalkulyator Pro & Reaksiyalar Ensiklopediyasi", subtitle: "Molar massa, Titrlash, Organik studiya", href: "/tools" },
-  { title: "DTM / BMB, Milliy Sertifikat va Olimpiada", subtitle: "Vaqtli testlar va tahlil", href: "/quizzes" },
-];
-
 export function PublicHeader() {
   const t = useTranslations("Nav");
+  const th = useTranslations("HeaderV2");
   const tLocale = useTranslations("Locale");
   const pathname = usePathname();
   const router = useRouter();
@@ -61,10 +44,32 @@ export function PublicHeader() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const navItems = [
+    { href: "/", label: th("home"), icon: HomeIcon },
+    { href: "/courses", label: th("courses"), icon: BookOpenIcon },
+    { href: "/ai-tutor", label: th("aiTutor"), icon: BotIcon },
+    { href: "/virtual-lab", label: th("lab"), icon: FlaskConicalIcon },
+    { href: "/quizzes", label: th("quizzes"), icon: CheckSquareIcon },
+    { href: "/library", label: th("library"), icon: LibraryIcon },
+    { href: "/leaderboard", label: th("leaderboard"), icon: TrophyIcon },
+    { href: "/contact", label: th("contact"), icon: MessageCircleIcon },
+  ] as const;
+
+  const quickSearchLinks = [
+    { title: th("quickLinks.labTitle"), subtitle: th("quickLinks.labSub"), href: "/virtual-lab" },
+    { title: th("quickLinks.aiTitle"), subtitle: th("quickLinks.aiSub"), href: "/ai-tutor" },
+    { title: th("quickLinks.periodicTitle"), subtitle: th("quickLinks.periodicSub"), href: "/periodic-table" },
+    { title: th("quickLinks.moleculesTitle"), subtitle: th("quickLinks.moleculesSub"), href: "/molecules" },
+    { title: th("quickLinks.libraryTitle"), subtitle: th("quickLinks.librarySub"), href: "/library" },
+    { title: th("quickLinks.toolsTitle"), subtitle: th("quickLinks.toolsSub"), href: "/tools" },
+    { title: th("quickLinks.quizzesTitle"), subtitle: th("quickLinks.quizzesSub"), href: "/quizzes" },
+    { title: th("quickLinks.leaderboardTitle"), subtitle: th("quickLinks.leaderboardSub"), href: "/leaderboard" },
+  ];
+
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 
-  const filteredLinks = QUICK_SEARCH_LINKS.filter((item) => {
+  const filteredLinks = quickSearchLinks.filter((item) => {
     const q = searchQuery.trim().toLowerCase();
     if (!q) return true;
     return item.title.toLowerCase().includes(q) || item.subtitle.toLowerCase().includes(q);
@@ -82,30 +87,28 @@ export function PublicHeader() {
           )}
         >
           <div className="container-page flex h-[4.5rem] items-center justify-between gap-2">
-            {/* Brand Logo */}
             <Link
               href="/"
               className="group flex shrink-0 items-center gap-2 rounded-xl focus-visible:outline-2 focus-visible:outline-cyan-400"
-              aria-label="Kimyo-Lab — Bosh sahifa"
+              aria-label={`KimyoLab — ${th("home")}`}
             >
               <span className="flex size-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#20D7F5] via-[#2563EB] to-[#713CF4] p-[1px] shadow-[0_0_24px_-4px_rgba(32,215,245,0.6)]">
                 <span className="flex size-full items-center justify-center rounded-[10px] bg-[#091A40]">
-                  <FlaskConicalIcon className="size-4 text-[#20D7F5] transition-transform duration-300 group-hover:rotate-12" />
+                  <FlaskConicalIcon className="size-4 text-[#20D7F5] transition-transform duration-300 group-hover:rotate-12" aria-hidden="true" />
                 </span>
               </span>
               <span className="flex flex-col leading-none">
                 <span className="whitespace-nowrap text-[16px] font-black tracking-tight text-white sm:text-[17px]">
-                  Kimyo<span className="text-[#20D7F5]">-Lab</span>
+                  Kimyo<span className="text-[#20D7F5]">Lab</span>
                 </span>
                 <span className="mt-0.5 hidden whitespace-nowrap text-[9.5px] font-medium tracking-wide text-slate-300/80 min-[380px]:block">
-                  Chemistry Education Platform
+                  {th("subtitle")}
                 </span>
               </span>
             </Link>
 
-            {/* Center Navigation */}
             <nav className="hidden items-center gap-0.5 xl:flex" aria-label={t("mobileTitle")}>
-              {NAV_ITEMS.map((item) => {
+              {navItems.map((item) => {
                 const Icon = item.icon;
                 const active = isActive(item.href);
                 return (
@@ -113,7 +116,7 @@ export function PublicHeader() {
                     key={item.href}
                     href={item.href}
                     className={cn(
-                      "inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[12.5px] font-medium transition-all 2xl:gap-1.5 2xl:px-3.5 2xl:text-[13px]",
+                      "inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[12px] font-medium transition-all 2xl:gap-1.5 2xl:px-3 2xl:text-[12.5px]",
                       active
                         ? "border border-[#713CF4]/60 bg-gradient-to-r from-[#2563EB]/30 to-[#713CF4]/35 text-white shadow-[0_0_20px_-6px_rgba(113,60,244,0.8)]"
                         : "text-slate-300 hover:bg-white/10 hover:text-white"
@@ -126,15 +129,14 @@ export function PublicHeader() {
               })}
             </nav>
 
-            {/* Right Controls */}
             <div className="flex shrink-0 items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
-                aria-label="Qidiruv"
+                aria-label={th("searchLabel")}
                 className="inline-flex size-8 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-200 transition-colors hover:bg-white/15 hover:text-white"
               >
-                <SearchIcon className="size-3.5" />
+                <SearchIcon className="size-3.5" aria-hidden="true" />
               </button>
 
               <div className="hidden shrink-0 text-white sm:block">
@@ -147,30 +149,29 @@ export function PublicHeader() {
 
               {session ? (
                 <Link
-                  href="/account"
-                  className="hidden shrink-0 whitespace-nowrap sm:inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#713CF4] px-3.5 py-2 text-[12.5px] font-semibold text-white shadow-[0_6px_24px_-6px_rgba(113,60,244,0.75)] transition-transform hover:scale-[1.02]"
+                  href="/dashboard"
+                  className="hidden shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl bg-gradient-to-r from-[#2563EB] to-[#713CF4] px-3.5 py-2 text-[12.5px] font-semibold text-white shadow-[0_6px_24px_-6px_rgba(113,60,244,0.75)] transition-transform hover:scale-[1.02] sm:inline-flex"
                 >
-                  <UserRoundIcon className="size-3.5" />
+                  <UserRoundIcon className="size-3.5" aria-hidden="true" />
                   <span className="max-w-[100px] truncate">{session.fullName}</span>
                 </Link>
               ) : (
                 <>
                   <Link
                     href="/login"
-                    className="hidden shrink-0 whitespace-nowrap sm:inline-flex items-center rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-[12.5px] font-semibold text-white transition-colors hover:bg-white/15"
+                    className="hidden shrink-0 items-center whitespace-nowrap rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-[12.5px] font-semibold text-white transition-colors hover:bg-white/15 sm:inline-flex"
                   >
-                    Kirish
+                    {th("login")}
                   </Link>
                   <Link
                     href="/register"
-                    className="hidden shrink-0 whitespace-nowrap sm:inline-flex items-center rounded-xl bg-gradient-to-r from-[#4F46E5] via-[#713CF4] to-[#6366F1] px-3.5 py-2 text-[12.5px] font-semibold text-white shadow-[0_8px_24px_-6px_rgba(113,60,244,0.8)] transition-all hover:brightness-110 active:scale-95"
+                    className="hidden shrink-0 items-center whitespace-nowrap rounded-xl bg-gradient-to-r from-[#4F46E5] via-[#713CF4] to-[#6366F1] px-3.5 py-2 text-[12.5px] font-semibold text-white shadow-[0_8px_24px_-6px_rgba(113,60,244,0.8)] transition-all hover:brightness-110 active:scale-95 sm:inline-flex"
                   >
-                    Ro‘yxatdan o‘tish
+                    {th("register")}
                   </Link>
                 </>
               )}
 
-              {/* Mobile Drawer */}
               <div className="flex items-center xl:hidden">
                 <Sheet open={open} onOpenChange={setOpen}>
                   <SheetTrigger asChild>
@@ -187,14 +188,14 @@ export function PublicHeader() {
                   <SheetContent side="right" className="w-[19.5rem] gap-0 overflow-y-auto border-l border-white/10 bg-[#071638] p-0 text-white">
                     <SheetHeader className="mt-2 px-5">
                       <SheetTitle className="text-left text-lg font-black text-white">
-                        Kimyo<span className="text-[#20D7F5]">-Lab</span>
+                        Kimyo<span className="text-[#20D7F5]">Lab</span>
                       </SheetTitle>
                       <SheetDescription className="text-left text-slate-400">
-                        Chemistry Education Platform
+                        {th("subtitle")}
                       </SheetDescription>
                     </SheetHeader>
                     <nav className="mt-4 flex flex-col gap-1 border-t border-white/10 px-3 pt-4" aria-label={t("mobileTitle")}>
-                      {NAV_ITEMS.map((item) => {
+                      {navItems.map((item) => {
                         const Icon = item.icon;
                         return (
                           <SheetClose asChild key={item.href}>
@@ -217,24 +218,26 @@ export function PublicHeader() {
                     <div className="mt-6 space-y-3 border-t border-white/10 p-4">
                       <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">{tLocale("label")}</p>
                       <LocaleSwitcher className="w-full justify-between" />
-                      <div className="grid grid-cols-2 gap-2 pt-2">
-                        <SheetClose asChild>
-                          <Link
-                            href="/login"
-                            className="inline-flex items-center justify-center rounded-xl border border-white/20 py-2.5 text-sm font-semibold text-white"
-                          >
-                            Kirish
-                          </Link>
-                        </SheetClose>
-                        <SheetClose asChild>
-                          <Link
-                            href="/register"
-                            className="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-[#2563EB] to-[#713CF4] py-2.5 text-sm font-semibold text-white"
-                          >
-                            Ro‘yxatdan o‘tish
-                          </Link>
-                        </SheetClose>
-                      </div>
+                      {!session ? (
+                        <div className="grid grid-cols-2 gap-2 pt-2">
+                          <SheetClose asChild>
+                            <Link
+                              href="/login"
+                              className="inline-flex items-center justify-center rounded-xl border border-white/20 py-2.5 text-sm font-semibold text-white"
+                            >
+                              {th("login")}
+                            </Link>
+                          </SheetClose>
+                          <SheetClose asChild>
+                            <Link
+                              href="/register"
+                              className="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-[#2563EB] to-[#713CF4] py-2.5 text-sm font-semibold text-white"
+                            >
+                              {th("register")}
+                            </Link>
+                          </SheetClose>
+                        </div>
+                      ) : null}
                     </div>
                   </SheetContent>
                 </Sheet>
@@ -244,20 +247,19 @@ export function PublicHeader() {
         </div>
       </header>
 
-      {/* Global Search Modal */}
       <Dialog open={searchOpen} onOpenChange={setSearchOpen}>
         <DialogContent className="max-w-lg">
           <DialogHeader>
-            <DialogTitle>Kimyo-Lab bo‘ylab tezkor qidiruv</DialogTitle>
+            <DialogTitle>{th("searchDialogTitle")}</DialogTitle>
           </DialogHeader>
           <div className="space-y-3">
             <div className="relative">
-              <SearchIcon className="absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+              <SearchIcon className="absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
               <Input
                 autoFocus
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Qidiruv... (masalan: H₂O, reaksiya, test, kalkulyator...)"
+                placeholder={th("searchPlaceholder")}
                 className="pl-10"
               />
             </div>
@@ -276,7 +278,7 @@ export function PublicHeader() {
                     <p className="text-sm font-bold text-foreground">{item.title}</p>
                     <p className="text-xs text-muted-foreground">{item.subtitle}</p>
                   </div>
-                  <span className="text-xs font-semibold text-primary">Ochish →</span>
+                  <span className="text-xs font-semibold text-primary">{th("openAction")}</span>
                 </button>
               ))}
             </div>

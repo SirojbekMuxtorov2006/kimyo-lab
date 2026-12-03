@@ -6,71 +6,25 @@
  * 4. Solution Concentration & Dilution Calculator
  */
 
+import { elements } from "../../data/elements";
+
 export interface ElementWeight {
   symbol: string;
   name: { uz: string; ru: string; en: string };
   mass: number;
 }
 
-export const ATOMIC_WEIGHTS: Record<string, ElementWeight> = {
-  H: { symbol: "H", name: { uz: "Vodorod", ru: "Водород", en: "Hydrogen" }, mass: 1.008 },
-  He: { symbol: "He", name: { uz: "Geliy", ru: "Гелий", en: "Helium" }, mass: 4.0026 },
-  Li: { symbol: "Li", name: { uz: "Litiy", ru: "Литий", en: "Lithium" }, mass: 6.94 },
-  Be: { symbol: "Be", name: { uz: "Berilliy", ru: "Бериллий", en: "Beryllium" }, mass: 9.0122 },
-  B: { symbol: "B", name: { uz: "Bor", ru: "Бор", en: "Boron" }, mass: 10.81 },
-  C: { symbol: "C", name: { uz: "Uglerod", ru: "Углерод", en: "Carbon" }, mass: 12.011 },
-  N: { symbol: "N", name: { uz: "Azot", ru: "Азот", en: "Nitrogen" }, mass: 14.007 },
-  O: { symbol: "O", name: { uz: "Kislorod", ru: "Кислород", en: "Oxygen" }, mass: 15.999 },
-  F: { symbol: "F", name: { uz: "Ftor", ru: "Фтор", en: "Fluorine" }, mass: 18.998 },
-  Ne: { symbol: "Ne", name: { uz: "Neon", ru: "Неон", en: "Neon" }, mass: 20.18 },
-  Na: { symbol: "Na", name: { uz: "Natriy", ru: "Натрий", en: "Sodium" }, mass: 22.99 },
-  Mg: { symbol: "Mg", name: { uz: "Magniy", ru: "Магний", en: "Magnesium" }, mass: 24.305 },
-  Al: { symbol: "Al", name: { uz: "Alyuminiy", ru: "Алюминий", en: "Aluminium" }, mass: 26.982 },
-  Si: { symbol: "Si", name: { uz: "Kremniy", ru: "Кремний", en: "Silicon" }, mass: 28.085 },
-  P: { symbol: "P", name: { uz: "Fosfor", ru: "Фосфор", en: "Phosphorus" }, mass: 30.974 },
-  S: { symbol: "S", name: { uz: "Oltingugurt", ru: "Сера", en: "Sulfur" }, mass: 32.06 },
-  Cl: { symbol: "Cl", name: { uz: "Xlor", ru: "Хлор", en: "Chlorine" }, mass: 35.45 },
-  Ar: { symbol: "Ar", name: { uz: "Argon", ru: "Аргон", en: "Argon" }, mass: 39.948 },
-  K: { symbol: "K", name: { uz: "Kaliy", ru: "Калий", en: "Potassium" }, mass: 39.098 },
-  Ca: { symbol: "Ca", name: { uz: "Kalsiy", ru: "Кальций", en: "Calcium" }, mass: 40.078 },
-  Sc: { symbol: "Sc", name: { uz: "Skandiy", ru: "Скандий", en: "Scandium" }, mass: 44.956 },
-  Ti: { symbol: "Ti", name: { uz: "Titan", ru: "Титан", en: "Titanium" }, mass: 47.867 },
-  V: { symbol: "V", name: { uz: "Vanadiy", ru: "Ванадий", en: "Vanadium" }, mass: 50.942 },
-  Cr: { symbol: "Cr", name: { uz: "Xrom", ru: "Хром", en: "Chromium" }, mass: 51.996 },
-  Mn: { symbol: "Mn", name: { uz: "Marganes", ru: "Марганец", en: "Manganese" }, mass: 54.938 },
-  Fe: { symbol: "Fe", name: { uz: "Temir", ru: "Железо", en: "Iron" }, mass: 55.845 },
-  Co: { symbol: "Co", name: { uz: "Kobalt", ru: "Кобальт", en: "Cobalt" }, mass: 58.933 },
-  Ni: { symbol: "Ni", name: { uz: "Nikel", ru: "Никель", en: "Nickel" }, mass: 58.693 },
-  Cu: { symbol: "Cu", name: { uz: "Mis", ru: "Медь", en: "Copper" }, mass: 63.546 },
-  Zn: { symbol: "Zn", name: { uz: "Rux", ru: "Цинк", en: "Zinc" }, mass: 65.38 },
-  Ga: { symbol: "Ga", name: { uz: "Galliy", ru: "Галлий", en: "Gallium" }, mass: 69.723 },
-  Ge: { symbol: "Ge", name: { uz: "Germaniy", ru: "Германий", en: "Germanium" }, mass: 72.63 },
-  As: { symbol: "As", name: { uz: "Mishyak", ru: "Мышьяк", en: "Arsenic" }, mass: 74.922 },
-  Se: { symbol: "Se", name: { uz: "Selen", ru: "Селен", en: "Selenium" }, mass: 78.971 },
-  Br: { symbol: "Br", name: { uz: "Brom", ru: "Бром", en: "Bromine" }, mass: 79.904 },
-  Kr: { symbol: "Kr", name: { uz: "Kripton", ru: "Криптон", en: "Krypton" }, mass: 83.798 },
-  Rb: { symbol: "Rb", name: { uz: "Rubidiy", ru: "Рубидий", en: "Rubidium" }, mass: 85.468 },
-  Sr: { symbol: "Sr", name: { uz: "Stronsiy", ru: "Стронций", en: "Strontium" }, mass: 87.62 },
-  Y: { symbol: "Y", name: { uz: "Ittriy", ru: "Иттрий", en: "Yttrium" }, mass: 88.906 },
-  Zr: { symbol: "Zr", name: { uz: "Sirkoniy", ru: "Цирконий", en: "Zirconium" }, mass: 91.224 },
-  Nb: { symbol: "Nb", name: { uz: "Niobiy", ru: "Ниобий", en: "Niobium" }, mass: 92.906 },
-  Mo: { symbol: "Mo", name: { uz: "Molibden", ru: "Молибден", en: "Molybdenum" }, mass: 95.95 },
-  Ag: { symbol: "Ag", name: { uz: "Kumush", ru: "Серебро", en: "Silver" }, mass: 107.87 },
-  Cd: { symbol: "Cd", name: { uz: "Kadmiy", ru: "Кадмий", en: "Cadmium" }, mass: 112.41 },
-  Sn: { symbol: "Sn", name: { uz: "Qalay", ru: "Олово", en: "Tin" }, mass: 118.71 },
-  Sb: { symbol: "Sb", name: { uz: "Surma", ru: "Сурьма", en: "Antimony" }, mass: 121.76 },
-  I: { symbol: "I", name: { uz: "Yod", ru: "Иод", en: "Iodine" }, mass: 126.9 },
-  Xe: { symbol: "Xe", name: { uz: "Ksenon", ru: "Ксенон", en: "Xenon" }, mass: 131.29 },
-  Cs: { symbol: "Cs", name: { uz: "Seziy", ru: "Цезий", en: "Caesium" }, mass: 132.91 },
-  Ba: { symbol: "Ba", name: { uz: "Bariy", ru: "Барий", en: "Barium" }, mass: 137.33 },
-  W: { symbol: "W", name: { uz: "Volfram", ru: "Вольфрам", en: "Tungsten" }, mass: 183.84 },
-  Pt: { symbol: "Pt", name: { uz: "Platina", ru: "Платина", en: "Platinum" }, mass: 195.08 },
-  Au: { symbol: "Au", name: { uz: "Oltin", ru: "Золото", en: "Gold" }, mass: 196.97 },
-  Hg: { symbol: "Hg", name: { uz: "Simob", ru: "Ртуть", en: "Mercury" }, mass: 200.59 },
-  Pb: { symbol: "Pb", name: { uz: "Qo‘rg‘oshin", ru: "Свинец", en: "Lead" }, mass: 207.2 },
-  Bi: { symbol: "Bi", name: { uz: "Vismut", ru: "Висмут", en: "Bismuth" }, mass: 208.98 },
-  U: { symbol: "U", name: { uz: "Uran", ru: "Уран", en: "Uranium" }, mass: 238.03 },
-};
+/** All 118 IUPAC elements indexed by symbol for molar mass & stoichiometry calculations. */
+export const ATOMIC_WEIGHTS: Record<string, ElementWeight> = Object.fromEntries(
+  elements.map((el) => [
+    el.symbol,
+    {
+      symbol: el.symbol,
+      name: el.name,
+      mass: el.atomicMass,
+    },
+  ])
+);
 
 /**
  * Parses a chemical formula into element counts.

@@ -455,7 +455,7 @@ export function LabPreview() {
             <div className="relative mt-1 h-5 w-52 rounded-lg border border-white/20 bg-slate-800/90 shadow-lg flex items-center justify-between px-3">
               <span className="size-2 rounded-full bg-emerald-400 animate-pulse" />
               <span className="font-mono text-[9px] uppercase tracking-wider text-slate-300">
-                Molarya Digital Base
+                KimyoLab Digital Base
               </span>
               <span className="size-2 rounded-full bg-cyan-400" />
             </div>

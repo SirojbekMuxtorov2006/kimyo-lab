@@ -1,110 +1,85 @@
 "use client";
 
 import * as React from "react";
+import { useTranslations } from "next-intl";
 import { Check, Crown, Sparkles } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+import { trackClientEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 type Billing = "monthly" | "yearly";
-
-interface Plan {
-  id: string;
-  name: string;
-  audience: string;
-  monthly: number | null;
-  unit: string;
-  features: string[];
-  cta: string;
-  href: string;
-  highlighted?: boolean;
-}
-
-const plans: Plan[] = [
-  {
-    id: "free",
-    name: "Bepul",
-    audience: "Tanishish uchun",
-    monthly: 0,
-    unit: "doimiy",
-    features: [
-      "Oyiga 5 ta virtual tajriba",
-      "118 element davriy jadvali",
-      "Asosiy kalkulyator va reaksiyalar",
-    ],
-    cta: "Bepul boshlash",
-    href: "/virtual-lab",
-  },
-  {
-    id: "student",
-    name: "O‘quvchi Pro",
-    audience: "Abituriyent va o‘quvchilar",
-    monthly: 39_000,
-    unit: "so‘m / oy",
-    features: [
-      "Cheksiz virtual tajribalar & 3D molekulalar",
-      "AI Kimyo Ustoz + Masala Yechuvchi (OCR)",
-      "DTM / BMB, Milliy Sertifikat va Olimpiada",
-      "Shaxsiy XP, tahlil va xatolar daftari",
-    ],
-    cta: "Pro’ni boshlash",
-    href: "/register?plan=student",
-    highlighted: true,
-  },
-  {
-    id: "teacher",
-    name: "O‘qituvchi Pro",
-    audience: "Sinf bilan ishlash",
-    monthly: 79_000,
-    unit: "so‘m / oy",
-    features: [
-      "Katta ekran namoyish rejimi",
-      "Cheksiz sinf va o‘quvchilar boshqaruvi",
-      "Test konstruktori va avtomatik baholash",
-      "Excel / PDF sinf hisobotlari",
-    ],
-    cta: "O‘qituvchi tarifini tanlash",
-    href: "/register?plan=teacher",
-  },
-  {
-    id: "school",
-    name: "Maktab / Oliygoh",
-    audience: "Butun muassasa uchun",
-    monthly: null,
-    unit: "yillik litsenziya",
-    features: [
-      "200+ o‘quvchi va barcha o‘qituvchilar",
-      "Maktab admin paneli va tahlillar",
-      "O‘qituvchilarni o‘qitish (onboarding)",
-      "3 oylik bepul pilot sinovi",
-    ],
-    cta: "Pilot so‘rash",
-    href: "/contact?topic=school",
-  },
-];
 
 function formatUzs(amount: number): string {
   return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 }
 
 export function PricingSection() {
+  const t = useTranslations("HomeV2.pricing");
   const [billing, setBilling] = React.useState<Billing>("monthly");
+
+  const plans = [
+    {
+      id: "free",
+      name: t("plans.freeName"),
+      audience: t("plans.freeAud"),
+      monthly: 0 as number | null,
+      unit: t("plans.freeUnit"),
+      features: [t("plans.freeF1"), t("plans.freeF2"), t("plans.freeF3")],
+      cta: t("plans.freeCta"),
+      href: "/virtual-lab",
+      highlighted: false,
+    },
+    {
+      id: "student_pro",
+      name: t("plans.studentName"),
+      audience: t("plans.studentAud"),
+      monthly: 39_000 as number | null,
+      unit: t("perMonth"),
+      features: [t("plans.studentF1"), t("plans.studentF2"), t("plans.studentF3"), t("plans.studentF4")],
+      cta: t("plans.studentCta"),
+      href: "/register?plan=student_pro",
+      highlighted: true,
+    },
+    {
+      id: "teacher_pro",
+      name: t("plans.teacherName"),
+      audience: t("plans.teacherAud"),
+      monthly: 79_000 as number | null,
+      unit: t("perMonth"),
+      features: [t("plans.teacherF1"), t("plans.teacherF2"), t("plans.teacherF3"), t("plans.teacherF4")],
+      cta: t("plans.teacherCta"),
+      href: "/register?plan=teacher_pro",
+      highlighted: false,
+    },
+    {
+      id: "school",
+      name: t("plans.schoolName"),
+      audience: t("plans.schoolAud"),
+      monthly: null as number | null,
+      unit: t("plans.schoolUnit"),
+      features: [t("plans.schoolF1"), t("plans.schoolF2"), t("plans.schoolF3"), t("plans.schoolF4")],
+      cta: t("plans.schoolCta"),
+      href: "/contact?topic=school",
+      highlighted: false,
+    },
+  ];
 
   return (
     <section id="narxlar" className="bg-background py-14 sm:py-20">
       <div className="container-page">
         <div className="mx-auto max-w-2xl text-center">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#713CF4]/10 px-3.5 py-1 text-xs font-bold text-[#713CF4] dark:text-violet-300">
-            <Sparkles className="size-3.5" />
-            Shaffof Tariflar
+            <Sparkles className="size-3.5" aria-hidden="true" />
+            {t("eyebrow")}
           </span>
           <h2 className="mt-4 text-3xl font-black tracking-tight text-foreground sm:text-4xl">
-            Oddiy va{" "}
+            {t("titleStart")}{" "}
             <span className="bg-gradient-to-r from-[#2563EB] to-[#713CF4] bg-clip-text text-transparent">
-              tushunarli narxlar.
+              {t("titleHighlight")}
             </span>
           </h2>
           <p className="mt-3 text-sm text-muted-foreground sm:text-base">
-            Click, Payme va Uzum orqali xavfsiz to‘lov. Istalgan vaqtda o‘zgartirish mumkin.
+            {t("subtitle")}
           </p>
 
           <div className="mt-6 inline-flex items-center gap-1 rounded-full border border-[#DCE3F6] bg-card p-1 shadow-sm dark:border-border">
@@ -116,7 +91,7 @@ export function PricingSection() {
                 billing === "monthly" ? "bg-gradient-to-r from-[#4F46E5] to-[#713CF4] text-white shadow-sm" : "text-muted-foreground hover:text-foreground"
               )}
             >
-              Oylik to‘lov
+              {t("monthly")}
             </button>
             <button
               type="button"
@@ -126,7 +101,7 @@ export function PricingSection() {
                 billing === "yearly" ? "bg-gradient-to-r from-[#4F46E5] to-[#713CF4] text-white shadow-sm" : "text-muted-foreground hover:text-foreground"
               )}
             >
-              Yillik (−20% chegirma)
+              {t("yearly")}
             </button>
           </div>
         </div>
@@ -151,7 +126,7 @@ export function PricingSection() {
               >
                 {plan.highlighted && (
                   <span className="absolute -top-3 left-1/2 inline-flex -translate-x-1/2 items-center gap-1 rounded-full bg-gradient-to-r from-[#20D7F5] to-[#713CF4] px-3 py-0.5 text-[11px] font-bold text-white shadow-md">
-                    <Crown className="size-3" /> Eng mashhur
+                    <Crown className="size-3" aria-hidden="true" /> {t("popular")}
                   </span>
                 )}
 
@@ -163,9 +138,9 @@ export function PricingSection() {
 
                   <div className="mt-4 flex items-baseline gap-1.5">
                     {price === null ? (
-                      <span className="text-2xl font-black">Kelishuv asosida</span>
+                      <span className="text-2xl font-black">{t("customPrice")}</span>
                     ) : price === 0 ? (
-                      <span className="text-3xl font-black">0 so‘m</span>
+                      <span className="text-3xl font-black">{t("freePrice")}</span>
                     ) : (
                       <>
                         <span className="text-3xl font-black">{formatUzs(price)}</span>
@@ -179,7 +154,7 @@ export function PricingSection() {
                   <ul className="mt-6 space-y-2.5 text-sm">
                     {plan.features.map((feat) => (
                       <li key={feat} className="flex items-start gap-2">
-                        <Check className={cn("mt-0.5 size-4 shrink-0", plan.highlighted ? "text-[#20D7F5]" : "text-emerald-500")} />
+                        <Check className={cn("mt-0.5 size-4 shrink-0", plan.highlighted ? "text-[#20D7F5]" : "text-emerald-500")} aria-hidden="true" />
                         <span className={plan.highlighted ? "text-slate-200" : "text-muted-foreground"}>{feat}</span>
                       </li>
                     ))}
@@ -188,6 +163,11 @@ export function PricingSection() {
 
                 <Link
                   href={plan.href}
+                  onClick={() => {
+                    if (plan.id !== "free") {
+                      trackClientEvent("payment_initiated", { plan: plan.id, billing, amount: price });
+                    }
+                  }}
                   className={cn(
                     "mt-7 inline-flex w-full items-center justify-center rounded-xl py-3 text-sm font-bold transition-all active:scale-95",
                     plan.highlighted

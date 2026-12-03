@@ -1,14 +1,25 @@
+import type { Metadata } from "next";
 import { TrophyIcon } from "lucide-react";
+import { getTranslations } from "next-intl/server";
 import { PageHero } from "@/components/shared/page-hero";
 import { QuizHub } from "@/components/quiz/quiz-hub";
 
-export default function OlympiadPage() {
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("SecondaryPages.olympiad");
+  return {
+    title: `${t("title")} | KimyoLab`,
+    description: t("description"),
+  };
+}
+
+export default async function OlympiadPage() {
+  const t = await getTranslations("SecondaryPages.olympiad");
   return (
     <>
       <PageHero
-        eyebrow="Chemistry Olympiad Arena"
-        title="Kimyo Olimpiada Arenasi"
-        description="Respublika, Mendeleyev va IChO darajasidagi murakkab termodinamika, kinetika va organik sintez masalalari."
+        eyebrow={t("eyebrow")}
+        title={t("title")}
+        description={t("description")}
         icon={TrophyIcon}
       />
       <div className="container-page py-12">

@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { getPublicPlatformMetrics } from "@/server/analytics";
 import { KimyoLabHero } from "@/components/marketing/kimyolab-hero";
 import { StudentDashboardPreview } from "@/components/marketing/student-dashboard-preview";
 import { PlatformBento } from "@/components/marketing/platform-bento";
@@ -15,6 +16,7 @@ import { CtaSection } from "@/components/marketing/cta-section";
 
 export default async function HomePage() {
   const t = await getTranslations("Metadata");
+  const metrics = getPublicPlatformMetrics();
 
   const structuredData = {
     "@context": "https://schema.org",
@@ -22,9 +24,9 @@ export default async function HomePage() {
     name: t("siteName"),
     description: t("description"),
     sameAs: [
-      "https://t.me/molarya_uz",
-      "https://instagram.com/molarya_uz",
-      "https://youtube.com/@molarya_uz",
+      "https://t.me/kimyolab_uz",
+      "https://instagram.com/kimyolab_uz",
+      "https://youtube.com/@kimyolab_uz",
     ],
   };
 
@@ -34,7 +36,7 @@ export default async function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      <KimyoLabHero />
+      <KimyoLabHero initialMetrics={metrics} />
       <StudentDashboardPreview />
       <PlatformBento />
       <Reveal><SafeLabSection /></Reveal>

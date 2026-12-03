@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/server/auth";
+import { trackEvent } from "@/server/analytics";
 import { getDb, newId, now } from "@/server/db";
 
 export type AiTutorMode =
@@ -61,7 +62,7 @@ export async function POST(req: Request) {
     const modelName = process.env.GEMINI_MODEL || "gemini-2.5-flash";
 
     const systemPrompt = [
-      "Siz 'MOLARYA UZ' platformasining bosh sun'iy intellekt kimyo ustozi (MOLARYA AI)siz.",
+      "Siz 'KimyoLab' platformasining bosh sun'iy intellekt kimyo ustozi (KimyoLab)siz.",
       "O‘zbek tilida (lotin yozuvida) ilmiy jihatdan 100% tekshirilgan, xavfsiz va tushunarli javob bering.",
       "Xavfli, portlovchi yoki taqiqlangan moddalarni uy sharoitida tayyorlash bo‘yicha hech qachon ko‘rsatma bermang.",
       MODE_INSTRUCTIONS[mode] ?? MODE_INSTRUCTIONS.tutor,
@@ -137,6 +138,7 @@ export async function POST(req: Request) {
           "INSERT INTO ai_messages (id, conversation_id, role, content, created_at) VALUES (?, ?, 'assistant', ?, ?)"
         ).run(newId(), convId, replyText, ts);
       }
+      trackEvent(user?.id ?? null, "ai_question", { mode, hasImage: Boolean(imageBase64) });
     } catch {
       // Non-blocking audit persistence
     }
@@ -293,7 +295,7 @@ function buildVerifiedChemistryReply(query: string, mode: AiTutorMode, hasImage:
   }
 
   return [
-    `### 🤖 MOLARYA AI (${MODE_INSTRUCTIONS[mode]?.split(".")[0] || "AI O‘qituvchi"})`,
+    `### 🤖 KimyoLab (${MODE_INSTRUCTIONS[mode]?.split(".")[0] || "AI O‘qituvchi"})`,
     "",
     `Savolingiz qabul qilindi: **"${query}"**`,
     "",

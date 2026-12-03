@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { getCurrentUser } from "@/server/auth";
+import { trackEvent } from "@/server/analytics";
 import { getDb, newId, now } from "@/server/db";
 import { fail, handler, ok, parseBody, rateLimit } from "@/server/http";
 import { quizById } from "@/data/quizzes";
@@ -37,7 +38,6 @@ export const POST = handler(
     const { data, error } = await parseBody(request, schema);
     if (error) return error;
 
-    // Only real quizzes, with the real question count, can be recorded.
     const quiz = quizById(data.quizId);
     if (!quiz) return fail("validation", 400, { quizId: ["Unknown quiz"] });
     if (data.total !== quiz.questions.length || data.correct > data.total) {
@@ -49,6 +49,9 @@ export const POST = handler(
     getDb()
       .prepare(`INSERT INTO quiz_results (id, user_id, quiz_id, correct, total, score, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)`)
       .run(id, user.id, quiz.id, data.correct, data.total, score, now());
+
+    trackEvent(user.id, "quiz_submit", { quizId: quiz.id, score, correct: data.correct, total: data.total });
+
     return ok({ id, score }, { status: 201 });
   },
   { mutating: true }

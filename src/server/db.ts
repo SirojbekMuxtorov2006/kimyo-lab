@@ -3,16 +3,63 @@ import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 
 /**
- * SQLite database (Node's built-in `node:sqlite`, no native dependency).
- * File location: `DATABASE_PATH` env or `./data/molarya.db`.
- * The schema is created/migrated automatically on first use.
+ * SQLite database (Node's built-in `node:sqlite`, zero external runtime dependency,
+ * kept in lockstep with `prisma/schema.prisma` for local/serverless execution).
+ * File location: `DATABASE_PATH` env or `./data/kimyolab.db`.
  */
 
-// Bump whenever the schema below changes. Every statement is idempotent
-// (IF NOT EXISTS), so existing databases are brought up to date in place.
-// v2: quiz_results
-// v3: classes, class_members, assignments, error_notebook, xp_events, ai_conversations, ai_messages
-const SCHEMA_VERSION = 3;
+// v4: 7-role RBAC enum, extended user profile fields, events analytics table, schools & topics
+const SCHEMA_VERSION = 4;
+
+export const USER_ROLES = [
+  "student",
+  "parent",
+  "teacher",
+  "tutor",
+  "school_admin",
+  "district_admin",
+  "admin",
+] as const;
+
+const ROLE_CHECK_SQL = USER_ROLES.map((r) => `'${r}'`).join(",");
+
+function migrateUsersTableToV4(db: DatabaseSync) {
+  const tableSql = db
+    .prepare("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'users'")
+    .get() as { sql?: string } | undefined;
+
+  if (!tableSql?.sql) return;
+  if (tableSql.sql.includes("'district_admin'") && tableSql.sql.includes("referral_code")) return;
+
+  db.exec("PRAGMA foreign_keys = OFF;");
+  db.exec(`
+    CREATE TABLE users_v4 (
+      id              TEXT PRIMARY KEY,
+      email           TEXT NOT NULL UNIQUE COLLATE NOCASE,
+      full_name       TEXT NOT NULL,
+      phone           TEXT,
+      telegram_id     TEXT,
+      role            TEXT NOT NULL CHECK (role IN (${ROLE_CHECK_SQL})),
+      grade           TEXT,
+      region          TEXT,
+      district        TEXT,
+      school_id       TEXT,
+      password_hash   TEXT NOT NULL,
+      email_verified  INTEGER NOT NULL DEFAULT 0,
+      locale          TEXT NOT NULL DEFAULT 'uz',
+      avatar_url      TEXT,
+      referral_code   TEXT UNIQUE,
+      referred_by_id  TEXT,
+      created_at      TEXT NOT NULL,
+      updated_at      TEXT NOT NULL
+    );
+    INSERT INTO users_v4 (id, email, full_name, role, password_hash, email_verified, locale, created_at, updated_at)
+    SELECT id, email, full_name, role, password_hash, email_verified, locale, created_at, updated_at FROM users;
+    DROP TABLE users;
+    ALTER TABLE users_v4 RENAME TO users;
+  `);
+  db.exec("PRAGMA foreign_keys = ON;");
+}
 
 function migrate(db: DatabaseSync) {
   db.exec("PRAGMA journal_mode = WAL;");
@@ -22,21 +69,45 @@ function migrate(db: DatabaseSync) {
   const current = (db.prepare("PRAGMA user_version").get() as { user_version: number }).user_version;
   if (current >= SCHEMA_VERSION) return;
 
+  if (current > 0 && current < 4) {
+    migrateUsersTableToV4(db);
+  }
+
   db.exec(`
+    CREATE TABLE IF NOT EXISTS schools (
+      id              TEXT PRIMARY KEY,
+      name            TEXT NOT NULL,
+      region          TEXT NOT NULL,
+      district        TEXT NOT NULL,
+      type            TEXT NOT NULL DEFAULT 'general',
+      plan            TEXT NOT NULL DEFAULT 'free',
+      pilot_ends_at   TEXT,
+      created_at      TEXT NOT NULL
+    );
+
     CREATE TABLE IF NOT EXISTS users (
       id              TEXT PRIMARY KEY,
       email           TEXT NOT NULL UNIQUE COLLATE NOCASE,
       full_name       TEXT NOT NULL,
-      role            TEXT NOT NULL CHECK (role IN ('student','teacher','admin')),
+      phone           TEXT,
+      telegram_id     TEXT,
+      role            TEXT NOT NULL CHECK (role IN (${ROLE_CHECK_SQL})),
+      grade           TEXT,
+      region          TEXT,
+      district        TEXT,
+      school_id       TEXT REFERENCES schools(id) ON DELETE SET NULL,
       password_hash   TEXT NOT NULL,
       email_verified  INTEGER NOT NULL DEFAULT 0,
       locale          TEXT NOT NULL DEFAULT 'uz',
+      avatar_url      TEXT,
+      referral_code   TEXT UNIQUE,
+      referred_by_id  TEXT REFERENCES users(id) ON DELETE SET NULL,
       created_at      TEXT NOT NULL,
       updated_at      TEXT NOT NULL
     );
 
     CREATE TABLE IF NOT EXISTS sessions (
-      id          TEXT PRIMARY KEY,           -- sha256 of the cookie token
+      id          TEXT PRIMARY KEY,
       user_id     TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
       expires_at  TEXT NOT NULL,
       created_at  TEXT NOT NULL,
@@ -46,7 +117,7 @@ function migrate(db: DatabaseSync) {
     CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id);
 
     CREATE TABLE IF NOT EXISTS auth_tokens (
-      id          TEXT PRIMARY KEY,           -- sha256 of the emailed token
+      id          TEXT PRIMARY KEY,
       user_id     TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
       purpose     TEXT NOT NULL CHECK (purpose IN ('verify_email','reset_password')),
       expires_at  TEXT NOT NULL,
@@ -167,6 +238,50 @@ function migrate(db: DatabaseSync) {
     );
     CREATE INDEX IF NOT EXISTS idx_xp_user ON xp_events(user_id, created_at DESC);
 
+    CREATE TABLE IF NOT EXISTS events (
+      id          TEXT PRIMARY KEY,
+      user_id     TEXT REFERENCES users(id) ON DELETE SET NULL,
+      type        TEXT NOT NULL,
+      payload     TEXT,
+      created_at  TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_events_type_created ON events(type, created_at DESC);
+    CREATE INDEX IF NOT EXISTS idx_events_user_created ON events(user_id, created_at DESC);
+
+    CREATE TABLE IF NOT EXISTS subscriptions (
+      id          TEXT PRIMARY KEY,
+      user_id     TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      plan        TEXT NOT NULL DEFAULT 'free' CHECK (plan IN ('free','student_pro','teacher_pro','family','school','whitelabel')),
+      status      TEXT NOT NULL DEFAULT 'active',
+      starts_at   TEXT NOT NULL,
+      ends_at     TEXT,
+      provider    TEXT,
+      amount      INTEGER NOT NULL DEFAULT 0
+    );
+    CREATE INDEX IF NOT EXISTS idx_subscriptions_user ON subscriptions(user_id, status);
+
+    CREATE TABLE IF NOT EXISTS payments (
+      id          TEXT PRIMARY KEY,
+      user_id     TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      amount      INTEGER NOT NULL,
+      provider    TEXT NOT NULL CHECK (provider IN ('click','payme','uzum','promo','referral')),
+      status      TEXT NOT NULL DEFAULT 'pending',
+      external_id TEXT UNIQUE,
+      meta        TEXT,
+      created_at  TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_payments_user ON payments(user_id, created_at DESC);
+
+    CREATE TABLE IF NOT EXISTS topics (
+      id          TEXT PRIMARY KEY,
+      slug        TEXT NOT NULL UNIQUE,
+      title_uz    TEXT NOT NULL,
+      title_ru    TEXT NOT NULL,
+      title_en    TEXT NOT NULL,
+      grade       INTEGER NOT NULL,
+      parent_id   TEXT REFERENCES topics(id) ON DELETE SET NULL
+    );
+
     CREATE TABLE IF NOT EXISTS ai_conversations (
       id          TEXT PRIMARY KEY,
       user_id     TEXT REFERENCES users(id) ON DELETE CASCADE,
@@ -188,22 +303,29 @@ function migrate(db: DatabaseSync) {
 }
 
 function open(): DatabaseSync {
-  const file = process.env.DATABASE_PATH ?? path.join(process.cwd(), "data", "molarya.db");
+  const file = process.env.DATABASE_PATH ?? path.join(process.cwd(), "data", "kimyolab.db");
   if (file !== ":memory:") fs.mkdirSync(path.dirname(file), { recursive: true });
   const db = new DatabaseSync(file);
   migrate(db);
   return db;
 }
 
-// Reuse a single connection across hot reloads in development.
-const globalForDb = globalThis as unknown as { __molaryaDb?: DatabaseSync; __molaryaSchema?: number };
+const globalForDb = globalThis as unknown as {
+  __kimyolabDb?: DatabaseSync;
+  __kimyolabSchema?: number;
+  __kimyolabPath?: string;
+};
 
 export function getDb(): DatabaseSync {
-  if (!globalForDb.__molaryaDb) globalForDb.__molaryaDb = open();
-  // A hot reload can bring a newer schema than the cached connection was opened with.
-  else if (globalForDb.__molaryaSchema !== SCHEMA_VERSION) migrate(globalForDb.__molaryaDb);
-  globalForDb.__molaryaSchema = SCHEMA_VERSION;
-  return globalForDb.__molaryaDb;
+  const targetPath = process.env.DATABASE_PATH ?? path.join(process.cwd(), "data", "kimyolab.db");
+  if (!globalForDb.__kimyolabDb || globalForDb.__kimyolabPath !== targetPath) {
+    globalForDb.__kimyolabDb = open();
+    globalForDb.__kimyolabPath = targetPath;
+  } else if (globalForDb.__kimyolabSchema !== SCHEMA_VERSION) {
+    migrate(globalForDb.__kimyolabDb);
+  }
+  globalForDb.__kimyolabSchema = SCHEMA_VERSION;
+  return globalForDb.__kimyolabDb;
 }
 
 export const now = () => new Date().toISOString();

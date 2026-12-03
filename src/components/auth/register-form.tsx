@@ -34,7 +34,7 @@ type RegisterValues = {
   email: string;
   password: string;
   confirmPassword: string;
-  role: "student" | "teacher";
+  role: "student" | "parent" | "teacher" | "tutor";
   terms: boolean;
 };
 
@@ -49,7 +49,7 @@ export function RegisterForm() {
         email: z.string().min(1, tValidation("email")).email(tValidation("email")),
         password: z.string().min(8, tValidation("password")),
         confirmPassword: z.string(),
-        role: z.enum(["student", "teacher"]),
+        role: z.enum(["student", "parent", "teacher", "tutor"]),
         terms: z
           .boolean()
           .refine((value) => value === true, { error: tValidation("terms") }),
@@ -84,7 +84,7 @@ export function RegisterForm() {
       setSession(user);
       if (devLink) {
         try {
-          sessionStorage.setItem("molarya-dev-link", devLink);
+          sessionStorage.setItem("kimyolab-dev-link", devLink);
         } catch {
           /* storage unavailable */
         }
@@ -141,7 +141,9 @@ export function RegisterForm() {
                 </FormControl>
                 <SelectContent>
                   <SelectItem value="student">{t("roles.student")}</SelectItem>
+                  <SelectItem value="parent">{t("roles.parent")}</SelectItem>
                   <SelectItem value="teacher">{t("roles.teacher")}</SelectItem>
+                  <SelectItem value="tutor">{t("roles.tutor")}</SelectItem>
                 </SelectContent>
               </Select>
               <FormMessage />

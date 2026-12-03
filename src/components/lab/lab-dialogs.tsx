@@ -1,8 +1,11 @@
 import { reactions } from "@/lib/lab/chemistry";
+import type { ProblemBuildConfig } from "@/lib/lab/problems";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
+import { FullPeriodicTableModalBody } from "./periodic-lab-panel";
+import { ProblemTutor } from "./problem-tutor";
 
-export type LabDialog = "solubility" | "reactions" | "guide" | null;
+export type LabDialog = "solubility" | "reactions" | "guide" | "periodic" | "problems" | null;
 
 const cations = ["H⁺", "Na⁺", "K⁺", "NH₄⁺", "Mg²⁺", "Ca²⁺", "Ba²⁺", "Zn²⁺", "Cu²⁺", "Fe²⁺", "Fe³⁺", "Pb²⁺", "Ag⁺"];
 // One character per cation above: E — eriydi, K — kam eriydi, N — erimaydi, - — mavjud emas / parchalanadi.
@@ -24,16 +27,91 @@ const cellStyles: Record<string, string> = {
 
 const guide = [
   ["Idish tanlang", "Chap paneldagi “Jihozlar” yoki pastdagi “Tezkor kirish”dan idishni stolga qo‘ying."],
-  ["Reaktiv qo‘shing", "Javondagi shisha ustidagi “+” tugmasini bosing yoki shishani tanlab, pipetka (eritma) yoki shpatel (qattiq modda) bilan qo‘shing."],
+  ["118 ta element yoki reaktiv qo‘shing", "“118 Element” bo‘limidan istalgan kimyoviy elementni (H dan Og gacha) yoki javondagi tayyor reaktivlarni tanlab idishga soling."],
   ["Sharoitni belgilang", "Kerak bo‘lsa “Qizdirish”ni yoqing. Harorat va pH “O‘lchashlar” bo‘limida ko‘rinadi."],
-  ["Reaksiyani boshlang", "“Reaksiyani boshlash” tugmasini bosing va idishdagi o‘zgarishni kuzating."],
-  ["Natijani tekshiring", "O‘ng paneldagi “Natija” bo‘limida tenglama, kuzatuv va izohni o‘qing; “Natijani tekshirish” ssenariy bajarilganini baholaydi."],
+  ["Reaksiyani boshlang", "“Reaksiyani boshlash” tugmasini bosing va idishdagi cho‘kma, rang yoki gaz pufakchalarini kuzating."],
+  ["Masala tuzing va yechishni o‘rganing", "“Masala” bo‘limida joriy tajriba yoki tanlangan element asosida masala tuzing hamda bosqichma-bosqich (“Berilgan → Formula → Mol → Javob”) yechishni mashq qiling."],
 ];
 
-export function LabDialogs({ open, onOpenChange }: { open: LabDialog; onOpenChange: (dialog: LabDialog) => void }) {
+interface LabDialogsProps {
+  open: LabDialog;
+  onOpenChange: (dialog: LabDialog) => void;
+  selectedElementSymbol: string;
+  onSelectElementSymbol: (symbol: string) => void;
+  contents: string[];
+  busy: boolean;
+  onAddElement: (symbol: string) => void;
+  onBuildProblemFromElement: (symbol: string) => void;
+  problemConfig: ProblemBuildConfig;
+  onProblemConfigChange: (next: ProblemBuildConfig) => void;
+  lastReactionId?: string | null;
+  lastReactionEquation?: string | null;
+}
+
+export function LabDialogs({
+  open,
+  onOpenChange,
+  selectedElementSymbol,
+  onSelectElementSymbol,
+  contents,
+  busy,
+  onAddElement,
+  onBuildProblemFromElement,
+  problemConfig,
+  onProblemConfigChange,
+  lastReactionId,
+  lastReactionEquation,
+}: LabDialogsProps) {
   return (
     <Dialog open={open !== null} onOpenChange={(value) => !value && onOpenChange(null)}>
-      <DialogContent className="max-h-[85dvh] overflow-y-auto border-white/10 bg-[#0f1e2e] text-slate-100 sm:max-w-3xl">
+      <DialogContent
+        className={cn(
+          "max-h-[88dvh] overflow-y-auto border-white/10 bg-[#0f1e2e] text-slate-100",
+          open === "periodic" ? "sm:max-w-6xl" : open === "problems" ? "sm:max-w-4xl" : "sm:max-w-3xl"
+        )}
+      >
+        {open === "periodic" ? (
+          <>
+            <DialogHeader>
+              <DialogTitle>118 ta Kimyoviy Element — Interaktiv Laboratoriya Jadvali</DialogTitle>
+              <DialogDescription className="text-slate-400">
+                Istalgan elementni tanlab atom tuzilishini ko‘ring, stoldagi idishga qo‘shing yoki u asosida kimyoviy masala tuzing.
+              </DialogDescription>
+            </DialogHeader>
+            <FullPeriodicTableModalBody
+              selectedSymbol={selectedElementSymbol}
+              onSelectSymbol={onSelectElementSymbol}
+              contents={contents}
+              busy={busy}
+              onAddElement={(sym) => {
+                onAddElement(sym);
+              }}
+              onBuildProblem={(sym) => {
+                onBuildProblemFromElement(sym);
+                onOpenChange("problems");
+              }}
+            />
+          </>
+        ) : null}
+
+        {open === "problems" ? (
+          <>
+            <DialogHeader>
+              <DialogTitle>Masala tuzish va bosqichma-bosqich ishlashni o‘rganish</DialogTitle>
+              <DialogDescription className="text-slate-400">
+                118 ta element va laboratoriya reaksiyalari asosida masala tuzing, sonlarni o‘zgartiring va har bir bosqichni tekshirib o‘rganing.
+              </DialogDescription>
+            </DialogHeader>
+            <ProblemTutor
+              config={problemConfig}
+              onConfigChange={onProblemConfigChange}
+              lastReactionId={lastReactionId}
+              lastReactionEquation={lastReactionEquation}
+              selectedElementSymbol={selectedElementSymbol}
+            />
+          </>
+        ) : null}
+
         {open === "solubility" ? (
           <>
             <DialogHeader>
@@ -44,18 +122,23 @@ export function LabDialogs({ open, onOpenChange }: { open: LabDialog; onOpenChan
             </DialogHeader>
             <div className="overflow-x-auto">
               <table className="w-full border-separate border-spacing-0.5 text-center text-[12.5px]">
+                <caption className="sr-only">Suvda tuz, kislota va asoslarning 20 gradusdagi eruvchanlik jadvali</caption>
                 <thead>
                   <tr>
-                    <th />
+                    <th scope="col" />
                     {cations.map((c) => (
-                      <th key={c} className="px-1.5 py-1 font-semibold text-slate-300">{c}</th>
+                      <th key={c} scope="col" className="px-1.5 py-1 font-semibold text-slate-300">
+                        {c}
+                      </th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
                   {solubility.map(([anion, row]) => (
                     <tr key={anion}>
-                      <th className="px-2 py-1 text-left font-semibold text-slate-300">{anion}</th>
+                      <th scope="row" className="px-2 py-1 text-left font-semibold text-slate-300">
+                        {anion}
+                      </th>
                       {[...row].map((value, i) => (
                         <td key={cations[i]} className={cn("rounded px-1.5 py-1.5 font-semibold", cellStyles[value])}>
                           {value === "-" ? "—" : value}
@@ -75,7 +158,7 @@ export function LabDialogs({ open, onOpenChange }: { open: LabDialog; onOpenChan
             <DialogHeader>
               <DialogTitle>Reaksiyalar</DialogTitle>
               <DialogDescription className="text-slate-400">
-                Laboratoriyada bajarish mumkin bo‘lgan {reactions.length} ta reaksiya.
+                Asosiy bazadagi {reactions.length} ta reaksiya hamda 118 element bo‘yicha guruhiy reaksiyalar.
               </DialogDescription>
             </DialogHeader>
             <ul className="divide-y divide-white/10">
@@ -95,7 +178,7 @@ export function LabDialogs({ open, onOpenChange }: { open: LabDialog; onOpenChan
           <>
             <DialogHeader>
               <DialogTitle>Qo‘llanma</DialogTitle>
-              <DialogDescription className="text-slate-400">Laboratoriyada tajriba o‘tkazish — besh qadam.</DialogDescription>
+              <DialogDescription className="text-slate-400">Laboratoriyada tajriba va masala ishlash — besh qadam.</DialogDescription>
             </DialogHeader>
             <ol className="space-y-4">
               {guide.map(([title, text], i) => (

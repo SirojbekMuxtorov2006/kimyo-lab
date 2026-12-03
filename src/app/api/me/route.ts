@@ -1,10 +1,22 @@
 import { z } from "zod";
-import { destroyAllSessions, destroySession, findUserById, getCurrentUser, hashPassword, toPublicUser, verifyPassword } from "@/server/auth";
+import {
+  destroyAllSessions,
+  destroySession,
+  findUserById,
+  getCurrentUser,
+  hashPassword,
+  toPublicUser,
+  verifyPassword,
+} from "@/server/auth";
 import { getDb, now } from "@/server/db";
 import { fail, handler, ok, parseBody } from "@/server/http";
 
 const updateSchema = z.object({
   fullName: z.string().trim().min(2).max(120).optional(),
+  phone: z.string().trim().max(32).optional().nullable(),
+  grade: z.string().trim().max(32).optional().nullable(),
+  region: z.string().trim().max(80).optional().nullable(),
+  district: z.string().trim().max(80).optional().nullable(),
   locale: z.enum(["uz", "ru", "en"]).optional(),
   currentPassword: z.string().max(200).optional(),
   newPassword: z.string().min(8).max(200).optional(),
@@ -36,15 +48,36 @@ export const PATCH = handler(
     const { data, error } = await parseBody(request, updateSchema);
     if (error) return error;
     const db = getDb();
+    const ts = now();
 
     if (data.newPassword) {
       if (!data.currentPassword || !(await verifyPassword(data.currentPassword, user.password_hash))) {
         return fail("invalid_credentials", 401);
       }
-      db.prepare("UPDATE users SET password_hash = ?, updated_at = ? WHERE id = ?").run(await hashPassword(data.newPassword), now(), user.id);
+      db.prepare("UPDATE users SET password_hash = ?, updated_at = ? WHERE id = ?").run(
+        await hashPassword(data.newPassword),
+        ts,
+        user.id
+      );
     }
-    if (data.fullName) db.prepare("UPDATE users SET full_name = ?, updated_at = ? WHERE id = ?").run(data.fullName, now(), user.id);
-    if (data.locale) db.prepare("UPDATE users SET locale = ?, updated_at = ? WHERE id = ?").run(data.locale, now(), user.id);
+    if (data.fullName !== undefined) {
+      db.prepare("UPDATE users SET full_name = ?, updated_at = ? WHERE id = ?").run(data.fullName, ts, user.id);
+    }
+    if (data.phone !== undefined) {
+      db.prepare("UPDATE users SET phone = ?, updated_at = ? WHERE id = ?").run(data.phone || null, ts, user.id);
+    }
+    if (data.grade !== undefined) {
+      db.prepare("UPDATE users SET grade = ?, updated_at = ? WHERE id = ?").run(data.grade || null, ts, user.id);
+    }
+    if (data.region !== undefined) {
+      db.prepare("UPDATE users SET region = ?, updated_at = ? WHERE id = ?").run(data.region || null, ts, user.id);
+    }
+    if (data.district !== undefined) {
+      db.prepare("UPDATE users SET district = ?, updated_at = ? WHERE id = ?").run(data.district || null, ts, user.id);
+    }
+    if (data.locale !== undefined) {
+      db.prepare("UPDATE users SET locale = ?, updated_at = ? WHERE id = ?").run(data.locale, ts, user.id);
+    }
 
     return ok({ user: toPublicUser(findUserById(user.id)!) });
   },

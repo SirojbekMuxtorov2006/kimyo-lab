@@ -17,7 +17,7 @@ import {
 // three.js is large and browser-only, so the scene loads after the page is interactive.
 const Hero3DScene = dynamic(() => import("./hero-3d-scene").then((m) => m.Hero3DScene), { ssr: false });
 
-export function HeroMolarya() {
+export function HeroKimyoLabClassic() {
   const reduceMotion = useReducedMotion();
 
   return (
@@ -143,7 +143,7 @@ export function HeroMolarya() {
             >
               <Image
                 src="/images/landing/hero-laptop.png"
-                alt="Molarya virtual kimyo laboratoriyasi interfeysi"
+                alt="KimyoLab virtual kimyo laboratoriyasi interfeysi"
                 width={840}
                 height={560}
                 priority

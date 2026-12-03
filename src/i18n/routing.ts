@@ -5,7 +5,7 @@ export const routing = defineRouting({
   defaultLocale: "uz",
   localePrefix: "as-needed",
   localeCookie: {
-    name: "MOLARYA_LOCALE",
+    name: "KIMYOLAB_LOCALE",
     maxAge: 60 * 60 * 24 * 365,
   },
 });

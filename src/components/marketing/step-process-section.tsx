@@ -1,50 +1,33 @@
+import { useTranslations } from "next-intl";
 import { Beaker, BookCheck, Flame, FlaskConical } from "lucide-react";
 
-const STEPS = [
-  {
-    num: "01",
-    title: "Idish va reaktivni tanlang",
-    desc: "Probirka, kolba yoki stakanni stolga qo‘ying va katalogdan kerakli kislota, asos yoki tuzni qo‘shing.",
-    icon: FlaskConical,
-  },
-  {
-    num: "02",
-    title: "Sharoit yarating",
-    desc: "Aralashtiring, spirt lampasida qizdiring yoki fenolftalein indikatorini tomizing.",
-    icon: Flame,
-  },
-  {
-    num: "03",
-    title: "Hodisani jonli kuzating",
-    desc: "Cho‘kma tushishi, gaz pufakchalari, rang o‘zgarishi va pH ko‘rsatkichini real vaqtda ko‘ring.",
-    icon: Beaker,
-  },
-  {
-    num: "04",
-    title: "Tenglama va izohni tushuning",
-    desc: "Balanslangan kimyoviy tenglama, reaksiya turi va ilmiy mexanizm avtomatik chiqariladi.",
-    icon: BookCheck,
-  },
-];
-
 export function StepProcessSection() {
+  const t = useTranslations("HomeV2.steps");
+
+  const steps = [
+    { num: "01", title: t("s1Title"), desc: t("s1Desc"), icon: FlaskConical },
+    { num: "02", title: t("s2Title"), desc: t("s2Desc"), icon: Flame },
+    { num: "03", title: t("s3Title"), desc: t("s3Desc"), icon: Beaker },
+    { num: "04", title: t("s4Title"), desc: t("s4Desc"), icon: BookCheck },
+  ];
+
   return (
     <section id="qanday-ishlaydi" className="bg-background py-14 sm:py-20">
       <div className="container-page">
         <div className="mx-auto max-w-2xl text-center">
           <span className="inline-flex items-center rounded-full border border-[#20D7F5]/30 bg-[#20D7F5]/10 px-3.5 py-1 text-xs font-bold text-cyan-700 dark:text-[#20D7F5]">
-            4 Oddiy Bosqich
+            {t("eyebrow")}
           </span>
           <h2 className="mt-4 text-3xl font-black tracking-tight text-foreground sm:text-4xl">
-            Birinchi moddadan{" "}
+            {t("titleStart")}{" "}
             <span className="bg-gradient-to-r from-[#2563EB] to-[#713CF4] bg-clip-text text-transparent">
-              reaksiyani tushunishgacha
+              {t("titleHighlight")}
             </span>
           </h2>
         </div>
 
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {STEPS.map((step) => {
+          {steps.map((step) => {
             const Icon = step.icon;
             return (
               <div
@@ -53,7 +36,7 @@ export function StepProcessSection() {
               >
                 <div className="flex items-center justify-between">
                   <span className="flex size-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#071638] to-[#713CF4] text-[#20D7F5] shadow-md">
-                    <Icon className="size-5" />
+                    <Icon className="size-5" aria-hidden="true" />
                   </span>
                   <span className="font-mono text-2xl font-black text-[#713CF4]/25">{step.num}</span>
                 </div>

@@ -5,6 +5,9 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ThemeProvider } from "next-themes";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/sonner";
+import { MotionProvider } from "@/components/providers/motion-provider";
+import { ScrollProgress } from "@/components/fx/scroll-progress";
+import { CustomCursor } from "@/components/fx/custom-cursor";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   const [queryClient] = React.useState(
@@ -24,15 +27,19 @@ export function Providers({ children }: { children: React.ReactNode }) {
     <QueryClientProvider client={queryClient}>
       <ThemeProvider
         attribute="class"
-        defaultTheme="light"
+        defaultTheme="dark"
         enableSystem
         disableTransitionOnChange
-        storageKey="molarya-theme"
+        storageKey="kimyolab-theme"
       >
-        <TooltipProvider delayDuration={200}>
-          {children}
-          <Toaster richColors={false} closeButton />
-        </TooltipProvider>
+        <MotionProvider>
+          <TooltipProvider delayDuration={200}>
+            <ScrollProgress />
+            <CustomCursor />
+            {children}
+            <Toaster richColors={false} closeButton />
+          </TooltipProvider>
+        </MotionProvider>
       </ThemeProvider>
     </QueryClientProvider>
   );

@@ -4,7 +4,7 @@ import { getDb, newId, now } from "./db";
  * Outgoing email.
  *
  * - If `RESEND_API_KEY` is set, mail is sent through the Resend HTTP API
- *   (from `MAIL_FROM`, e.g. "Molarya <no-reply@molarya.uz>").
+ *   (from `MAIL_FROM`, e.g. "KimyoLab <no-reply@kimyolab.uz>").
  * - Every message is also written to the `email_outbox` table and logged to
  *   the server console, so flows are testable locally without an SMTP server.
  */
@@ -20,7 +20,7 @@ export async function sendMail(to: string, subject: string, body: string): Promi
         method: "POST",
         headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
         body: JSON.stringify({
-          from: process.env.MAIL_FROM ?? "Molarya <no-reply@molarya.uz>",
+          from: process.env.MAIL_FROM ?? "KimyoLab <no-reply@kimyolab.uz>",
           to: [to],
           subject,
           text: body,
@@ -48,14 +48,14 @@ type Locale = "uz" | "ru" | "en";
 
 const templates = {
   verify: {
-    uz: { subject: "Molarya: pochtangizni tasdiqlang", line: "Hisobingizni faollashtirish uchun havolani oching (48 soat amal qiladi):" },
-    ru: { subject: "Molarya: подтвердите почту", line: "Откройте ссылку, чтобы активировать аккаунт (действует 48 часов):" },
-    en: { subject: "Molarya: confirm your email", line: "Open this link to activate your account (valid for 48 hours):" },
+    uz: { subject: "KimyoLab: pochtangizni tasdiqlang", line: "Hisobingizni faollashtirish uchun havolani oching (48 soat amal qiladi):" },
+    ru: { subject: "KimyoLab: подтвердите почту", line: "Откройте ссылку, чтобы активировать аккаунт (действует 48 часов):" },
+    en: { subject: "KimyoLab: confirm your email", line: "Open this link to activate your account (valid for 48 hours):" },
   },
   reset: {
-    uz: { subject: "Molarya: parolni tiklash", line: "Yangi parol o‘rnatish uchun havolani oching (1 soat amal qiladi). Agar siz so‘ramagan bo‘lsangiz, xatni e’tiborsiz qoldiring:" },
-    ru: { subject: "Molarya: восстановление пароля", line: "Откройте ссылку, чтобы задать новый пароль (действует 1 час). Если вы не запрашивали — проигнорируйте письмо:" },
-    en: { subject: "Molarya: reset your password", line: "Open this link to set a new password (valid for 1 hour). If you didn't request it, ignore this email:" },
+    uz: { subject: "KimyoLab: parolni tiklash", line: "Yangi parol o‘rnatish uchun havolani oching (1 soat amal qiladi). Agar siz so‘ramagan bo‘lsangiz, xatni e’tiborsiz qoldiring:" },
+    ru: { subject: "KimyoLab: восстановление пароля", line: "Откройте ссылку, чтобы задать новый пароль (действует 1 час). Если вы не запрашивали — проигнорируйте письмо:" },
+    en: { subject: "KimyoLab: reset your password", line: "Open this link to set a new password (valid for 1 hour). If you didn't request it, ignore this email:" },
   },
 } as const;
 
@@ -63,5 +63,5 @@ export function mailTemplate(kind: keyof typeof templates, locale: string, name:
   const l: Locale = locale === "ru" || locale === "en" ? locale : "uz";
   const t = templates[kind][l];
   const hello = l === "ru" ? "Здравствуйте" : l === "en" ? "Hello" : "Assalomu alaykum";
-  return { subject: t.subject, body: `${hello}, ${name}!\n\n${t.line}\n${link}\n\n— MOLARYA UZ` };
+  return { subject: t.subject, body: `${hello}, ${name}!\n\n${t.line}\n${link}\n\n— KimyoLab` };
 }

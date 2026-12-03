@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { getCurrentUser } from "@/server/auth";
+import { trackEvent } from "@/server/analytics";
 import { getDb, newId, now } from "@/server/db";
 import { fail, handler, ok, parseBody } from "@/server/http";
 
@@ -36,12 +37,20 @@ export const POST = handler(
     const { data, error } = await parseBody(request, schema);
     if (error) return error;
     const id = newId();
-    getDb()
-      .prepare(
-        `INSERT INTO lab_results (id, user_id, scenario, mode, score, success, steps_done, steps_total, mistakes, created_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-      )
-      .run(id, user.id, data.scenario, data.mode, data.score, data.success ? 1 : 0, data.stepsDone, data.stepsTotal, data.mistakes, now());
+    const ts = now();
+    const db = getDb();
+    db.prepare(
+      `INSERT INTO lab_results (id, user_id, scenario, mode, score, success, steps_done, steps_total, mistakes, created_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+    ).run(id, user.id, data.scenario, data.mode, data.score, data.success ? 1 : 0, data.stepsDone, data.stepsTotal, data.mistakes, ts);
+
+    trackEvent(user.id, "lab_complete", {
+      scenario: data.scenario,
+      mode: data.mode,
+      score: data.score,
+      success: data.success,
+    });
+
     return ok({ id }, { status: 201 });
   },
   { mutating: true }

@@ -22,6 +22,7 @@ import {
 import { Link } from "@/i18n/navigation";
 import { quizzes, type Quiz, type QuizTrack } from "@/data/quizzes";
 import { api, useSession } from "@/lib/api/client";
+import { trackClientEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 const icons: Record<string, typeof Atom> = {
@@ -53,7 +54,7 @@ function certGrade(score: number): string {
   return "C";
 }
 
-const BEST_KEY = "molarya-quiz-best";
+const BEST_KEY = "kimyolab-quiz-best";
 const letters = ["A", "B", "C", "D"];
 
 interface Prepared {
@@ -92,7 +93,7 @@ function prepare(quiz: Quiz): Prepared[] {
   });
 }
 
-const BEST_EVENT = "molarya-quiz-best";
+const BEST_EVENT = "kimyolab-quiz-best";
 
 function subscribeBest(callback: () => void) {
   window.addEventListener("storage", callback);
@@ -197,6 +198,7 @@ export function QuizHub() {
     writeLocalBest(nextBest);
     setAttempt({ ...attempt, index: total });
     if (!session) {
+      trackClientEvent("quiz_submit", { quizId: attempt.quiz.id, correct, total, score, guest: true });
       setSaveState("guest");
       return;
     }

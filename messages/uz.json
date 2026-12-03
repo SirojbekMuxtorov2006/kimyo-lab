@@ -1,14 +1,14 @@
 {
   "Metadata": {
-    "siteName": "MOLARYA UZ",
-    "title": "MOLARYA UZ — Virtual kimyo laboratoriyasi va ta’lim platformasi",
-    "titleTemplate": "%s · MOLARYA UZ",
+    "siteName": "KimyoLab",
+    "title": "KimyoLab — Virtual kimyo laboratoriyasi va ta’lim platformasi",
+    "titleTemplate": "%s · KimyoLab",
     "description": "Virtual laboratoriyalar, interaktiv 3D molekulalar va AI repetitor yordamida kimyoni o‘zbek, rus va ingliz tillarida o‘rganing.",
     "keywords": "kimyo, virtual laboratoriya, AI repetitor, davriy jadval, 3D molekulalar, kimyo ta’limi, O‘zbekiston, EdTech",
-    "ogAlt": "MOLARYA UZ — virtual kimyo laboratoriyasi"
+    "ogAlt": "KimyoLab — virtual kimyo laboratoriyasi"
   },
   "Common": {
-    "brand": "MOLARYA UZ",
+    "brand": "KimyoLab",
     "tagline": "Kimyoni ko‘r, tajriba qil va tushun!",
     "loading": "Yuklanmoqda...",
     "login": "Kirish",
@@ -83,7 +83,9 @@
     "schools": "Maktablar",
     "mobileTitle": "Navigatsiya",
     "mobileDescription": "Platforma bo‘limlari va tezkor havolalar",
-    "quizzes": "Testlar"
+    "quizzes": "Testlar",
+    "library": "Kutubxona",
+    "leaderboard": "Reyting"
   },
   "Actions": {
     "tryLab": "Laboratoriyani sinab ko‘rish",
@@ -146,9 +148,9 @@
       "already": "Siz allaqachon obuna bo‘lgansiz.",
       "failed": "Obunani amalga oshirib bo‘lmadi. Qayta urinib ko‘ring."
     },
-    "copyright": "© {year} MOLARYA UZ. Barcha huquqlar himoyalangan.",
+    "copyright": "© {year} KimyoLab. Barcha huquqlar himoyalangan.",
     "madeIn": "O‘zbekistonda, ta’lim uchun yaratilgan",
-    "legalNotice": "MOLARYA UZ — ta’lim platformasi. Virtual tajribalar real laboratoriya xavfsizligi qoidalarini almashtirmaydi."
+    "legalNotice": "KimyoLab — ta’lim platformasi. Virtual tajribalar real laboratoriya xavfsizligi qoidalarini almashtirmaydi."
   },
   "Hero": {
     "eyebrow": "O‘zbekiston uchun virtual kimyo laboratoriyasi",
@@ -604,8 +606,8 @@
     "cta": "Boshqa savolingiz bormi?",
     "questions": {
       "what": {
-        "question": "MOLARYA UZ nima?",
-        "answer": "MOLARYA UZ — o‘quvchilar, o‘qituvchilar va maktablar uchun virtual kimyo laboratoriyasi va ta’lim platformasi. U nazariyani interaktiv tajribalar, 3D molekulalar va AI yordamchi bilan birlashtiradi."
+        "question": "KimyoLab nima?",
+        "answer": "KimyoLab — o‘quvchilar, o‘qituvchilar va maktablar uchun virtual kimyo laboratoriyasi va ta’lim platformasi. U nazariyani interaktiv tajribalar, 3D molekulalar va AI yordamchi bilan birlashtiradi."
       },
       "safe": {
         "question": "Virtual laboratoriya xavfsizmi?",
@@ -649,9 +651,9 @@
     "about": {
       "eyebrow": "Biz haqimizda",
       "title": "Kimyo ta’limini yanada tushunarli qilamiz",
-      "description": "MOLARYA UZ O‘zbekiston o‘quvchilari uchun zamonaviy, xavfsiz va qiziqarli kimyo muhitini yaratish maqsadida ishlab chiqilmoqda.",
+      "description": "KimyoLab O‘zbekiston o‘quvchilari uchun zamonaviy, xavfsiz va qiziqarli kimyo muhitini yaratish maqsadida ishlab chiqilmoqda.",
       "metaTitle": "Biz haqimizda",
-      "metaDescription": "MOLARYA UZ missiyasi, qadriyatlari va O‘zbekiston kimyo ta’limi uchun yondashuvi bilan tanishing."
+      "metaDescription": "KimyoLab missiyasi, qadriyatlari va O‘zbekiston kimyo ta’limi uchun yondashuvi bilan tanishing."
     },
     "features": {
       "eyebrow": "Imkoniyatlar",
@@ -665,7 +667,7 @@
       "title": "Xavfsiz muhitda haqiqiy tushuncha",
       "description": "Tajribalarni brauzerda o‘tkazing, har bir qadamni kuzating va natijani kimyoviy tenglama bilan bog‘lang.",
       "metaTitle": "Virtual kimyo laboratoriyasi",
-      "metaDescription": "MOLARYA UZ virtual laboratoriyasi: xavfsiz tajribalar, bosqichma-bosqich ssenariylar va ko‘rgazmali natijalar."
+      "metaDescription": "KimyoLab virtual laboratoriyasi: xavfsiz tajribalar, bosqichma-bosqich ssenariylar va ko‘rgazmali natijalar."
     },
     "chemistry": {
       "eyebrow": "Kimyo o‘rganish",
@@ -721,63 +723,63 @@
       "title": "Shaffof va moslashuvchan tariflar",
       "description": "Bepul boshlang yoki maktabingiz uchun maxsus taklif oling.",
       "metaTitle": "Narxlar",
-      "metaDescription": "MOLARYA UZ tariflari: bepul boshlash, Premium va maktablar uchun maxsus takliflar."
+      "metaDescription": "KimyoLab tariflari: bepul boshlash, Premium va maktablar uchun maxsus takliflar."
     },
     "contact": {
       "eyebrow": "Aloqa",
       "title": "Savolingiz bormi? Keling, gaplashamiz",
       "description": "Hamkorlik, maktab joriy etish yoki platforma haqidagi savollaringizga javob beramiz.",
       "metaTitle": "Aloqa",
-      "metaDescription": "MOLARYA UZ jamoasi bilan bog‘laning: hamkorlik, maktab joriy etish va qo‘llab-quvvatlash."
+      "metaDescription": "KimyoLab jamoasi bilan bog‘laning: hamkorlik, maktab joriy etish va qo‘llab-quvvatlash."
     },
     "faq": {
       "eyebrow": "Savol-javob",
       "title": "Barcha savollaringizga javob",
       "description": "Platforma, xavfsizlik, tariflar va joriy etish haqida bilishingiz kerak bo‘lgan asosiy ma’lumotlar.",
       "metaTitle": "Savol-javob",
-      "metaDescription": "MOLARYA UZ haqida ko‘p beriladigan savollar va javoblar."
+      "metaDescription": "KimyoLab haqida ko‘p beriladigan savollar va javoblar."
     },
     "login": {
       "eyebrow": "Xush kelibsiz",
       "title": "Hisobingizga kiring",
       "description": "O‘quv jarayonini davom ettirish uchun hisobingizga kiring.",
       "metaTitle": "Kirish",
-      "metaDescription": "MOLARYA UZ hisobingizga kirish."
+      "metaDescription": "KimyoLab hisobingizga kirish."
     },
     "register": {
       "eyebrow": "Bepul boshlang",
       "title": "Hisob yarating",
       "description": "Bir necha daqiqada ro‘yxatdan o‘tib, virtual laboratoriyani sinab ko‘ring.",
       "metaTitle": "Ro‘yxatdan o‘tish",
-      "metaDescription": "MOLARYA UZ da bepul hisob yarating."
+      "metaDescription": "KimyoLab da bepul hisob yarating."
     },
     "forgotPassword": {
       "eyebrow": "Parolni tiklash",
       "title": "Parolni unutdingizmi?",
       "description": "Elektron pochta manzilingizni kiriting — tiklash havolasini yuboramiz.",
       "metaTitle": "Parolni tiklash",
-      "metaDescription": "MOLARYA UZ hisobingiz parolini tiklang."
+      "metaDescription": "KimyoLab hisobingiz parolini tiklang."
     },
     "resetPassword": {
       "eyebrow": "Yangi parol",
       "title": "Yangi parol o‘rnating",
       "description": "Hisobingiz uchun xavfsiz yangi parol tanlang.",
       "metaTitle": "Yangi parol",
-      "metaDescription": "MOLARYA UZ hisobi uchun yangi parol o‘rnating."
+      "metaDescription": "KimyoLab hisobi uchun yangi parol o‘rnating."
     },
     "verifyEmail": {
       "eyebrow": "Tasdiqlash",
       "title": "Elektron pochtangizni tasdiqlang",
       "description": "Hisobingizni faollashtirish uchun pochtangizga yuborilgan havolani oching.",
       "metaTitle": "Pochta manzilini tasdiqlash",
-      "metaDescription": "MOLARYA UZ hisobingiz uchun elektron pochta manzilini tasdiqlang."
+      "metaDescription": "KimyoLab hisobingiz uchun elektron pochta manzilini tasdiqlang."
     },
     "privacy": {
       "eyebrow": "Maxfiylik",
       "title": "Maxfiylik siyosati",
-      "description": "MOLARYA UZ qanday ma'lumotlarni qayta ishlashini va ularni qanday himoya qilinishini tushuntiradi.",
+      "description": "KimyoLab qanday ma'lumotlarni qayta ishlashini va ularni qanday himoya qilinishini tushuntiradi.",
       "metaTitle": "Maxfiylik siyosati",
-      "metaDescription": "MOLARYA UZ maxfiylik siyosati — ma'lumotlarni to'plash va himoya qilish tamoyillari.",
+      "metaDescription": "KimyoLab maxfiylik siyosati — ma'lumotlarni to'plash va himoya qilish tamoyillari.",
       "updated": "Oxirgi yangilanish: 2026-yil, 1-yanvar. Hujjat demo maqsadida tayyorlangan.",
       "intro": "Bu maxfiylik siyosati demo rejimida taqdim etilgan va platformaning ishga tushirilishidan oldingi bosqichni tasvirlaydi. Ishga tushirishdan oldin haqiqiy ma'lumot siyosati batafsil ko'rib chiqiladi.",
       "sections": {
@@ -795,11 +797,11 @@
         },
         "rights": {
           "title": "Sizning huquqlaringiz",
-          "body": "Siz o'z ma'lumotlaringizni ko'rish, tuzatish va o'chirishni so'rashga haqlisiz. So'rovlar hello@molarya.uz manzili orqali qabul qilinadi."
+          "body": "Siz o'z ma'lumotlaringizni ko'rish, tuzatish va o'chirishni so'rashga haqlisiz. So'rovlar hello@kimyolab.uz manzili orqali qabul qilinadi."
         },
         "contact": {
           "title": "Aloqa",
-          "body": "Maxfiylik bo'yicha savollar uchun hello@molarya.uz manziliga yozing."
+          "body": "Maxfiylik bo'yicha savollar uchun hello@kimyolab.uz manziliga yozing."
         }
       },
       "back": "Bosh sahifaga qaytish"
@@ -809,7 +811,7 @@
       "title": "Foydalanish shartlari",
       "description": "Platformadan foydalanish qoidalarining asosiy bayoni — ishga tushirishdan oldingi demo versiya.",
       "metaTitle": "Foydalanish shartlari",
-      "metaDescription": "MOLARYA UZ foydalanish shartlari — platformadan foydalanish qoidalari.",
+      "metaDescription": "KimyoLab foydalanish shartlari — platformadan foydalanish qoidalari.",
       "updated": "Oxirgi yangilanish: 2026-yil, 1-yanvar. Hujjat demo maqsadida tayyorlangan.",
       "intro": "Ushbu shartlar demo rejimida taqdim etiladi va ishga tushirilishidan keyin yakuniy yuridik ko'rib chiqishdan o'tadi.",
       "sections": {
@@ -827,7 +829,7 @@
         },
         "ip": {
           "title": "Intellektual mulk",
-          "body": "Saytdagi dizayn, kod va materiallar MOLARYA UZga tegishli. Shaxsiy ta'lim maqsadida foydalanish ruxsat etilgan; tijorat maqsadida ko'chirish taqiqlangan."
+          "body": "Saytdagi dizayn, kod va materiallar KimyoLabga tegishli. Shaxsiy ta'lim maqsadida foydalanish ruxsat etilgan; tijorat maqsadida ko'chirish taqiqlangan."
         },
         "disclaimer": {
           "title": "Javobgarlik cheklovi",
@@ -835,7 +837,7 @@
         },
         "contact": {
           "title": "Aloqa",
-          "body": "Shartlar bo'yicha savollar uchun hello@molarya.uz manziliga yozing."
+          "body": "Shartlar bo'yicha savollar uchun hello@kimyolab.uz manziliga yozing."
         }
       },
       "back": "Bosh sahifaga qaytish"
@@ -844,7 +846,7 @@
   "About": {
     "missionEyebrow": "Missiyamiz",
     "missionTitle": "Har bir o‘quvchi kimyoni tushunishi mumkin",
-    "missionText": "Ko‘pchilik uchun kimyo murakkab formulalar va qo‘rqinchli belgilardan iborat ko‘rinadi. Biz esa uni ko‘rish, sinab ko‘rish va tushunish mumkin bo‘lgan fanga aylantirishni xohlaymiz. MOLARYA UZ shu g‘oya asosida yaratilmoqda.",
+    "missionText": "Ko‘pchilik uchun kimyo murakkab formulalar va qo‘rqinchli belgilardan iborat ko‘rinadi. Biz esa uni ko‘rish, sinab ko‘rish va tushunish mumkin bo‘lgan fanga aylantirishni xohlaymiz. KimyoLab shu g‘oya asosida yaratilmoqda.",
     "values": {
       "clarity": {
         "title": "Aniqlik",
@@ -913,9 +915,9 @@
     },
     "info": {
       "emailTitle": "Elektron pochta",
-      "email": "hello@molarya.uz",
+      "email": "hello@kimyolab.uz",
       "locationTitle": "Manzil",
-      "location": "Toshkent, O‘zbekiston",
+      "location": "Samarqand, O‘zbekiston",
       "hoursTitle": "Ish vaqti",
       "hours": "Dushanba–juma, 09:00–18:00 (UTC+5)"
     },
@@ -940,7 +942,12 @@
     "roleLabel": "Rolni tanlang",
     "roles": {
       "student": "O‘quvchi",
-      "teacher": "O‘qituvchi"
+      "teacher": "O‘qituvchi",
+      "parent": "Ota-ona",
+      "tutor": "Repetitor",
+      "school_admin": "Maktab admini",
+      "district_admin": "Tuman/Viloyat XTB",
+      "admin": "Administrator"
     },
     "terms": "Foydalanish shartlari va maxfiylik siyosatiga roziman.",
     "submitRegister": "Hisob yaratish",
@@ -1016,7 +1023,7 @@
     "syllabus": "Kurs dasturi",
     "enroll": "Kursga yozilish",
     "demoNotice": "Kursga yozilish demo rejimida mavjud emas. Hisob yaratish orqali platformani sinab ko‘ring.",
-    "metaDescription": "{title} — MOLARYA UZ kimyo kursi. {description}"
+    "metaDescription": "{title} — KimyoLab kimyo kursi. {description}"
   },
   "Account": {
     "title": "Shaxsiy kabinet",
@@ -1028,7 +1035,11 @@
     "roles": {
       "student": "O‘quvchi",
       "teacher": "O‘qituvchi",
-      "admin": "Administrator"
+      "admin": "Administrator",
+      "parent": "Ota-ona",
+      "tutor": "Repetitor",
+      "school_admin": "Maktab admini",
+      "district_admin": "Tuman/Viloyat XTB"
     },
     "memberSince": "Ro‘yxatdan o‘tgan sana",
     "emailVerified": "Pochta tasdiqlangan",
@@ -1082,5 +1093,557 @@
     "quizResults": "So‘nggi test natijalari",
     "noQuizResults": "Hali test topshirilmagan.",
     "openQuizzes": "Testlarni ochish"
+  },
+  "HeaderV2": {
+    "subtitle": "Kimyo ta’lim platformasi",
+    "home": "Bosh sahifa",
+    "courses": "Kurslar",
+    "aiTutor": "AI Yordamchi",
+    "lab": "Laboratoriya",
+    "quizzes": "Testlar",
+    "library": "Kutubxona",
+    "leaderboard": "Reyting",
+    "contact": "Aloqa",
+    "searchLabel": "Qidiruv",
+    "login": "Kirish",
+    "register": "Ro‘yxatdan o‘tish",
+    "searchDialogTitle": "KimyoLab bo‘ylab tezkor qidiruv",
+    "searchPlaceholder": "Qidiruv... (masalan: H₂O, reaksiya, test, kalkulyator...)",
+    "openAction": "Ochish →",
+    "quickLinks": {
+      "labTitle": "Virtual Laboratoriya",
+      "labSub": "Interaktiv kimyoviy tajribalar va 118 element",
+      "aiTitle": "AI Kimyo Ustoz & Masala Yechuvchi",
+      "aiSub": "Bosqichma-bosqich yechim va OCR",
+      "periodicTitle": "118 Element Davriy Jadvali",
+      "periodicSub": "Bor modeli va solishtirish",
+      "moleculesTitle": "3D Molekula Studiyasi",
+      "moleculesSub": "H₂O, CH₄, benzol, etanol 3D",
+      "libraryTitle": "Kutubxona va Moddalar Ensiklopediyasi",
+      "librarySub": "Darsliklar, formulalar va moddalar bazasi",
+      "toolsTitle": "Kalkulyator Pro & Tenglama Balanslagich",
+      "toolsSub": "Molar massa, titrlash, organik studiya",
+      "quizzesTitle": "DTM / BMB, Milliy Sertifikat va Olimpiada",
+      "quizzesSub": "Vaqtli testlar va tahlil",
+      "leaderboardTitle": "Liga va Reyting",
+      "leaderboardSub": "Eng faol o‘quvchilar jadvali"
+    }
+  },
+  "FooterV2": {
+    "subtitle": "Kimyo ta’lim platformasi",
+    "description": "O‘zbekiston o‘quvchilari, abituriyentlari va o‘qituvchilari uchun zamonaviy AI kimyo ta’lim ekotizimi — virtual laboratoriya, 3D molekulalar va DTM/Olimpiada markazi.",
+    "location": "Samarqand, O‘zbekiston",
+    "telegramBot": "Telegram Bot: @KimyoLabBot",
+    "colPlatform": "Platforma",
+    "colEducation": "Ta’lim va Imtihonlar",
+    "colCompany": "Kompaniya",
+    "links": {
+      "lab": "Virtual Laboratoriya",
+      "ai": "AI Kimyo Ustoz",
+      "molecules": "3D Molekula Studiyasi",
+      "periodic": "118 Element Davriy Jadvali",
+      "tools": "Kalkulyator Pro",
+      "library": "Kimyo Kutubxonasi",
+      "courses": "Kimyo Kurslari",
+      "quizzes": "DTM / BMB va Milliy Sertifikat",
+      "dashboard": "O‘quvchi Kabineti",
+      "leaderboard": "Reyting Jadvali",
+      "teachers": "O‘qituvchilar uchun",
+      "schools": "Maktablar uchun",
+      "pricing": "Tariflar va Pro Obuna",
+      "about": "Biz haqimizda",
+      "faq": "Ko‘p so‘raladigan savollar",
+      "contact": "Aloqa",
+      "privacy": "Maxfiylik siyosati",
+      "terms": "Foydalanish shartlari"
+    },
+    "copyright": "© {year} KimyoLab. Barcha huquqlar himoyalangan.",
+    "madeFor": "O‘zbekiston kimyo ta’limi uchun ishlab chiqilgan"
+  },
+  "MobileNav": {
+    "ariaLabel": "Mobil navigatsiya",
+    "home": "Bosh",
+    "lab": "Lab",
+    "ai": "AI Ustoz",
+    "quizzes": "Testlar",
+    "dashboard": "Kabinet"
+  },
+  "HeroV2": {
+    "titleLine1": "Kimyo ilmini o‘rgan —",
+    "titleHighlight": "kelajagingni",
+    "titleLine2End": "qur!",
+    "description": "KimyoLab — bu zamonaviy, interaktiv va aqlli platforma: 118 ta element, xavfsiz tajribalar va qadamma-qadam masalalar bilan kimyoni oson o‘rganing!",
+    "startCta": "Boshlash",
+    "videoCta": "Imkoniyatlar",
+    "pilotBadge": "Pilot bosqichda",
+    "liveStatsNote": "Real vaqtdagi platforma ko‘rsatkichlari",
+    "usersLabel": "Ro‘yxatdan o‘tgan foydalanuvchilar",
+    "experimentsLabel": "Bajarilgan virtual tajribalar",
+    "solvedLabel": "Ishlangan test va AI savollar",
+    "motto1": "Kimyo –",
+    "motto2": "bu kelajak",
+    "motto3": "kaliti!",
+    "flaskAria": "KimyoLab 3D kolba",
+    "quick": {
+      "labTitle": "Virtual Laboratoriya",
+      "labDesc": "Real tajribalar va 118 element",
+      "aiTitle": "AI Yechim",
+      "aiDesc": "Kimyo masalalariga aqlli yechim",
+      "calcTitle": "Kalkulyator Pro",
+      "calcDesc": "Barcha kimyoviy hisob-kitoblar",
+      "molTitle": "3D Molekula",
+      "molDesc": "Molekulalarni 3D ko‘rish",
+      "olympTitle": "Olimpiada va Test",
+      "olympDesc": "DTM va murakkab masalalar",
+      "libTitle": "Kutubxona",
+      "libDesc": "Darsliklar va materiallar"
+    },
+    "modalTitle": "KimyoLab — Platforma Imkoniyatlari",
+    "modalEyebrow": "Interaktiv Ekotizim",
+    "modalHeading": "Barcha kimyo vositalari bitta platformada",
+    "modalItem1": "Virtual Kimyo Laboratoriyasi — 118 ta element, xavfsiz probirka va masalalar",
+    "modalItem2": "AI Kimyo Ustoz — masala yechish, OCR va 10 ta o‘quv rejimi",
+    "modalItem3": "118 Element Davriy Jadvali + 3D Molekula Studiyasi",
+    "modalItem4": "DTM / BMB, Milliy Sertifikat va Olimpiada testlari",
+    "modalCta": "Laboratoriyani sinab ko‘rish →"
+  },
+  "DashboardMenu": {
+    "ariaLabel": "Boshqaruv paneli menyusi",
+    "dashboard": "Boshqaruv paneli",
+    "profile": "Mening profilim",
+    "courses": "Kurslar",
+    "quizzes": "Testlar",
+    "lab": "Laboratoriya",
+    "aiTutor": "AI Yordamchi",
+    "library": "Kutubxona",
+    "leaderboard": "Reyting",
+    "billing": "Tariflar",
+    "settings": "Sozlamalar",
+    "proTitle": "Pro obuna",
+    "proSubtitle": "Yanada ko‘proq imkoniyatlar!",
+    "activate": "Faollashtirish",
+    "searchPlaceholder": "Qidiruv... (masalan: H₂O, reaksiya, test...)",
+    "notificationsAria": "Bildirishnomalar",
+    "notificationsToast": "Yangi vazifalar: Virtual laboratoriya va mavzuli testlar tayyor!",
+    "demoRole": "O‘quvchi (Namuna)",
+    "hello": "Assalomu alaykum, {name}!",
+    "readySubtitle": "Kimyo olamida yangi marralarni zabt etishga tayyormisiz?",
+    "yourLevel": "Sizning darajangiz:",
+    "todayProgress": "O‘zlashtirish ko‘rsatkichi",
+    "dailyReward": "Kunlik vazifa",
+    "dailyRewardDesc": "Bugun tajriba o‘tkazib +500 XP oling!",
+    "rewardClaimed": "Mukofot olindi ✓",
+    "claimReward": "Mukofot olish →",
+    "alreadyClaimedToast": "Bugungi kunlik mukofot allaqachon olingan!",
+    "claimedToast": "+500 XP kunlik mukofot hisobingizga qo‘shildi!",
+    "statLessons": "Mavjud dars va reaksiyalar",
+    "statQuiz": "O‘rtacha natija",
+    "statXp": "Joriy XP",
+    "statRank": "Liga darajasi",
+    "dynamicsTitle": "O‘qish dinamikasi",
+    "masteryLabel": "O‘zlashtirish",
+    "periods": {
+      "week": "Hafta",
+      "month": "Oy",
+      "quarter": "3 oy",
+      "year": "Yil"
+    },
+    "weakTopicsTitle": "Mustahkamlash uchun mavzular",
+    "weakTopicsNote": "Amaliyot tavsiya etiladi",
+    "weak1": "Organik kimyo",
+    "weak2": "Kimyoviy reaksiyalar",
+    "weak3": "Eritmalar konsentratsiyasi",
+    "recTitle": "Tavsiya etilgan modullar",
+    "viewAll": "Barchasi →",
+    "rec1Title": "Kimyoviy reaksiyalar va masalalar",
+    "rec1Meta": "Virtual laboratoriya · 118 element",
+    "rec2Title": "Interaktiv davriy jadval",
+    "rec2Meta": "Elektron qavatlar · Guruhlar",
+    "rec3Title": "Molekulyar 3D tuzilish",
+    "rec3Meta": "Fazoviy geometriya · WebGL"
+  },
+  "HomeV2": {
+    "bento": {
+      "eyebrow": "Yagona Ekotizim",
+      "titleStart": "Kimyo darsi uchun",
+      "titleHighlight": "hamma narsa",
+      "subtitle": "Laboratoriya, 118 ta element davriy jadvali va 3D molekulalar — bir-biriga bog‘langan va brauzerda ishlaydi.",
+      "open": "Ochish",
+      "arenaCta": "DTM / BMB, Milliy Sertifikat va Olimpiada Arenasi →",
+      "c1Title": "Virtual Laboratoriya",
+      "c1Desc": "Probirka, kolba, 118 element va reaktivlar bilan xavfsiz jonli tajribalar hamda bosqichma-bosqich masalalar.",
+      "c1Badge": "Interaktiv",
+      "c2Title": "118 Element Davriy Jadvali",
+      "c2Desc": "Bor elektron qavatlari modeli, kategoriyalar filtri va elementlarni chuqur o‘rganish.",
+      "c2Badge": "IUPAC",
+      "c3Title": "3D Molekula Studiyasi",
+      "c3Desc": "H₂O, CH₄, benzol, etanol va 22+ molekulani WebGL 3D muhitida 360° aylantirib o‘rganing.",
+      "c3Badge": "WebGL 3D",
+      "c4Title": "AI Kimyo Ustoz & Solver",
+      "c4Desc": "Bosqichma-bosqich masala yechish, OCR daftar tekshiruvi va Sokratik mentor.",
+      "c4Badge": "AI Ustoz",
+      "c5Title": "Kutubxona va Kalkulyator Pro",
+      "c5Desc": "Darsliklar, tenglama balanslagich, stexiometriya va eruvchanlik jadvali.",
+      "c5Badge": "Pro Vositalar"
+    },
+    "safeLab": {
+      "eyebrow": "Xavfsiz Muhit",
+      "titleStart": "Xavfsiz muhitda",
+      "titleHighlight": "kimyoni tushuning.",
+      "description": "Ko‘plab maktablarda reaktivlar yetishmasligi yoki xavfsizlik sababli amaliy darslar faqat doskada o‘tiladi. KimyoLab har bir o‘quvchiga shaxsiy xavfsiz laboratoriya beradi.",
+      "cta": "Laboratoriyani sinash →",
+      "p1Title": "100% Xavfsiz tajribalar",
+      "p1Desc": "Kuchli kislotalar, ishqorlar va qizdirish jarayonlari kuyish, portlash va zaharli gaz xavfisiz bajariladi.",
+      "p2Title": "Cheksiz qayta urinish",
+      "p2Desc": "Xato qilganda hech qanday shisha idish sinmaydi va reaktiv isrof bo‘lmaydi — bir bosishda qayta boshlang.",
+      "p3Title": "Jonli kimyoviy vizualizatsiya",
+      "p3Desc": "Cho‘kma rangi, gaz pufakchalari, indikator o‘zgarishi va harorat ta’siri real reaksiya qonuniyatlariga asoslangan."
+    },
+    "uzbekistan": {
+      "eyebrow": "O‘zbekiston ta’lim dasturiga mos",
+      "titleStart": "Maktabdan oliygohgacha —",
+      "titleHighlight": "barcha o‘quvchilar uchun yagona platforma",
+      "s1Grade": "7–9-sinflar",
+      "s1Title": "Maktab kimyo asoslari",
+      "s1Desc": "Davriy jadval, valentlik, asosiy anorganik sinflar va darslikdagi laboratoriya ishlari.",
+      "s2Grade": "10–11-sinf va Abituriyent",
+      "s2Title": "DTM / BMB va Milliy Sertifikat",
+      "s2Desc": "Organik kimyo, stexiometriya, elektroliz, vaqtli mock testlar va AI xatolar tahlili.",
+      "s3Grade": "Litsey va Olimpiada",
+      "s3Title": "Chuqurlashtirilgan tayyorgarlik",
+      "s3Desc": "Termodinamika, kinetika, analitik titrlash va Respublika/IChO darajasidagi masalalar.",
+      "s4Grade": "Universitet va Maktablar",
+      "s4Title": "O‘qituvchi LMS va Muassasa",
+      "s4Desc": "Sinflar boshqaruvi, o‘quvchilar progress monitoringi va 3D molekula namoyishlari."
+    },
+    "steps": {
+      "eyebrow": "4 Oddiy Bosqich",
+      "titleStart": "Birinchi moddadan",
+      "titleHighlight": "reaksiyani tushunishgacha",
+      "s1Title": "Idish va elementni tanlang",
+      "s1Desc": "Probirka, kolba yoki stakanni stolga qo‘ying va 118 element yoki reaktivlardan keraklisini qo‘shing.",
+      "s2Title": "Sharoit yarating",
+      "s2Desc": "Aralashtiring, spirt lampasida qizdiring yoki fenolftalein indikatorini tomizing.",
+      "s3Title": "Hodisani jonli kuzating",
+      "s3Desc": "Cho‘kma tushishi, gaz pufakchalari, rang o‘zgarishi va pH ko‘rsatkichini real vaqtda ko‘ring.",
+      "s4Title": "Tenglama va masalani yeching",
+      "s4Desc": "Balanslangan tenglama chiqariladi va shu reaksiya asosida bosqichma-bosqich masala yechish o‘rgatiladi."
+    },
+    "experiments": {
+      "eyebrow": "Tayyor Tajribalar",
+      "titleStart": "Kimyoni o‘rganishni",
+      "titleHighlight": "nimadan boshlash mumkin",
+      "viewAll": "Barcha tajribalar",
+      "startExp": "Tajribani boshlash",
+      "e1Title": "Kislota va ishqor neytrallanishi",
+      "e1Tag": "Neytrallanish",
+      "e1Desc": "Fenolftalein ishtirokida pushti rangning yo‘qolishi va pH o‘zgarishini kuzating.",
+      "e2Title": "«Oltin yomg‘ir» cho‘kmasi",
+      "e2Tag": "Almashinish",
+      "e2Desc": "Ikki rangsiz eritmadan yorqin tilla-sariq kristall cho‘kma hosil bo‘lishi.",
+      "e3Title": "Vodorod gazini olish",
+      "e3Tag": "O‘rin olish",
+      "e3Desc": "Rux donachalari sirtida shiddatli vodorod pufakchalari ajralib chiqishi.",
+      "e4Title": "Mis(II) gidroksid va parchalanish",
+      "e4Tag": "Qizdirish",
+      "e4Desc": "Havorang cho‘kma olish va uni qizdirib qora mis(II) oksidiga aylantirish."
+    },
+    "engine": {
+      "eyebrow": "KimyoLab Core",
+      "description": "Kuzatuvni reaksiyaning kimyoviy mazmuni bilan bog‘laydi. O‘quvchi shunchaki animatsiya emas, balki har bir atom va ionning mantiqini tushunadi.",
+      "codeComment": "// Real vaqtdagi reaksiya oqimi",
+      "codeOutput": "→ Cu(OH)₂↓ (havorang) → CuO↓ (qora) + H₂O",
+      "cta": "Reaksiyalar Ensiklopediyasini ochish →",
+      "l1Title": "Deterministik Reaksiya Dvigateli",
+      "l1Desc": "Har bir tajriba haqiqiy stexiometrik qonunlar, eruvchanlik jadvali va metallar aktivlik qatoriga tayanadi.",
+      "l2Title": "Kuzatuv ↔ Tenglama Bog‘liqligi",
+      "l2Desc": "Idishda cho‘kma yoki gaz paydo bo‘lgan zahoti uning balanslangan tenglamasi va izohi ko‘rsatiladi.",
+      "l3Title": "Real pH va Harorat Modeli",
+      "l3Desc": "Kislota-asos balansi, indikator ranglari va termik parchalanish harorati aniq hisoblanadi.",
+      "l4Title": "AI + Stexiometrik Tekshiruv",
+      "l4Desc": "AI Kimyo Ustoz javoblari deterministik hisoblash moduli orqali tekshiriladi."
+    },
+    "audience": {
+      "eyebrow": "Kimlar uchun?",
+      "titleStart": "Bitta laboratoriya.",
+      "titleHighlight": "Turli ehtiyojlar.",
+      "a1Title": "O‘quvchilar va Abituriyentlar",
+      "a1Desc": "Virtual tajribalar, 3D molekulalar, AI Ustoz va DTM/Milliy Sertifikat mock testlari orqali tez va oson o‘zlashtiring.",
+      "a1Cta": "O‘quvchi kabineti",
+      "a2Title": "Kimyo O‘qituvchilari",
+      "a2Desc": "Sinflar yarating, katta ekranda namoyish rejimida dars o‘ting, avtomatik baholash va progress hisobotlarini oling.",
+      "a2Cta": "O‘qituvchi paneli",
+      "a3Title": "Maktablar va O‘quv Markazlari",
+      "a3Desc": "Reaktiv va jihoz xarajatlarisiz barcha sinflar uchun zamonaviy raqamli kimyo kabineti va yagona boshqaruv.",
+      "a3Cta": "Maktablar uchun yechim"
+    },
+    "pilot": {
+      "eyebrow": "Maktablar uchun B2B Pilot",
+      "titleStart": "Maktabingizda",
+      "titleHighlight": "3 oylik bepul tajriba",
+      "titleEnd": "o‘tkazing.",
+      "b1": "3 oy davomida maktabning barcha sinflari uchun 100% bepul kirish",
+      "b2": "O‘qituvchilar uchun bepul onboarding va tayyor dars ssenariylari",
+      "b3": "Har bir sinf va o‘quvchi bo‘yicha oylik o‘zlashtirish hisoboti",
+      "primaryCta": "Bepul pilot so‘rash",
+      "secondaryCta": "Batafsil ma’lumot"
+    },
+    "pricing": {
+      "eyebrow": "Shaffof Tariflar",
+      "titleStart": "Oddiy va",
+      "titleHighlight": "tushunarli narxlar.",
+      "subtitle": "Click, Payme va Uzum orqali xavfsiz to‘lov. Istalgan vaqtda o‘zgartirish mumkin.",
+      "monthly": "Oylik to‘lov",
+      "yearly": "Yillik (−20% chegirma)",
+      "popular": "Eng mashhur",
+      "customPrice": "Kelishuv asosida",
+      "freePrice": "0 so‘m",
+      "perMonth": "so‘m / oy",
+      "plans": {
+        "freeName": "Bepul",
+        "freeAud": "Tanishish uchun",
+        "freeUnit": "doimiy",
+        "freeF1": "Oyiga 5 ta virtual tajriba",
+        "freeF2": "118 element davriy jadvali",
+        "freeF3": "Asosiy kalkulyator va reaksiyalar",
+        "freeCta": "Bepul boshlash",
+        "studentName": "O‘quvchi Pro",
+        "studentAud": "Abituriyent va o‘quvchilar",
+        "studentF1": "Cheksiz virtual tajribalar va 3D molekulalar",
+        "studentF2": "AI Kimyo Ustoz + Masala Yechuvchi (OCR)",
+        "studentF3": "DTM / BMB, Milliy Sertifikat va Olimpiada",
+        "studentF4": "Shaxsiy XP, tahlil va xatolar daftari",
+        "studentCta": "Pro’ni boshlash",
+        "teacherName": "O‘qituvchi Pro",
+        "teacherAud": "Sinf bilan ishlash",
+        "teacherF1": "Katta ekran namoyish rejimi",
+        "teacherF2": "Cheksiz sinf va o‘quvchilar boshqaruvi",
+        "teacherF3": "Test konstruktori va avtomatik baholash",
+        "teacherF4": "Excel / PDF sinf hisobotlari",
+        "teacherCta": "O‘qituvchi tarifini tanlash",
+        "schoolName": "Maktab / Oliygoh",
+        "schoolAud": "Butun muassasa uchun",
+        "schoolUnit": "yillik litsenziya",
+        "schoolF1": "200+ o‘quvchi va barcha o‘qituvchilar",
+        "schoolF2": "Maktab admin paneli va tahlillar",
+        "schoolF3": "O‘qituvchilarni o‘qitish (onboarding)",
+        "schoolF4": "3 oylik bepul pilot sinovi",
+        "schoolCta": "Pilot so‘rash"
+      }
+    },
+    "cta": {
+      "eyebrow": "Bepul boshlang",
+      "titleStart": "Formuladan",
+      "titleHighlight": "tajribaga.",
+      "description": "Laboratoriyani oching, 118 element va reaktivlarni tanlang hamda kimyoning amalda qanday ishlashini kuzating.",
+      "primaryCta": "Laboratoriyani ochish",
+      "secondaryCta": "Texnologiya haqida bilish"
+    }
+  },
+  "Leaderboard": {
+    "eyebrow": "Liga va Reyting",
+    "title": "Faol Kimyogarlar Reytingi",
+    "description": "Virtual tajribalar, masala yechish va testlar orqali XP to‘plang hamda haftalik ligalarda yuqoriga ko‘tariling.",
+    "pilotBadge": "Pilot bosqichda — real foydalanuvchilar jadvali",
+    "regionFilterLabel": "Hudud bo‘yicha saralash",
+    "allRegions": "Barcha hududlar",
+    "shareCta": "Reytingni ulashish",
+    "sharedToast": "Reyting havolasi nusxalandi!",
+    "emptyTitle": "Reyting jadvali shakllanmoqda",
+    "emptyDesc": "Birinchi bo‘lib tajriba o‘tkazing yoki test ishlang va yetakchiga aylaning!",
+    "startLabCta": "Laboratoriyaga o‘tish →",
+    "columns": {
+      "rank": "O‘rin",
+      "user": "Ishtirokchi",
+      "role": "Rol",
+      "region": "Hudud",
+      "experiments": "Tajribalar",
+      "quizzes": "Testlar",
+      "xp": "Jami XP",
+      "league": "Liga"
+    },
+    "leagues": {
+      "bronze": "Bronza",
+      "silver": "Kumush",
+      "gold": "Oltin",
+      "diamond": "Olmos",
+      "master": "Ustoz"
+    }
+  },
+  "ProfilePage": {
+    "eyebrow": "Shaxsiy profil",
+    "title": "Mening profilim",
+    "description": "Ism, ta’lim bosqichi, hudud va referal kodingizni boshqaring.",
+    "phoneLabel": "Telefon raqami",
+    "phonePlaceholder": "+998 90 123 45 67",
+    "gradeLabel": "Sinf / Bosqich",
+    "gradePlaceholder": "Masalan: 10-sinf yoki Abituriyent",
+    "regionLabel": "Viloyat / Shahar",
+    "regionPlaceholder": "Masalan: Samarqand",
+    "districtLabel": "Tuman",
+    "districtPlaceholder": "Masalan: Samarqand shahri",
+    "referralLabel": "Shaxsiy taklif kodi",
+    "copyCode": "Nusxa olish",
+    "copied": "Taklif kodi nusxalandi!"
+  },
+  "SettingsPage": {
+    "eyebrow": "Hisob sozlamalari",
+    "title": "Sozlamalar va Xavfsizlik",
+    "description": "Interfeys tili, ko‘rinish rejimi, parol va akkaunt xavfsizligini boshqaring.",
+    "appearanceTitle": "Interfeys va Til",
+    "appearanceDesc": "Platforma tilini va kunduzgi/tungi ko‘rinishni sozlang."
+  },
+  "SecondaryPages": {
+    "tools": {
+      "metaTitle": "Kimyogar Asboblari — Molar massa, Balanslagich, Eruvchanlik | KimyoLab",
+      "metaDesc": "Molar massa hisoblagich, kimyoviy tenglama muvozanatlagich, eruvchanlik jadvali va eritmalar kalkulyatori.",
+      "eyebrow": "Interaktiv Asboblar to‘plami",
+      "title": "Kimyogarning Raqamli Ish Stoli",
+      "description": "Kimyoviy tenglamalarni bir zumda muvozanatlang, molar massani hisoblang, eruvchanlik jadvalini o‘rganing."
+    },
+    "quizzes": {
+      "metaTitle": "Kimyo testlari — mavzular bo‘yicha viktorinalar | KimyoLab",
+      "eyebrow": "Testlar",
+      "title": "Bilimingizni sinab ko‘ring",
+      "description": "{topics} ta mavzu, {questions} ta savol. Har bir javobdan keyin ilmiy izoh va xatolar tahlili beriladi."
+    },
+    "library": {
+      "eyebrow": "O‘quv Kutubxonasi",
+      "title": "Kimyo Kutubxonasi, Darsliklar va Moddalar Bazasi",
+      "description": "7–11-sinf darsliklari, formulalar to‘plami, kimyoviy lug‘at va muhim moddalarning batafsil xossalari."
+    },
+    "aiSolver": {
+      "eyebrow": "AI Masala Yechuvchi",
+      "title": "Kimyo Masalalarini Sun’iy Intellekt Bilan Yeching",
+      "description": "Matn, formula yoki rasm yuklang — bosqichma-bosqich tushuntirish va stexiometrik hisob-kitoblarni darhol oling."
+    },
+    "olympiad": {
+      "eyebrow": "Kimyo Olimpiada Arenasi",
+      "title": "Kimyo Olimpiada Arenasi",
+      "description": "Respublika, Mendeleyev va IChO darajasidagi murakkab termodinamika, kinetika va organik sintez masalalari."
+    },
+    "exams": {
+      "eyebrow": "DTM / BMB va Milliy Sertifikat",
+      "title": "Imtihon va Sertifikat Tayyorgarlik Markazi",
+      "description": "Vaqtli mock imtihonlar, A+ / A / B+ baholash tizimi, xatolar tahlili va har bir savol uchun ilmiy izohlar."
+    },
+    "reactions": {
+      "eyebrow": "Reaksiyalar Ensiklopediyasi",
+      "title": "Kimyoviy Reaksiyalar Ensiklopediyasi",
+      "description": "Birikish, ajralish, o‘rin olish, almashinish, OVR, neytrallanish va organik reaksiyalar mexanizmlari."
+    },
+    "teacher": {
+      "eyebrow": "O‘qituvchi LMS",
+      "title": "O‘qituvchilar Boshqaruv Paneli",
+      "description": "Sinflar yarating, o‘quvchilarni taklif kodi orqali biriktiring, laboratoriya va test natijalarini kuzating."
+    },
+    "admin": {
+      "eyebrow": "Administrator Paneli",
+      "title": "KimyoLab Tizim Boshqaruvi",
+      "description": "Foydalanuvchilar, maktablar, to‘lovlar, statistika va xavfsizlik loglarini RBAC nazorati ostida boshqaring."
+    },
+    "accountExtra": {
+      "studentLevel": "O‘quvchi Darajasi",
+      "nextLevelHint": "({current}/250 keyingi darajagacha)",
+      "progress": "Jarayon",
+      "activeStreak": "Faollik: {days} ta mashg‘ulot",
+      "quickModulesTitle": "Tezkor O‘quv Modullari",
+      "mAiTitle": "AI Kimyo Ustoz",
+      "mAiDesc": "Masala yechish, OCR va Sokratik rejim",
+      "mLabTitle": "Virtual Laboratoriya",
+      "mLabDesc": "118 element, xavfsiz tajriba va masalalar",
+      "mMolTitle": "3D Molekulalar",
+      "mMolDesc": "Interaktiv WebGL strukturalar",
+      "mPerTitle": "118 Element Davriy Jadvali",
+      "mPerDesc": "Bor modeli va solishtirish",
+      "mLibTitle": "Kutubxona",
+      "mLibDesc": "Darsliklar, formulalar va moddalar",
+      "mQuizTitle": "DTM, Sertifikat va Reyting",
+      "mQuizDesc": "Vaqtli testlar va liga jadvali"
+    },
+    "calculator": {
+      "eyebrow": "Chemistry Calculator Pro",
+      "title": "Professional Kimyoviy Kalkulyatorlar To‘plami",
+      "description": "Molyar massa, tenglama balanslagich, stexiometriya, cheklovchi reagent, gaz qonunlari, eritmalar va pH hisoblagichlari."
+    },
+    "teacherCards": {
+      "c1Title": "Sinflar va O‘quvchilar",
+      "c1Desc": "Taklif kodi orqali o‘quvchilarni biriktirish va guruhlarni boshqarish",
+      "c2Title": "Virtual Laboratoriya Darslari",
+      "c2Desc": "Katta ekranda namoyish rejimi va xavfsiz tajribalar",
+      "c3Title": "Test Konstruktori (DTM / BMB)",
+      "c3Desc": "Mavzular bo‘yicha avtomatik tekshiriladigan testlar",
+      "c4Title": "Kurslar va Darsliklar",
+      "c4Desc": "7–11-sinf dars rejalari va o‘quv materiallari",
+      "c5Title": "O‘quvchi Progress Tahlili",
+      "c5Desc": "Zaif mavzular, XP va o‘zlashtirish dinamikasi",
+      "c6Title": "Kimyo Kutubxonasi",
+      "c6Desc": "Moddalar xossalari va dars materiallari to‘plami"
+    },
+    "adminCards": {
+      "c1Title": "Foydalanuvchilar & RBAC",
+      "c1Desc": "7 xil rol: o‘quvchi, ota-ona, o‘qituvchi, repetitor, maktab va tizim adminlari",
+      "c2Title": "Maktablar & Tenantlar",
+      "c2Desc": "Maktab litsenziyalari, pilot muddati va statistika",
+      "c3Title": "To‘lovlar (Click / Payme / Uzum)",
+      "c3Desc": "Imzo tekshiruvi, webhook loglar va obunalar",
+      "c4Title": "Kimyo Bazasi (118 Element)",
+      "c4Desc": "Reaksiyalar, molekulalar va laboratoriya ssenariylari",
+      "c5Title": "Audit Loglar & Xavfsizlik",
+      "c5Desc": "Barcha muhim tizim amallari va analytics eventlari",
+      "c6Title": "Platforma Holati",
+      "c6Desc": "API health check, ma’lumotlar bazasi va jonli ko‘rsatkichlar"
+    }
+  },
+  "DevFx": {
+    "metaTitle": "KimyoLab FX Dizayn Tizimi & 3D Poydevor | /dev/fx",
+    "metaDesc": "Raqamli laboratoriya kechasi: dizayn tokenlari, 14 ta FX komponent, R3F GLSL shader va GSAP + Lenis demosi.",
+    "eyebrow": "PROMPT 0 · DIZAYN VA MOTION POYDEVORI",
+    "heroTitle": "Raqamli laboratoriya kechasi",
+    "heroSubtitle": "Kosmik neon yorug‘lik, shisha kartalar, suzuvchi atom zarralari, GLSL suyuqlik shaderi va har bir harakatda kimyoviy reaksiya hissi.",
+    "controlsTitle": "Jonli Muhit va Accessibility Boshqaruvi",
+    "themeDark": "Tungi Lab (#070816)",
+    "themeLight": "Kunduzgi Lab (#F7F7FC)",
+    "liteMode": "Lite rejim (DPR 1 · 3x kam zarra)",
+    "reducedMotion": "Reduced Motion (Oddiy fade)",
+    "triggerWave": "Suyuqlik o‘tishini sinash (PageTransition)",
+    "statusActive": "Yoqilgan",
+    "statusAuto": "Avto",
+    "tokensTitle": "Dizayn Tokenlari va Tipografiya",
+    "tokensSub": "CSS o‘zgaruvchilari, Space Grotesk / Unbounded sarlavhalar va JetBrains Mono kimyoviy formulalar.",
+    "buttonsTitle": "1. MagneticButton — Tortilish va Pufakcha Splash",
+    "buttonsSub": "Kursorni yaqinlashtiring (8–12px tortilish) va bosib ko‘ring — reaksiya pufakchalari sachraydi.",
+    "btnBrand": "Reaksiyani boshlash →",
+    "btnGlass": "Shisha tugma (Glass)",
+    "btnGold": "PbI₂ Oltin yomg‘ir",
+    "btnPink": "Fenolftalein indikatori",
+    "tiltTitle": "2–3. TiltCard + Parallax TiltLayer + GlowBorder",
+    "tiltSub": "3D egilish (max 10°), ichki qatlamlar translateZ chuqurligi va aylanuvchi conic-gradient nur.",
+    "card1Tag": "NEON GLOW · HOVER",
+    "card1Title": "Katalitik sintez",
+    "card1Desc": "Kursor harakatida 3D egilish va shisha yuzada radial nur.",
+    "card2Tag": "ALWAYS ON · CONIC",
+    "card2Title": "Oltin yomg‘ir (PbI₂↓)",
+    "card2Desc": "Doimiy aylanuvchi neon chegara va 40px parallax chuqurlik.",
+    "card3Tag": "INDICATOR · PH 9.8",
+    "card3Title": "Ishqoriy muhit",
+    "card3Desc": "Fenolftalein pushti spektrida yonuvchi shisha karta.",
+    "spotlightTitle": "4–6. SpotlightGrid + TextReveal + CountUp",
+    "spotlightSub": "Barcha kartalar kursor chirog‘idan birgalikda yoritiladi; raqamlar viewportda 0 dan sanaladi.",
+    "stat1Label": "Davriy jadval elementlari",
+    "stat2Label": "Maqsadli Lighthouse ball",
+    "stat3Label": "Maksimal CLS me’yori",
+    "stat4Label": "Harakat silliqligi",
+    "stage3dTitle": "7–9. R3F 3D GLSL Yadro + ParticleField + BubbleLayer",
+    "stage3dSub": "Dynamic import (ssr: false), Bloom postprocessing, suzuvchi atomlar va ko‘tariluvchi gaz pufakchalari.",
+    "stage3dCaption": "2H₂ + O₂ → 2H₂O + ΔH · GLSL Suyuqlik Yadro",
+    "bubbleCardTitle": "Gaz ajralishi (BubbleLayer + ParticleField)",
+    "bubbleCardDesc": "Pastdan yuqoriga ko‘tariluvchi pufakchalar va kursordan qochuvchi atom zarralari bir sahnada.",
+    "gsapTitle": "GSAP ScrollTrigger + Lenis Silliq Scroll",
+    "gsapSub": "Sahifani pastga aylantiring — reaksiya entalpiyasi chizig‘i scrollga bog‘langan holda to‘ladi.",
+    "gsapEquation": "Zn + 2HCl → ZnCl₂ + H₂↑",
+    "marqueeTitle": "14. Marquee — Cheksiz Elementlar Qatori (WCAG Pause/Play)",
+    "pauseTicker": "Aylanishni to‘xtatish",
+    "playTicker": "Aylanishni davom ettirish"
   }
 }

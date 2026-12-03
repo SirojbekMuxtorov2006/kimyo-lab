@@ -31,13 +31,15 @@ export function LabVessel({ vessel, contents, heated, bubbling, shaking, classNa
   const clipId = React.useId().replace(/:/g, "");
   const { path, maxLevel } = shapes[vessel];
 
-  const liquids = contents.filter((id) => ["aq", "l"].includes(substances[id].state));
-  const solids = contents.filter((id) => substances[id].state === "s");
+  const liquids = contents.filter((id) => ["aq", "l"].includes(substances[id]?.state));
+  const solids = contents.filter((id) => substances[id]?.state === "s");
+  const gases = contents.filter((id) => substances[id]?.state === "g");
   const pink = contents.includes("Phph") && isBasic(contents);
   const liquidColor = pink
     ? "rgba(236, 72, 153, 0.62)"
-    : mixColors(liquids.map((id) => substances[id].color).filter((c): c is string => Boolean(c)));
+    : mixColors(liquids.map((id) => substances[id]?.color).filter((c): c is string => Boolean(c)));
   const level = liquids.length === 0 ? 0 : Math.round(maxLevel * Math.min(1, 0.2 + liquids.length * 0.16));
+  const gasTint = mixColors(gases.map((id) => substances[id]?.color).filter((c): c is string => Boolean(c)));
   const isDish = vessel === "dish";
 
   return (
@@ -64,26 +66,29 @@ export function LabVessel({ vessel, contents, heated, bubbling, shaking, classNa
 
       <g className={cn(shaking && "lab-shake")}>
         <g clipPath={`url(#${clipId})`}>
+          {gases.length > 0 ? (
+            <rect x="0" y="30" width="200" height={Math.max(0, 240 - level - 30)} fill={gasTint} opacity=".28" />
+          ) : null}
           <rect className="lab-liquid" x="0" y={240 - level} width="200" height={level} fill={liquidColor} />
           {solids.map((id, i) => {
             const s = substances[id];
-            // Reagent pieces sit at the bottom; precipitates settle as a layer.
-            if (["Zn", "CaCO3", "Mg", "Fe"].includes(id)) {
+            const isGranularElement = Boolean(s.atomicNumber) || ["Zn", "CaCO3", "Mg", "Fe"].includes(id);
+            if (isGranularElement) {
               return [0, 1, 2, 3].map((k) => (
                 <circle
                   key={`${id}-${k}`}
                   cx={(isDish ? 76 : 80) + k * 13 + i * 4}
                   cy={(isDish ? 228 : 233) - (k % 2) * 5}
                   r="5.5"
-                  fill={s.color}
+                  fill={s.color ?? "#cbd5e1"}
                   stroke="#0f172a"
-                  strokeOpacity=".3"
+                  strokeOpacity=".35"
                 />
               ));
             }
-            return <rect key={id} x="0" y={(isDish ? 224 : 226) - i * 9} width="200" height="16" fill={s.color} opacity=".92" />;
+            return <rect key={id} x="0" y={(isDish ? 224 : 226) - i * 9} width="200" height="16" fill={s.color ?? "#f1f5f9"} opacity=".92" />;
           })}
-          {bubbling && level > 0
+          {bubbling && (level > 0 || gases.length > 0)
             ? Array.from({ length: 10 }, (_, k) => (
                 <circle
                   key={k}

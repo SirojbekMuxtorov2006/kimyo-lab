@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { createSession, createUser, findUserByEmail, issueToken, toPublicUser } from "@/server/auth";
+import { PUBLIC_REGISTER_ROLES, createSession, createUser, findUserByEmail, issueToken, toPublicUser } from "@/server/auth";
+import { trackEvent } from "@/server/analytics";
 import { appUrl, mailTemplate, sendMail } from "@/server/mailer";
 import { clientIp, exposeDevLinks, fail, handler, localeSchema, ok, parseBody, rateLimit } from "@/server/http";
 
@@ -7,7 +8,7 @@ const schema = z.object({
   fullName: z.string().trim().min(2).max(120),
   email: z.email().max(254),
   password: z.string().min(8).max(200),
-  role: z.enum(["student", "teacher"]),
+  role: z.enum(PUBLIC_REGISTER_ROLES),
   locale: localeSchema.optional(),
 });
 
@@ -24,6 +25,7 @@ export const POST = handler(
     const locale = data.locale ?? "uz";
     const user = await createUser({ ...data, locale });
     await createSession(user.id, { remember: true, userAgent: request.headers.get("user-agent"), ip: clientIp(request) });
+    trackEvent(user.id, "user_register", { role: user.role, locale });
 
     const token = issueToken(user.id, "verify_email");
     const link = appUrl(request, `${locale === "uz" ? "" : `/${locale}`}/verify-email?token=${token}`);

@@ -32,6 +32,7 @@ import { routing, localeNames, type Locale } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 import { quizById } from "@/data/quizzes";
 import { ClassroomPortal } from "./classroom-portal";
+import { DashboardSubnav } from "./dashboard-subnav";
 
 interface Stats {
   reactions: number;
@@ -99,6 +100,7 @@ export function AccountDashboard() {
 
 function Dashboard({ user }: { user: SessionUser }) {
   const t = useTranslations("Account");
+  const tExtra = useTranslations("SecondaryPages.accountExtra");
   const locale = useLocale();
 
   const me = useQuery({
@@ -120,12 +122,12 @@ function Dashboard({ user }: { user: SessionUser }) {
   const xpInLevel = totalXp % 250;
   const xpPercent = Math.round((xpInLevel / 250) * 100);
   const quickModules = [
-    { href: "/ai-tutor", label: "AI Kimyo Ustoz", desc: "Masala yechish, OCR va Sokratik rejim", icon: BotIcon, accent: "text-violet-600 bg-violet-500/10" },
-    { href: "/virtual-lab", label: "Virtual Laboratoriya", desc: "Xavfsiz tajribalar va reaksiyalar", icon: FlaskConicalIcon, accent: "text-cyan-600 bg-cyan-500/10" },
-    { href: "/molecules", label: "3D Molekulalar", desc: "Interaktiv WebGL strukturalar", icon: ShapesIcon, accent: "text-blue-600 bg-blue-500/10" },
-    { href: "/periodic-table", label: "Smart Davriy Jadval", desc: "118 element, Bor modeli va solishtirish", icon: AtomIcon, accent: "text-indigo-600 bg-indigo-500/10" },
-    { href: "/tools", label: "Kalkulyator & Ensiklopediya", desc: "Stexiometriya, Titrlash, Organik Studiya", icon: CalculatorIcon, accent: "text-emerald-600 bg-emerald-500/10" },
-    { href: "/quizzes", label: "DTM, Sertifikat & Olimpiada", desc: "Vaqtli mock imtihonlar va tahlil", icon: GraduationCapIcon, accent: "text-amber-600 bg-amber-500/10" },
+    { href: "/ai-tutor", label: tExtra("mAiTitle"), desc: tExtra("mAiDesc"), icon: BotIcon, accent: "text-violet-600 bg-violet-500/10" },
+    { href: "/virtual-lab", label: tExtra("mLabTitle"), desc: tExtra("mLabDesc"), icon: FlaskConicalIcon, accent: "text-cyan-600 bg-cyan-500/10" },
+    { href: "/molecules", label: tExtra("mMolTitle"), desc: tExtra("mMolDesc"), icon: ShapesIcon, accent: "text-blue-600 bg-blue-500/10" },
+    { href: "/periodic-table", label: tExtra("mPerTitle"), desc: tExtra("mPerDesc"), icon: AtomIcon, accent: "text-indigo-600 bg-indigo-500/10" },
+    { href: "/library", label: tExtra("mLibTitle"), desc: tExtra("mLibDesc"), icon: CalculatorIcon, accent: "text-emerald-600 bg-emerald-500/10" },
+    { href: "/leaderboard", label: tExtra("mQuizTitle"), desc: tExtra("mQuizDesc"), icon: GraduationCapIcon, accent: "text-amber-600 bg-amber-500/10" },
   ];
   const statItems = [
     { label: t("stats.reactions"), value: stats?.reactions ?? 0, icon: AtomIcon },
@@ -140,6 +142,7 @@ function Dashboard({ user }: { user: SessionUser }) {
 
   return (
     <div className="container-page space-y-6 py-10 sm:py-14">
+      <DashboardSubnav />
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="eyebrow">{t("title")}</p>
@@ -178,15 +181,15 @@ function Dashboard({ user }: { user: SessionUser }) {
             L{level}
           </div>
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">O‘quvchi Darajasi</p>
+            <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">{tExtra("studentLevel")}</p>
             <p className="text-lg font-extrabold text-foreground">
-              {totalXp} XP <span className="text-xs font-medium text-muted-foreground">({xpInLevel}/250 keyingi darajagacha)</span>
+              {totalXp} XP <span className="text-xs font-medium text-muted-foreground">{tExtra("nextLevelHint", { current: xpInLevel })}</span>
             </p>
           </div>
         </div>
         <div className="space-y-1.5">
           <div className="flex justify-between text-xs font-semibold text-muted-foreground">
-            <span>Progress</span>
+            <span>{tExtra("progress")}</span>
             <span>{xpPercent}%</span>
           </div>
           <div className="h-2.5 overflow-hidden rounded-full bg-muted">
@@ -196,7 +199,7 @@ function Dashboard({ user }: { user: SessionUser }) {
         <div className="flex items-center gap-3 sm:justify-end">
           <div className="inline-flex items-center gap-2 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-2 text-sm font-bold text-amber-700 dark:text-amber-300">
             <FlameIcon className="size-4" aria-hidden="true" />
-            <span>Faol seriya: {Math.max(1, (stats?.attempts ?? 0) + (stats?.quizzes ?? 0))} kun</span>
+            <span>{tExtra("activeStreak", { days: (stats?.attempts ?? 0) + (stats?.quizzes ?? 0) })}</span>
           </div>
         </div>
       </div>
@@ -205,7 +208,7 @@ function Dashboard({ user }: { user: SessionUser }) {
       <section className="space-y-3">
         <div className="flex items-center gap-2">
           <SparklesIcon className="size-4 text-primary" aria-hidden="true" />
-          <h2 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Tezkor O‘quv Modullari</h2>
+          <h2 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">{tExtra("quickModulesTitle")}</h2>
         </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {quickModules.map((mod) => {
