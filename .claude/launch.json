@@ -1,6 +1,9 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "web", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 3000 }
+    {"name": "web", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "client", "run", "dev", "--", "-p", "3100"], "port": 3100},
+    {"name": "web-fast", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "client", "run", "start", "--", "-p", "3300"], "port": 3300, "autoPort": false},
+    {"name": "3lab-api", "runtimeExecutable": "pnpm", "runtimeArgs": ["--dir", "3lab-ai", "--filter", "@3lab/api", "dev"], "port": 4200},
+    {"name": "3lab-web", "runtimeExecutable": "pnpm", "runtimeArgs": ["--dir", "3lab-ai", "--filter", "@3lab/web", "dev"], "port": 3200}
   ]
 }
