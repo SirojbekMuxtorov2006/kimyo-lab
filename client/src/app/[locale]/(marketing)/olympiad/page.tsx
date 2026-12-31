@@ -7,7 +7,7 @@ import { QuizHub } from "@/components/quiz/quiz-hub";
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("SecondaryPages.olympiad");
   return {
-    title: `${t("title")} | Fanxona`,
+    title: `${t("title")}`,
     description: t("description"),
   };
 }

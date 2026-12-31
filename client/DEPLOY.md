@@ -23,10 +23,10 @@ Kalitlarni git’ga yozmang.
 
 ## Docker bilan
 ```bash
-docker build -t fanxona --build-arg NEXT_PUBLIC_SITE_URL=https://sizning-domen.uz .
+docker build -t 3lab --build-arg NEXT_PUBLIC_SITE_URL=https://sizning-domen.uz .
 ```
 ```bash
-docker run -d --name fanxona --restart unless-stopped -p 3000:3000 --env-file .env.production -v fanxona-data:/data fanxona
+docker run -d --name 3lab --restart unless-stopped -p 3000:3000 --env-file .env.production -v 3lab-data:/data 3lab
 ```
 `.env.production` faylini serverda o‘zingiz yarating. Uning ichiga `DATABASE_PATH` va
 `VIDEO_DIR` yozmang — ular image’da tayyor. Qo‘shtirnoq ishlatmang.

@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const group = REACTION_GROUPS.find((g) => g.slug === slug);
   if (!group) return {};
   const lang = asLang(await getLocale());
-  return { title: `${group.title[lang]} | Fanxona`, description: group.description[lang] };
+  return { title: `${group.title[lang]}`, description: group.description[lang] };
 }
 
 export default async function ReferenceGroupPage({ params }: Props) {

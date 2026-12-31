@@ -92,7 +92,7 @@ export const POST = handler(
     const lastMsg = messages[messages.length - 1].content.trim();
 
     const systemPrompt = [
-      mode === "lab" ? "Siz Fanxona platformasining tabiiy fanlar ustozisiz." : "Siz Fanxona platformasining kimyo ustozisiz.",
+      mode === "lab" ? "Siz 3lab platformasining tabiiy fanlar ustozisiz." : "Siz 3lab platformasining kimyo ustozisiz.",
       `${{ uz: "O‘zbek tilida (lotin yozuvida)", ru: "Rus tilida", en: "Ingliz tilida" }[lang]} aniq, xavfsiz va tushunarli javob bering. Ishonchingiz komil bo‘lmasa, buni ayting.`,
       "Xavfli, portlovchi yoki taqiqlangan moddalarni tayyorlash bo‘yicha hech qachon ko‘rsatma bermang.",
       MODE_INSTRUCTIONS[mode],

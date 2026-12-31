@@ -11,7 +11,7 @@ export function MobileBottomNav() {
 
   const mobileTabs = [
     { href: "/", label: t("home"), icon: HomeIcon },
-    { href: "/labs", label: t("lab"), icon: FlaskConicalIcon },
+    { href: "/virtual-lab", label: t("lab"), icon: FlaskConicalIcon },
     { href: "/ai-tutor", label: t("ai"), icon: BotIcon },
     { href: "/quizzes", label: t("quizzes"), icon: CheckSquareIcon },
     { href: "/dashboard", label: t("dashboard"), icon: LayoutDashboardIcon },

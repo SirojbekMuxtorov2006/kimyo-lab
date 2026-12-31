@@ -100,7 +100,7 @@ export async function PublicFooter() {
               <LogoMark className="size-10" />
               <span className="flex flex-col leading-none">
                 <span className="text-[19px] font-black tracking-tight text-white">
-                  Fan<span className="text-lime-300">xona</span>
+                  3<span className="text-lime-300">lab</span>
                 </span>
                 <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-400">
                   {t("subtitle")}

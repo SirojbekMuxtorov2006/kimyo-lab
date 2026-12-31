@@ -96,7 +96,7 @@ describe("assignments", () => {
     const student = await signIn("s@example.com", "student");
     await postClasses(post({ action: "join_class", joinCode: cls.joinCode }));
     const before = (await (await getClasses(new Request("http://localhost/api/classes"))).json()).data;
-    expect(before.assignments[0]).toMatchObject({ done: null, href: "/labs/physics?exp=pendulum" });
+    expect(before.assignments[0]).toMatchObject({ done: null, href: "/virtual-lab/physics?exp=pendulum" });
     getDb()
       .prepare("INSERT INTO lab_results VALUES ('r1', ?, 'Fizika: Mayatnik', 'exam', 100, 1, 3, 3, 0, ?)")
       .run(student.id, new Date().toISOString());

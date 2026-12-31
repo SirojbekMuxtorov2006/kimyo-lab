@@ -33,7 +33,6 @@ import remarkGfm from "remark-gfm";
 import type { AiTutorMode } from "@/app/api/ai-tutor/route";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
@@ -51,10 +50,12 @@ const AI_MODES: {
   label: string;
   desc: string;
   icon: typeof BotIcon;
+  color: string;
   prompt: string;
 }[] = [
   {
     id: "tutor",
+    color: "from-sky-500 to-blue-600",
     label: "AI O‘qituvchi",
     desc: "7–11-sinf mavzularini sodda tilda tushuntirish",
     icon: BotIcon,
@@ -62,6 +63,7 @@ const AI_MODES: {
   },
   {
     id: "solver",
+    color: "from-violet-500 to-fuchsia-500",
     label: "Masala Yechuvchi",
     desc: "Berilgan → Formula → 9 bosqichli yechim",
     icon: CalculatorIcon,
@@ -69,6 +71,7 @@ const AI_MODES: {
   },
   {
     id: "notebook",
+    color: "from-amber-500 to-orange-500",
     label: "Daftar Tekshiruvchi",
     desc: "Qo‘lyozma daftar rasmini yuklab xatolarni topish",
     icon: CameraIcon,
@@ -76,6 +79,7 @@ const AI_MODES: {
   },
   {
     id: "dtm",
+    color: "from-emerald-500 to-teal-600",
     label: "DTM / BMB Mentor",
     desc: "Milliy sertifikat va abituriyent masalalari",
     icon: GraduationCapIcon,
@@ -83,6 +87,7 @@ const AI_MODES: {
   },
   {
     id: "test_gen",
+    color: "from-rose-500 to-pink-600",
     label: "AI Test Generator",
     desc: "Sinf va mavzu bo‘yicha A/B/C/D test tuzish",
     icon: FileQuestionIcon,
@@ -90,6 +95,7 @@ const AI_MODES: {
   },
   {
     id: "socratic",
+    color: "from-indigo-500 to-violet-600",
     label: "Sokratik Ustoz",
     desc: "Tayyor javob emas, yo‘naltiruvchi savol bilan o‘rgatish",
     icon: BrainCircuitIcon,
@@ -97,6 +103,7 @@ const AI_MODES: {
   },
   {
     id: "voice",
+    color: "from-cyan-500 to-sky-600",
     label: "Ovozli Ustoz",
     desc: "Ovozli savol-javob va og‘zaki imtihon",
     icon: Volume2Icon,
@@ -104,6 +111,7 @@ const AI_MODES: {
   },
   {
     id: "olympiad",
+    color: "from-yellow-500 to-amber-600",
     label: "Olimpiada Ustozi",
     desc: "Respublika va xalqaro olimpiada masalalari",
     icon: TrophyIcon,
@@ -111,6 +119,7 @@ const AI_MODES: {
   },
   {
     id: "book",
+    color: "from-teal-500 to-cyan-600",
     label: "Kitob Yordamchisi",
     desc: "Darslik mavzularini qisqa konspekt qilish",
     icon: BookOpenIcon,
@@ -118,6 +127,7 @@ const AI_MODES: {
   },
   {
     id: "planner",
+    color: "from-fuchsia-500 to-rose-500",
     label: "Shaxsiy O‘quv Reja",
     desc: "Diagnostika va 7 kunlik individual reja",
     icon: SparklesIcon,
@@ -131,7 +141,7 @@ const INITIAL_MESSAGES: Message[] = [
     role: "assistant",
     mode: "tutor",
     content:
-      "Assalomu alaykum! Men **Fanxona** — O‘zbekiston kimyo ta’lim ekotizimining 10 ta maxsus rejimda ishlovchi sun’iy intellekt ustoziman.\n\n- **Masala Yechuvchi:** 9 bosqichli standart yechim (*Berilgan → Topish kerak → Formula → Hisoblash → Tekshirish*)\n- **Daftar Tekshiruvchi:** Daftaringizdagi masala rasmini yuklang — xato joylarini topib, to‘g‘ri yechimni ko‘rsataman\n- **Ovozli Ustoz:** Mikrofon orqali ovozli savol bering yoki javobni ovozli tinglang!",
+      "Assalomu alaykum! Men **3lab** — O‘zbekiston kimyo ta’lim ekotizimining 10 ta maxsus rejimda ishlovchi sun’iy intellekt ustoziman.\n\n- **Masala Yechuvchi:** 9 bosqichli standart yechim (*Berilgan → Topish kerak → Formula → Hisoblash → Tekshirish*)\n- **Daftar Tekshiruvchi:** Daftaringizdagi masala rasmini yuklang — xato joylarini topib, to‘g‘ri yechimni ko‘rsataman\n- **Ovozli Ustoz:** Mikrofon orqali ovozli savol bering yoki javobni ovozli tinglang!",
   },
 ];
 
@@ -158,7 +168,8 @@ export function InteractiveAiTutor() {
   }, []);
 
   React.useEffect(() => {
-    scrollToBottom(true);
+    // Keep the greeting at the top until the conversation starts
+    if (messages.length > 1 || loading) scrollToBottom(true);
   }, [messages, loading, scrollToBottom]);
 
   const handleScroll = React.useCallback(() => {
@@ -354,21 +365,14 @@ export function InteractiveAiTutor() {
 
   return (
     <div className="mx-auto max-w-7xl">
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[340px_minmax(0,1fr)] lg:items-start">
-        {/* Modes Sidebar (Desktop) & Horizontal Strip (Mobile) */}
-        <aside className="rounded-2xl border border-border/80 bg-card p-4.5 shadow-card lg:sticky lg:top-24">
-          <div className="mb-3.5 flex items-center justify-between px-1">
-            <span className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary">
-              <SparklesIcon className="size-4" aria-hidden="true" />
-              10 ta AI Rejim
-            </span>
-            <Badge variant="accent" className="text-xs">
-              {activeModeObj.label}
-            </Badge>
-          </div>
-
-          {/* Mobile horizontal pills */}
-          <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-none lg:hidden">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[320px_minmax(0,1fr)] lg:items-start">
+        {/* Mode picker: a strip on phones, a two-column tile grid on desktop */}
+        <aside className="min-w-0 rounded-3xl border border-border/80 bg-card p-3 shadow-card lg:sticky lg:top-24">
+          <p className="mb-3 flex items-center gap-1.5 px-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">
+            <SparklesIcon className="size-4 text-primary" aria-hidden="true" />
+            10 ta AI rejim
+          </p>
+          <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-none lg:grid lg:grid-cols-2 lg:overflow-visible lg:pb-0">
             {AI_MODES.map((m) => {
               const Icon = m.icon;
               const active = mode === m.id;
@@ -377,55 +381,19 @@ export function InteractiveAiTutor() {
                   key={m.id}
                   type="button"
                   onClick={() => setMode(m.id)}
+                  aria-pressed={active}
+                  title={m.desc}
                   className={cn(
-                    "inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition-all",
+                    "group flex shrink-0 items-center gap-2 rounded-2xl border p-2 pr-3 text-left transition-all lg:shrink lg:flex-col lg:items-start lg:p-3",
                     active
-                      ? "border-primary/40 bg-primary/10 text-primary shadow-xs"
-                      : "border-border/70 bg-muted/40 text-muted-foreground hover:bg-muted hover:text-foreground"
+                      ? cn("border-transparent bg-gradient-to-br text-white shadow-lg", m.color)
+                      : "border-border/70 bg-muted/30 text-foreground hover:-translate-y-0.5 hover:border-border hover:bg-muted/70"
                   )}
                 >
-                  <Icon className="size-3.5 shrink-0" aria-hidden="true" />
-                  <span>{m.label}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Desktop vertical mode list */}
-          <div className="hidden max-h-[600px] space-y-1.5 overflow-y-auto pr-1 lg:block">
-            {AI_MODES.map((m) => {
-              const Icon = m.icon;
-              const active = mode === m.id;
-              return (
-                <button
-                  key={m.id}
-                  type="button"
-                  onClick={() => setMode(m.id)}
-                  className={cn(
-                    "group flex w-full items-start gap-3 rounded-2xl border p-3 text-left transition-all",
-                    active
-                      ? "border-primary/30 bg-primary/10 text-foreground shadow-[0_4px_14px_-6px_rgba(139,197,64,0.22)]"
-                      : "border-transparent bg-transparent text-muted-foreground hover:border-border/60 hover:bg-muted/50 hover:text-foreground"
-                  )}
-                >
-                  <span
-                    className={cn(
-                      "mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl border transition-colors",
-                      active
-                        ? "border-primary/30 bg-primary text-white"
-                        : "border-border/70 bg-muted/60 text-muted-foreground group-hover:text-foreground"
-                    )}
-                  >
-                    <Icon className="size-4" aria-hidden="true" />
+                  <span className={cn("flex size-9 shrink-0 items-center justify-center rounded-xl text-white", active ? "bg-white/25" : cn("bg-gradient-to-br", m.color))}>
+                    <Icon className="size-4.5" aria-hidden="true" />
                   </span>
-                  <span className="min-w-0 flex-1">
-                    <span className={cn("block truncate text-[13.5px] font-semibold", active ? "text-primary" : "text-foreground")}>
-                      {m.label}
-                    </span>
-                    <span className="mt-0.5 line-clamp-1 block text-xs text-muted-foreground">
-                      {m.desc}
-                    </span>
-                  </span>
+                  <span className="whitespace-nowrap text-xs font-bold leading-tight lg:whitespace-normal">{m.label}</span>
                 </button>
               );
             })}
@@ -433,11 +401,12 @@ export function InteractiveAiTutor() {
         </aside>
 
         {/* Main Chat Canvas */}
-        <div className="relative flex h-[calc(100dvh-16rem)] min-h-[520px] max-h-[760px] flex-col overflow-hidden rounded-2xl border border-border/80 bg-card shadow-xl">
+        <div className="relative flex h-[calc(100dvh-13rem)] min-h-[560px] max-h-[820px] min-w-0 flex-col overflow-hidden rounded-3xl border border-border/80 bg-card shadow-xl">
+          <div className={cn("h-1.5 shrink-0 bg-gradient-to-r", activeModeObj.color)} aria-hidden="true" />
           {/* Top Header */}
           <div className="flex items-center justify-between gap-3 border-b border-border/70 bg-muted/30 px-4 py-3 sm:px-5">
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[linear-gradient(135deg,#8bc540_0%,#9ccf58_55%,#b0d97a_100%)] text-white shadow-sm">
+              <div className={cn("flex size-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br text-white shadow-md", activeModeObj.color)}>
                 <activeModeObj.icon className="size-5" aria-hidden="true" />
               </div>
               <div className="min-w-0">
@@ -500,8 +469,8 @@ export function InteractiveAiTutor() {
                   className={cn(
                     "flex size-8 shrink-0 items-center justify-center rounded-xl text-xs font-bold",
                     m.role === "user"
-                      ? "bg-[linear-gradient(135deg,#8bc540_0%,#9ccf58_100%)] text-white"
-                      : "border border-border bg-muted text-primary"
+                      ? "bg-gradient-to-br from-slate-600 to-slate-800 text-white"
+                      : cn("bg-gradient-to-br text-white", AI_MODES.find((x) => x.id === m.mode)?.color)
                   )}
                 >
                   {m.role === "user" ? <UserIcon className="size-4" /> : <AtomIcon className="size-4" />}
@@ -511,7 +480,7 @@ export function InteractiveAiTutor() {
                   className={cn(
                     "group relative rounded-2xl p-4 text-sm",
                     m.role === "user"
-                      ? "rounded-tr-sm bg-[linear-gradient(135deg,#8bc540_0%,#9ccf58_100%)] text-white shadow-sm"
+                      ? "rounded-tr-sm bg-gradient-to-br from-blue-600 to-violet-600 text-white shadow-md"
                       : "rounded-tl-sm border border-border/70 bg-muted/45 text-foreground shadow-xs"
                   )}
                 >
@@ -596,6 +565,30 @@ export function InteractiveAiTutor() {
                 </div>
               </div>
             ))}
+
+            {messages.length === 1 && !loading && (
+              <div className="grid gap-3 pt-1 sm:grid-cols-2 sm:pl-11">
+                {AI_MODES.slice(0, 4).map((m) => (
+                  <button
+                    key={m.id}
+                    type="button"
+                    onClick={() => {
+                      setMode(m.id);
+                      handleSend(m.prompt, m.id);
+                    }}
+                    className="group flex items-start gap-3 rounded-2xl border border-border/70 bg-card p-4 text-left shadow-xs transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+                  >
+                    <span className={cn("flex size-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-white transition-transform group-hover:-rotate-6", m.color)}>
+                      <m.icon className="size-5" aria-hidden="true" />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-sm font-bold text-foreground">{m.label}</span>
+                      <span className="mt-1 line-clamp-2 block text-xs leading-relaxed text-muted-foreground">{m.prompt}</span>
+                    </span>
+                  </button>
+                ))}
+              </div>
+            )}
 
             {loading && (
               <div className="mr-auto flex max-w-[85%] gap-3">

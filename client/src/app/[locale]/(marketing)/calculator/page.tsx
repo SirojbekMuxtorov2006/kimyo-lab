@@ -7,7 +7,7 @@ import { ToolsHub } from "@/components/tools/tools-hub";
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("SecondaryPages.calculator");
   return {
-    title: `${t("title")} | Fanxona`,
+    title: `${t("title")}`,
     description: t("description"),
   };
 }

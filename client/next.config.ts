@@ -33,6 +33,14 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ["lucide-react", "recharts", "date-fns"],
   },
+  // the old experiment pages now live inside the three virtual labs
+  async redirects() {
+    const subject = ":subject(physics|chemistry|biology)";
+    return [
+      { source: `/labs/${subject}`, destination: "/virtual-lab/:subject", permanent: false },
+      { source: `/:locale(uz|ru|en)/labs/${subject}`, destination: "/:locale/virtual-lab/:subject", permanent: false },
+    ];
+  },
   async headers() {
     return [
       {

@@ -138,7 +138,7 @@ export function HeroShowcase() {
             <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-950">
               <Image
                 src="/images/product/virtual-lab.jpg"
-                alt="Fanxona Virtual Kimyo Laboratoriyasi"
+                alt="3lab Virtual Kimyo Laboratoriyasi"
                 width={2880}
                 height={1720}
                 priority

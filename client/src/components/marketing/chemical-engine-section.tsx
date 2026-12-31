@@ -24,7 +24,7 @@ export function ChemicalEngineSection() {
                 {t("eyebrow")}
               </span>
               <h2 className="mt-4 text-3xl font-black leading-tight tracking-tight sm:text-4xl">
-                Fanxona{" "}
+                3lab{" "}
                 <span className="bg-gradient-to-r from-[#b0d97a] via-[#b0d97a] to-[#9ccf58] bg-clip-text text-transparent">
                   Chemical Engine
                 </span>

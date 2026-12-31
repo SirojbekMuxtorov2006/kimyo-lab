@@ -28,7 +28,7 @@ export const POST = handler(
 
     const inbox = process.env.CONTACT_INBOX;
     if (inbox) {
-      await sendMail(inbox, `Fanxona aloqa: ${data.name} (${data.role})`, `${data.message}\n\n— ${data.name} <${data.email}>`);
+      await sendMail(inbox, `3lab aloqa: ${data.name} (${data.role})`, `${data.message}\n\n— ${data.name} <${data.email}>`);
     }
     return ok({ id }, { status: 201 });
   },

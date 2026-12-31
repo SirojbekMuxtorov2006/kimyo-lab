@@ -1,14 +1,14 @@
 {
   "Metadata": {
-    "siteName": "Fanxona",
-    "title": "Fanxona — fizika, kimyo va biologiya virtual laboratoriyasi",
-    "titleTemplate": "%s · Fanxona",
+    "siteName": "3lab",
+    "title": "3lab — fizika, kimyo va biologiya virtual laboratoriyasi",
+    "titleTemplate": "%s · 3lab",
     "description": "Virtual laboratoriyalar, interaktiv molekulalar va AI repetitor yordamida kimyoni o‘zbek, rus va ingliz tillarida o‘rganing.",
     "keywords": "kimyo, virtual laboratoriya, AI repetitor, davriy jadval, molekulalar, kimyo ta’limi, O‘zbekiston, EdTech",
-    "ogAlt": "Fanxona — virtual kimyo laboratoriyasi"
+    "ogAlt": "3lab — virtual kimyo laboratoriyasi"
   },
   "Common": {
-    "brand": "Fanxona",
+    "brand": "3lab",
     "tagline": "Kimyoni ko‘r, tajriba qil va tushun!",
     "loading": "Yuklanmoqda...",
     "login": "Kirish",
@@ -148,9 +148,9 @@
       "already": "Siz allaqachon obuna bo‘lgansiz.",
       "failed": "Obunani amalga oshirib bo‘lmadi. Qayta urinib ko‘ring."
     },
-    "copyright": "© {year} Fanxona. Barcha huquqlar himoyalangan.",
+    "copyright": "© {year} 3lab. Barcha huquqlar himoyalangan.",
     "madeIn": "O‘zbekistonda, ta’lim uchun yaratilgan",
-    "legalNotice": "Fanxona — ta’lim platformasi. Virtual tajribalar real laboratoriya xavfsizligi qoidalarini almashtirmaydi."
+    "legalNotice": "3lab — ta’lim platformasi. Virtual tajribalar real laboratoriya xavfsizligi qoidalarini almashtirmaydi."
   },
   "Hero": {
     "eyebrow": "O‘zbekiston uchun virtual kimyo laboratoriyasi",
@@ -605,8 +605,8 @@
     "cta": "Boshqa savolingiz bormi?",
     "questions": {
       "what": {
-        "question": "Fanxona nima?",
-        "answer": "Fanxona — o‘quvchilar, o‘qituvchilar va maktablar uchun virtual kimyo laboratoriyasi va ta’lim platformasi. U nazariyani interaktiv tajribalar, molekulalar va AI yordamchi bilan birlashtiradi."
+        "question": "3lab nima?",
+        "answer": "3lab — o‘quvchilar, o‘qituvchilar va maktablar uchun virtual kimyo laboratoriyasi va ta’lim platformasi. U nazariyani interaktiv tajribalar, molekulalar va AI yordamchi bilan birlashtiradi."
       },
       "safe": {
         "question": "Virtual laboratoriya xavfsizmi?",
@@ -650,9 +650,9 @@
     "about": {
       "eyebrow": "Biz haqimizda",
       "title": "Kimyo ta’limini yanada tushunarli qilamiz",
-      "description": "Fanxona O‘zbekiston o‘quvchilari uchun zamonaviy, xavfsiz va qiziqarli kimyo muhitini yaratish maqsadida ishlab chiqilmoqda.",
+      "description": "3lab O‘zbekiston o‘quvchilari uchun zamonaviy, xavfsiz va qiziqarli kimyo muhitini yaratish maqsadida ishlab chiqilmoqda.",
       "metaTitle": "Biz haqimizda",
-      "metaDescription": "Fanxona missiyasi, qadriyatlari va O‘zbekiston kimyo ta’limi uchun yondashuvi bilan tanishing."
+      "metaDescription": "3lab missiyasi, qadriyatlari va O‘zbekiston kimyo ta’limi uchun yondashuvi bilan tanishing."
     },
     "features": {
       "eyebrow": "Imkoniyatlar",
@@ -666,7 +666,7 @@
       "title": "Xavfsiz muhitda haqiqiy tushuncha",
       "description": "Tajribalarni brauzerda o‘tkazing, har bir qadamni kuzating va natijani kimyoviy tenglama bilan bog‘lang.",
       "metaTitle": "Virtual kimyo laboratoriyasi",
-      "metaDescription": "Fanxona virtual laboratoriyasi: xavfsiz tajribalar, bosqichma-bosqich ssenariylar va ko‘rgazmali natijalar."
+      "metaDescription": "3lab virtual laboratoriyasi: xavfsiz tajribalar, bosqichma-bosqich ssenariylar va ko‘rgazmali natijalar."
     },
     "chemistry": {
       "eyebrow": "Kimyo o‘rganish",
@@ -722,63 +722,63 @@
       "title": "Shaffof va moslashuvchan tariflar",
       "description": "Bepul boshlang yoki maktabingiz uchun maxsus taklif oling.",
       "metaTitle": "Narxlar",
-      "metaDescription": "Fanxona tariflari: bepul boshlash, Premium va maktablar uchun maxsus takliflar."
+      "metaDescription": "3lab tariflari: bepul boshlash, Premium va maktablar uchun maxsus takliflar."
     },
     "contact": {
       "eyebrow": "Aloqa",
       "title": "Savolingiz bormi? Keling, gaplashamiz",
       "description": "Hamkorlik, maktab joriy etish yoki platforma haqidagi savollaringizga javob beramiz.",
       "metaTitle": "Aloqa",
-      "metaDescription": "Fanxona jamoasi bilan bog‘laning: hamkorlik, maktab joriy etish va qo‘llab-quvvatlash."
+      "metaDescription": "3lab jamoasi bilan bog‘laning: hamkorlik, maktab joriy etish va qo‘llab-quvvatlash."
     },
     "faq": {
       "eyebrow": "Savol-javob",
       "title": "Barcha savollaringizga javob",
       "description": "Platforma, xavfsizlik, tariflar va joriy etish haqida bilishingiz kerak bo‘lgan asosiy ma’lumotlar.",
       "metaTitle": "Savol-javob",
-      "metaDescription": "Fanxona haqida ko‘p beriladigan savollar va javoblar."
+      "metaDescription": "3lab haqida ko‘p beriladigan savollar va javoblar."
     },
     "login": {
       "eyebrow": "Xush kelibsiz",
       "title": "Hisobingizga kiring",
       "description": "O‘quv jarayonini davom ettirish uchun hisobingizga kiring.",
       "metaTitle": "Kirish",
-      "metaDescription": "Fanxona hisobingizga kirish."
+      "metaDescription": "3lab hisobingizga kirish."
     },
     "register": {
       "eyebrow": "Bepul boshlang",
       "title": "Hisob yarating",
       "description": "Bir necha daqiqada ro‘yxatdan o‘tib, virtual laboratoriyani sinab ko‘ring.",
       "metaTitle": "Ro‘yxatdan o‘tish",
-      "metaDescription": "Fanxona da bepul hisob yarating."
+      "metaDescription": "3lab da bepul hisob yarating."
     },
     "forgotPassword": {
       "eyebrow": "Parolni tiklash",
       "title": "Parolni unutdingizmi?",
       "description": "Elektron pochta manzilingizni kiriting — tiklash havolasini yuboramiz.",
       "metaTitle": "Parolni tiklash",
-      "metaDescription": "Fanxona hisobingiz parolini tiklang."
+      "metaDescription": "3lab hisobingiz parolini tiklang."
     },
     "resetPassword": {
       "eyebrow": "Yangi parol",
       "title": "Yangi parol o‘rnating",
       "description": "Hisobingiz uchun xavfsiz yangi parol tanlang.",
       "metaTitle": "Yangi parol",
-      "metaDescription": "Fanxona hisobi uchun yangi parol o‘rnating."
+      "metaDescription": "3lab hisobi uchun yangi parol o‘rnating."
     },
     "verifyEmail": {
       "eyebrow": "Tasdiqlash",
       "title": "Elektron pochtangizni tasdiqlang",
       "description": "Hisobingizni faollashtirish uchun pochtangizga yuborilgan havolani oching.",
       "metaTitle": "Pochta manzilini tasdiqlash",
-      "metaDescription": "Fanxona hisobingiz uchun elektron pochta manzilini tasdiqlang."
+      "metaDescription": "3lab hisobingiz uchun elektron pochta manzilini tasdiqlang."
     },
     "privacy": {
       "eyebrow": "Maxfiylik",
       "title": "Maxfiylik siyosati",
-      "description": "Fanxona qanday ma'lumotlarni qayta ishlashini va ularni qanday himoya qilinishini tushuntiradi.",
+      "description": "3lab qanday ma'lumotlarni qayta ishlashini va ularni qanday himoya qilinishini tushuntiradi.",
       "metaTitle": "Maxfiylik siyosati",
-      "metaDescription": "Fanxona maxfiylik siyosati — ma'lumotlarni to'plash va himoya qilish tamoyillari.",
+      "metaDescription": "3lab maxfiylik siyosati — ma'lumotlarni to'plash va himoya qilish tamoyillari.",
       "updated": "Oxirgi yangilanish: 2026-yil, 1-yanvar. Hujjat demo maqsadida tayyorlangan.",
       "intro": "Bu maxfiylik siyosati demo rejimida taqdim etilgan va platformaning ishga tushirilishidan oldingi bosqichni tasvirlaydi. Ishga tushirishdan oldin haqiqiy ma'lumot siyosati batafsil ko'rib chiqiladi.",
       "sections": {
@@ -810,7 +810,7 @@
       "title": "Foydalanish shartlari",
       "description": "Platformadan foydalanish qoidalarining asosiy bayoni — ishga tushirishdan oldingi demo versiya.",
       "metaTitle": "Foydalanish shartlari",
-      "metaDescription": "Fanxona foydalanish shartlari — platformadan foydalanish qoidalari.",
+      "metaDescription": "3lab foydalanish shartlari — platformadan foydalanish qoidalari.",
       "updated": "Oxirgi yangilanish: 2026-yil, 1-yanvar. Hujjat demo maqsadida tayyorlangan.",
       "intro": "Ushbu shartlar demo rejimida taqdim etiladi va ishga tushirilishidan keyin yakuniy yuridik ko'rib chiqishdan o'tadi.",
       "sections": {
@@ -828,7 +828,7 @@
         },
         "ip": {
           "title": "Intellektual mulk",
-          "body": "Saytdagi dizayn, kod va materiallar Fanxonaga tegishli. Shaxsiy ta'lim maqsadida foydalanish ruxsat etilgan; tijorat maqsadida ko'chirish taqiqlangan."
+          "body": "Saytdagi dizayn, kod va materiallar 3labga tegishli. Shaxsiy ta'lim maqsadida foydalanish ruxsat etilgan; tijorat maqsadida ko'chirish taqiqlangan."
         },
         "disclaimer": {
           "title": "Javobgarlik cheklovi",
@@ -845,7 +845,7 @@
   "About": {
     "missionEyebrow": "Missiyamiz",
     "missionTitle": "Har bir o‘quvchi kimyoni tushunishi mumkin",
-    "missionText": "Ko‘pchilik uchun kimyo murakkab formulalar va qo‘rqinchli belgilardan iborat ko‘rinadi. Biz esa uni ko‘rish, sinab ko‘rish va tushunish mumkin bo‘lgan fanga aylantirishni xohlaymiz. Fanxona shu g‘oya asosida yaratilmoqda.",
+    "missionText": "Ko‘pchilik uchun kimyo murakkab formulalar va qo‘rqinchli belgilardan iborat ko‘rinadi. Biz esa uni ko‘rish, sinab ko‘rish va tushunish mumkin bo‘lgan fanga aylantirishni xohlaymiz. 3lab shu g‘oya asosida yaratilmoqda.",
     "values": {
       "clarity": {
         "title": "Aniqlik",
@@ -1024,7 +1024,7 @@
     "syllabus": "Kurs dasturi",
     "enroll": "Kursga yozilish",
     "demoNotice": "Kursga yozilish demo rejimida mavjud emas. Hisob yaratish orqali platformani sinab ko‘ring.",
-    "metaDescription": "{title} — Fanxona kimyo kursi. {description}"
+    "metaDescription": "{title} — 3lab kimyo kursi. {description}"
   },
   "Account": {
     "title": "Shaxsiy kabinet",
@@ -1108,7 +1108,7 @@
     "searchLabel": "Qidiruv",
     "login": "Kirish",
     "register": "Ro‘yxatdan o‘tish",
-    "searchDialogTitle": "Fanxona bo‘ylab tezkor qidiruv",
+    "searchDialogTitle": "3lab bo‘ylab tezkor qidiruv",
     "searchPlaceholder": "Qidiruv... (masalan: H₂O, reaksiya, test, kalkulyator...)",
     "openAction": "Ochish →",
     "quickLinks": {
@@ -1158,7 +1158,7 @@
       "privacy": "Maxfiylik siyosati",
       "terms": "Foydalanish shartlari"
     },
-    "copyright": "© {year} Fanxona. Barcha huquqlar himoyalangan.",
+    "copyright": "© {year} 3lab. Barcha huquqlar himoyalangan.",
     "madeFor": "O‘zbekiston kimyo ta’limi uchun ishlab chiqilgan"
   },
   "MobileNav": {
@@ -1173,7 +1173,7 @@
     "titleLine1": "Fanni tajribada o‘rgan —",
     "titleHighlight": "kelajagingni",
     "titleLine2End": "qur!",
-    "description": "Fanxona — fizika, kimyo va biologiyani laboratoriyada o‘zingiz tajriba qilib o‘rganing. Xavfsiz, tushunarli va oson.",
+    "description": "3lab — fizika, kimyo va biologiyani laboratoriyada o‘zingiz tajriba qilib o‘rganing. Xavfsiz, tushunarli va oson.",
     "startCta": "Boshlash",
     "videoCta": "Imkoniyatlar",
     "pilotBadge": "Pilot bosqichda",
@@ -1184,7 +1184,7 @@
     "motto1": "Kimyo –",
     "motto2": "bu kelajak",
     "motto3": "kaliti!",
-    "flaskAria": "Fanxona kolba",
+    "flaskAria": "3lab kolba",
     "quick": {
       "labTitle": "Virtual Laboratoriya",
       "labDesc": "Real tajribalar va 118 element",
@@ -1199,7 +1199,7 @@
       "libTitle": "Kutubxona",
       "libDesc": "Darsliklar va materiallar"
     },
-    "modalTitle": "Fanxona — Platforma Imkoniyatlari",
+    "modalTitle": "3lab — Platforma Imkoniyatlari",
     "modalEyebrow": "Interaktiv Ekotizim",
     "modalHeading": "Barcha kimyo vositalari bitta platformada",
     "modalItem1": "Virtual Kimyo Laboratoriyasi — 118 ta element, xavfsiz probirka va masalalar",
@@ -1291,7 +1291,7 @@
       "eyebrow": "Xavfsiz Muhit",
       "titleStart": "Xavfsiz muhitda",
       "titleHighlight": "kimyoni tushuning.",
-      "description": "Ko‘plab maktablarda reaktivlar yetishmasligi yoki xavfsizlik sababli amaliy darslar faqat doskada o‘tiladi. Fanxona har bir o‘quvchiga shaxsiy xavfsiz laboratoriya beradi.",
+      "description": "Ko‘plab maktablarda reaktivlar yetishmasligi yoki xavfsizlik sababli amaliy darslar faqat doskada o‘tiladi. 3lab har bir o‘quvchiga shaxsiy xavfsiz laboratoriya beradi.",
       "cta": "Laboratoriyani sinash →",
       "p1Title": "100% Xavfsiz tajribalar",
       "p1Desc": "Kuchli kislotalar, ishqorlar va qizdirish jarayonlari kuyish, portlash va zaharli gaz xavfisiz bajariladi.",
@@ -1350,7 +1350,7 @@
       "e4Desc": "Havorang cho‘kma olish va uni qizdirib qora mis(II) oksidiga aylantirish."
     },
     "engine": {
-      "eyebrow": "Fanxona Core",
+      "eyebrow": "3lab Core",
       "description": "Kuzatuvni reaksiyaning kimyoviy mazmuni bilan bog‘laydi. O‘quvchi shunchaki animatsiya emas, balki har bir atom va ionning mantiqini tushunadi.",
       "codeComment": "// Real vaqtdagi reaksiya oqimi",
       "codeOutput": "→ Cu(OH)₂↓ (havorang) → CuO↓ (qora) + H₂O",
@@ -1496,14 +1496,14 @@
   },
   "SecondaryPages": {
     "tools": {
-      "metaTitle": "Kimyogar Asboblari — Molar massa, Balanslagich, Eruvchanlik | Fanxona",
+      "metaTitle": "Kimyogar Asboblari — Molar massa, Balanslagich, Eruvchanlik",
       "metaDesc": "Molar massa hisoblagich, kimyoviy tenglama muvozanatlagich, eruvchanlik jadvali va eritmalar kalkulyatori.",
       "eyebrow": "Interaktiv Asboblar to‘plami",
       "title": "Kimyogarning Raqamli Ish Stoli",
       "description": "Kimyoviy tenglamalarni bir zumda muvozanatlang, molar massani hisoblang, eruvchanlik jadvalini o‘rganing."
     },
     "quizzes": {
-      "metaTitle": "Kimyo testlari — mavzular bo‘yicha viktorinalar | Fanxona",
+      "metaTitle": "Kimyo testlari — mavzular bo‘yicha viktorinalar",
       "eyebrow": "Testlar",
       "title": "Bilimingizni sinab ko‘ring",
       "description": "{topics} ta mavzu, {questions} ta savol. Har bir javobdan keyin ilmiy izoh va xatolar tahlili beriladi."
@@ -1540,7 +1540,7 @@
     },
     "admin": {
       "eyebrow": "Administrator Paneli",
-      "title": "Fanxona Tizim Boshqaruvi",
+      "title": "3lab Tizim Boshqaruvi",
       "description": "Foydalanuvchilar, maktablar, to‘lovlar, statistika va xavfsizlik loglarini RBAC nazorati ostida boshqaring."
     },
     "accountExtra": {

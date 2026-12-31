@@ -17,7 +17,7 @@ import { PanelShell } from "@/components/account/panel-shell";
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("SecondaryPages.admin");
   return {
-    title: `${t("title")} | Fanxona`,
+    title: `${t("title")}`,
     description: t("description"),
   };
 }

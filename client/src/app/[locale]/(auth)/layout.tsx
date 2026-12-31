@@ -28,11 +28,11 @@ export default function AuthLayout({
         <Link
           href="/"
           className="inline-flex items-center gap-2.5 rounded-xl transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-lime-400"
-          aria-label={`${tCommon("home")} — Fanxona`}
+          aria-label={`${tCommon("home")} — 3lab`}
         >
           <LogoMark />
           <span className="text-[18px] font-black tracking-tight text-white">
-            Fan<span className="text-lime-300">xona</span>
+            3<span className="text-lime-300">lab</span>
           </span>
         </Link>
         <div className="flex items-center gap-2 text-white">

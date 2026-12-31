@@ -12,9 +12,9 @@ const TEXT = {
 export async function LabsTeaser() {
   const t = TEXT[asLang(await getLocale())];
   const cards = [
-    { href: "/labs/physics", icon: AtomIcon, name: t.physics, list: t.p, gradient: "from-sky-500 to-blue-700" },
-    { href: "/labs/chemistry", icon: FlaskConicalIcon, name: t.chemistry, list: t.c, gradient: "from-blue-600 to-green-800" },
-    { href: "/labs/biology", icon: DnaIcon, name: t.biology, list: t.b, gradient: "from-sky-500 to-sky-800" },
+    { href: "/virtual-lab/physics", icon: AtomIcon, name: t.physics, list: t.p, gradient: "from-sky-500 to-blue-700" },
+    { href: "/virtual-lab/chemistry", icon: FlaskConicalIcon, name: t.chemistry, list: t.c, gradient: "from-blue-600 to-green-800" },
+    { href: "/virtual-lab/biology", icon: DnaIcon, name: t.biology, list: t.b, gradient: "from-sky-500 to-sky-800" },
   ];
   return (
     <section className="container-page py-8">

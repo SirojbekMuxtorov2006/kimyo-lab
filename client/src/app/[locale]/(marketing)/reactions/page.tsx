@@ -7,7 +7,7 @@ import { ReactionCatalog } from "@/components/tools/reaction-catalog";
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("SecondaryPages.reactions");
   return {
-    title: `${t("title")} | Fanxona`,
+    title: `${t("title")}`,
     description: t("description"),
   };
 }

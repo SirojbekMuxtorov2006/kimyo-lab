@@ -1,5 +1,7 @@
 "use client";
 
+import { ExperimentMenu } from "@/components/science/experiment-menu";
+import { SubjectSwitcher } from "@/components/science/subject-switcher";
 import { LogoMark } from "@/components/shared/logo";
 import * as React from "react";
 import {
@@ -697,12 +699,13 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
     <div ref={rootRef} className="flex min-h-dvh flex-col bg-card text-foreground lg:h-dvh lg:overflow-hidden">
       {/* Header */}
       <header className="flex h-16 shrink-0 items-center gap-3 border-b border-border bg-card/95 px-4">
-        <Link href="/" className="group flex shrink-0 items-center gap-2" aria-label="Fanxona — bosh sahifa">
+        <Link href="/" className="group flex shrink-0 items-center gap-2" aria-label="3lab — bosh sahifa">
           <LogoMark />
           <span className="whitespace-nowrap text-[16px] font-black tracking-tight text-foreground">
-            Fan<span className="text-primary">xona</span>
+            3<span className="text-primary">lab</span>
           </span>
         </Link>
+        <SubjectSwitcher current="chemistry" />
         <nav aria-label="Laboratoriya bo‘limlari" className="mx-auto flex min-w-0 items-center gap-1 overflow-x-auto text-[13px] font-semibold">
           <button
             type="button"
@@ -743,6 +746,7 @@ export function VirtualLab({ initialScenario }: { initialScenario?: string }) {
           </button>
         </nav>
         <div className="flex shrink-0 items-center gap-2">
+          <ExperimentMenu subject="chemistry" />
           <button type="button" onClick={() => setDialog("guide")} aria-label="Yordam va qo‘llanma" className="flex size-8 items-center justify-center rounded-full bg-gradient-to-r from-[#8bc540] to-[#8bc540] text-white shadow-sm">
             <HelpCircle className="size-4.5" aria-hidden="true" />
           </button>

@@ -11,7 +11,7 @@ const TEXT = {
 
 export async function generateMetadata(): Promise<Metadata> {
   const x = TEXT[asLang(await getLocale())];
-  return { title: `${x.title} | Fanxona`, description: x.description };
+  return { title: `${x.title}`, description: x.description };
 }
 
 export default function ConstructorPage() {

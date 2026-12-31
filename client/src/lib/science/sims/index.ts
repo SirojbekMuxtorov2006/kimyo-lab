@@ -59,5 +59,5 @@ export const LAB_CARDS: LabCard[] = (Object.keys(SIMS) as Subject[]).flatMap((su
   ...CLASSIC[subject].map((c) => ({ ...c, subject })),
   ...SIMS[subject].map(({ id, topic, grade, title, law, formula }) => ({ id, subject, topic, grade, title, law, formula })),
 ]);
-export const labHref = (c: Pick<LabCard, "subject" | "id">) => `/labs/${c.subject}?exp=${c.id}`;
+export const labHref = (c: Pick<LabCard, "subject" | "id">) => `/virtual-lab/${c.subject}?exp=${c.id}`;
 export const labScenario = (c: Pick<LabCard, "subject" | "title">) => `${SUBJECT_KEY[c.subject]}: ${c.title.uz}`;

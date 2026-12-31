@@ -1,11 +1,10 @@
-import { ArrowRightIcon, AtomIcon, DnaIcon, FlaskConicalIcon, LayersIcon, PlayIcon, SparklesIcon } from "lucide-react";
-import { IconBadge } from "@/components/shared/icon-badge";
+import { ArrowRightIcon, AtomIcon, FlaskConicalIcon, LayersIcon, PlayIcon, SparklesIcon } from "lucide-react";
+import { SubjectIcon } from "@/components/shared/subject-icon";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { asLang } from "@/lib/science/i18n";
 import { LAB_CARDS, labHref } from "@/lib/science/sims";
 import { SubjectCards } from "@/components/science/subject-cards";
-import { HeroDemo } from "./hero-demo";
 
 const TEXT = {
   uz: { pick: "Fanni tanlang va boshlang", pickSub: "Uch fan, bitta zamonaviy laboratoriya. Har bir tajriba qadam-baqadam tushuntiriladi.", physics: "Fizika", chemistry: "Kimyo", biology: "Biologiya", count: "70 ta tajriba", open: "Barchasini ochish", how: "Qanday ishlaydi?", start: "Hozir boshlash", exp: "tajriba", el: "element", sub: "fan", tools: "Yana nimalar bor" },
@@ -40,8 +39,8 @@ export async function KimyoLabHero({ isPilot }: { isPilot: boolean }) {
         <div className="pointer-events-none absolute -right-16 top-24 -z-10 size-80 rounded-full bg-sky-400/15 blur-3xl" aria-hidden="true" />
         <div className="pointer-events-none absolute bottom-0 left-1/3 -z-10 size-72 rounded-full bg-violet-400/15 blur-3xl" aria-hidden="true" />
 
-        <div className="container-page grid items-center gap-12 lg:grid-cols-[1.04fr_0.96fr] lg:gap-10 xl:gap-14">
-          <div className="min-w-0">
+        <div className="container-page flex flex-col items-center">
+          <div className="flex min-w-0 max-w-4xl flex-col items-center text-center">
             {isPilot ? (
               <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-lime-500/25 bg-card/80 px-4 py-2 text-xs font-bold text-foreground shadow-[0_10px_24px_-16px_rgba(15,23,42,0.35)] backdrop-blur">
                 <span className="relative flex size-2">
@@ -61,7 +60,18 @@ export async function KimyoLabHero({ isPilot }: { isPilot: boolean }) {
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">{t("description")}</p>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <ul className="mt-8 grid w-full max-w-md grid-cols-3 gap-4 sm:gap-8">
+              {(["physics", "chemistry", "biology"] as const).map((id) => (
+                <li key={id}>
+                  <Link href={`/virtual-lab/${id}`} className="group flex flex-col items-center gap-2 text-center">
+                    <SubjectIcon subject={id} className="size-20 drop-shadow-[0_12px_14px_rgba(15,23,42,0.22)] transition-transform duration-300 group-hover:-translate-y-1 sm:size-28" />
+                    <span className="text-sm font-black text-foreground sm:text-base">{x[id]}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-8 flex flex-col gap-3 self-stretch sm:flex-row sm:justify-center sm:self-auto">
               <Link
                 href="/labs"
                 className="btn-brand group inline-flex items-center justify-center gap-2.5 rounded-full px-8 py-4 text-base font-black text-white"
@@ -81,7 +91,7 @@ export async function KimyoLabHero({ isPilot }: { isPilot: boolean }) {
               </Link>
             </div>
 
-            <dl className="mt-10 grid max-w-xl grid-cols-3 gap-3">
+            <dl className="mt-10 grid w-full max-w-xl grid-cols-3 gap-3 text-left">
               {stats.map(([value, label], index) => {
                 const meta = STAT_STYLES[index];
                 const StatIcon = meta.icon;
@@ -90,7 +100,7 @@ export async function KimyoLabHero({ isPilot }: { isPilot: boolean }) {
                     key={label}
                     className={`${meta.tone} group rounded-2xl border border-border/80 bg-card/75 p-3 shadow-[0_12px_28px_-20px_rgba(15,23,42,0.35)] backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-[color-mix(in_srgb,var(--tone)_45%,var(--border))] sm:p-4`}
                   >
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center">
                       <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-[var(--tone-soft)] text-[var(--tone)] transition-transform duration-300 group-hover:scale-110 sm:size-9">
                         <StatIcon className="size-4" aria-hidden="true" />
                       </span>
@@ -103,22 +113,6 @@ export async function KimyoLabHero({ isPilot }: { isPilot: boolean }) {
             </dl>
           </div>
 
-          <div className="relative mx-auto w-full min-w-0 max-w-[34rem] lg:max-w-none">
-            <div className="pointer-events-none absolute -inset-6 -z-10 rounded-[3rem] bg-[conic-gradient(from_140deg_at_50%_50%,rgba(132,204,22,0.28),rgba(59,130,246,0.24),rgba(139,92,246,0.24),rgba(132,204,22,0.28))] blur-2xl" aria-hidden="true" />
-            <span className="art-float absolute -left-5 -top-6 z-10 hidden items-center gap-2.5 rounded-2xl border border-border bg-card/95 py-2 pl-2 pr-4 text-sm font-black text-foreground shadow-[0_18px_34px_-20px_rgba(15,23,42,0.45)] backdrop-blur sm:flex" aria-hidden="true">
-              <IconBadge icon={AtomIcon} tone="blue" className="!size-8" />
-              <span className="font-mono text-[13px]">T = 2π√(L/g)</span>
-            </span>
-            <span className="art-float absolute -right-4 top-[38%] z-10 hidden items-center gap-2.5 rounded-2xl border border-border bg-card/95 py-2 pl-2 pr-4 text-sm font-black text-foreground shadow-[0_18px_34px_-20px_rgba(15,23,42,0.45)] backdrop-blur [animation-delay:1.2s] sm:flex" aria-hidden="true">
-              <IconBadge icon={FlaskConicalIcon} tone="violet" className="!size-8" />
-              <span className="font-mono text-[13px]">2H₂ + O₂ → 2H₂O</span>
-            </span>
-            <span className="art-float absolute -bottom-5 left-6 z-10 hidden items-center gap-2.5 rounded-2xl border border-border bg-card/95 py-2 pl-2 pr-4 text-sm font-black text-foreground shadow-[0_18px_34px_-20px_rgba(15,23,42,0.45)] backdrop-blur [animation-delay:2.1s] sm:flex" aria-hidden="true">
-              <IconBadge icon={DnaIcon} tone="pink" className="!size-8" />
-              <span className="font-mono text-[13px]">DNK · A–T · G–C</span>
-            </span>
-            <HeroDemo lang={lang} />
-          </div>
         </div>
       </section>
 

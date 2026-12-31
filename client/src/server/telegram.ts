@@ -43,7 +43,7 @@ export function startLogin(locale: string) {
 
 const BOT_TEXT = {
   uz: {
-    pick: "Fanxona saytiga kirish. Saytda ko‘rsatilgan raqamni tanlang.\n\nKirishni o‘zingiz boshlamagan bo‘lsangiz, “Bekor qilish”ni bosing.",
+    pick: "3lab saytiga kirish. Saytda ko‘rsatilgan raqamni tanlang.\n\nKirishni o‘zingiz boshlamagan bo‘lsangiz, “Bekor qilish”ni bosing.",
     cancel: "Bekor qilish",
     ok: "Tasdiqlandi ✅ Saytga qayting.",
     no: "Kirish bekor qilindi.",
@@ -54,7 +54,7 @@ const BOT_TEXT = {
     ownOnly: "Faqat o‘zingizning raqamingizni ulashing: pastdagi tugmani bosing.",
   },
   ru: {
-    pick: "Вход на сайт Fanxona. Выберите число, показанное на сайте.\n\nЕсли вход начали не вы, нажмите «Отмена».",
+    pick: "Вход на сайт 3lab. Выберите число, показанное на сайте.\n\nЕсли вход начали не вы, нажмите «Отмена».",
     cancel: "Отмена",
     ok: "Подтверждено ✅ Вернитесь на сайт.",
     no: "Вход отменён.",
@@ -65,7 +65,7 @@ const BOT_TEXT = {
     ownOnly: "Поделитесь только своим номером: нажмите кнопку ниже.",
   },
   en: {
-    pick: "Sign in to Fanxona. Pick the number shown on the website.\n\nIf you did not start this, press Cancel.",
+    pick: "Sign in to 3lab. Pick the number shown on the website.\n\nIf you did not start this, press Cancel.",
     cancel: "Cancel",
     ok: "Confirmed ✅ Go back to the website.",
     no: "Sign-in cancelled.",

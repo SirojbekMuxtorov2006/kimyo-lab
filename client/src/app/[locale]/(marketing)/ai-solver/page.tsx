@@ -8,7 +8,7 @@ import { StoichiometryGasTool } from "@/components/tools/stoichiometry-gas-tool"
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("SecondaryPages.aiSolver");
   return {
-    title: `${t("title")} | Fanxona`,
+    title: `${t("title")}`,
     description: t("description"),
   };
 }

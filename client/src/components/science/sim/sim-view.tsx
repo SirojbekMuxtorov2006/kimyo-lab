@@ -10,7 +10,6 @@ import { cn } from "@/lib/utils";
 import type { Experiment } from "../lab-shell";
 import { type Draw, FlatBoard } from "../flat/flat-stage";
 import { SCENES, STILL } from "../flat/scenes";
-import { AskTeacher, TeacherBar } from "../teacher/teacher-bar";
 import { Choice, primaryButton, Readouts, Slider } from "../ui";
 
 const T = {
@@ -23,9 +22,6 @@ const T = {
   challenge: { uz: "Amaliy topshiriq", ru: "Практическое задание", en: "Challenge" },
   reach: { uz: "Slayderlar bilan shu qiymatga erishing", ru: "Добейтесь ползунками этого значения", en: "Use the sliders to reach this value" },
   done: { uz: "Bajarildi!", ru: "Готово!", en: "Done!" },
-  qFormula: { uz: "Formula nimani bildiradi?", ru: "Что означает формула?", en: "What does the formula mean?" },
-  qNow: { uz: "Hozirgi natijani tushuntiring", ru: "Объясните текущий результат", en: "Explain the current result" },
-  qTrend: { uz: "Nimaga bog‘liq?", ru: "От чего это зависит?", en: "What does it depend on?" },
 } satisfies Record<string, L>;
 
 function Graph({ sim, values, axis }: { sim: Sim; values: Vals; axis: string }) {
@@ -156,22 +152,12 @@ function SimView({ sim, children }: { sim: Sim } & React.ComponentProps<Experime
   const r = results(sim, values);
   const scene = sim.scene(values, r);
   const steps = lesson(sim, values, lang);
-  const symbols = [...sim.inputs, ...sim.outputs].map((x) => x.label[lang] + (x.unit ? ` (${x.unit})` : "")).join(", ");
-  const ready = [
-    { q: T.qFormula[lang], a: `${sim.formula}\n${sim.law[lang]}` },
-    { q: T.qNow[lang], a: steps[3] },
-    { q: T.qTrend[lang], a: sim.inputs.map((x) => `“${x.label[lang]}” ↑ → “${sim.outputs[0].label[lang]}”: ${trendText(trend(sim, x.key, values))[lang].toLowerCase()}`).join("\n") },
-  ];
-  const context = `${sim.title[lang]}. ${sim.formula}. ${sim.law[lang]} ${symbols}. ${steps[3]}`;
-
   return children(
     <>
       <FlatBoard key={sim.id} formula={sim.formula} label={`${sim.title[lang]}. ${steps[3]}`} draw={SCENES[scene.kind] as Draw<object>} params={scene.params} animated={!STILL.has(scene.kind)} />
-      <TeacherBar steps={steps} />
     </>,
     <>
       <SimPanel sim={sim} values={values} setValues={setValues} />
-      <AskTeacher ready={ready} context={context} />
     </>
   );
 }
@@ -181,7 +167,6 @@ export const simExperiment = (sim: Sim): Experiment => ({
   title: sim.title,
   goal: { uz: sim.formula, ru: sim.formula, en: sim.formula },
   questions: questions(sim),
-  hasTeacher: true,
   View: function View({ children }) {
     return <SimView sim={sim}>{children}</SimView>;
   },

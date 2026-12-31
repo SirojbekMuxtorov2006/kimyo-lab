@@ -1,21 +1,30 @@
-# KimyoLab — virtual kimyo laboratoriyasi
+# KimyoLab — Virtual Kimyo Laboratoriyasi
 
-Next.js 16 + next-intl + Tailwind v4. Landing page (`/`), working virtual lab (`/virtual-lab`), pricing and business strategy (`/pricing`, also `/#narxlar`).
+Zamonaviy AI kimyo ta'lim platformasi.
 
-## Development
+## Loyiha tuzilishi
 
-```bash
-npm install
-npm run dev        # http://localhost:3000
-npm test           # reaction engine + data tests
-npm run lint && npm run typecheck
+```text
+kimyo-lab/
+├── client/   # Frontend — Next.js 16, React 19, Tailwind CSS v4, TypeScript
+└── server/   # Backend  — FastAPI, SQLAlchemy 2.0, PostgreSQL, Alembic
 ```
 
-The lab's reaction rules live in `src/lib/lab/chemistry.ts`; add a substance to `substances` and a rule to `reactions`, and it appears in the lab.
+## Ishga tushirish
 
-## Production (Vercel)
+### Frontend (`client/`)
+```bash
+cd client
+npm install
+npm run dev        # http://localhost:3000
+```
 
-1. Push this repository to GitHub.
-2. In Vercel: **Add New → Project → import the repo** (framework: Next.js, defaults are fine).
-3. Set the environment variable `NEXT_PUBLIC_SITE_URL` to your domain, e.g. `https://kimyolab.uz`.
-4. **Settings → Domains → add your domain** and create the DNS records Vercel shows (A `76.76.21.21` for the root, CNAME `cname.vercel-dns.com` for `www`).
+### Backend (`server/`)
+```bash
+cd server
+cp .env.example .env
+docker compose up --build
+# yoki mahalliy venv orqali:
+# python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+# .venv/bin/uvicorn app.main:app --reload --port 8000
+```

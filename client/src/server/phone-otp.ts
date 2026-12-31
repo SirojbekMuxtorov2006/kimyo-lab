@@ -33,9 +33,9 @@ export function saveContact(telegramId: string, phone: string, fullName: string,
 }
 
 const OTP_TEXT = {
-  uz: (code: string) => `Fanxona kirish kodi: ${code}\n\nKod 5 daqiqa ishlaydi. Uni hech kimga bermang. Kirishni o‘zingiz boshlamagan bo‘lsangiz, e’tibor bermang.`,
-  ru: (code: string) => `Код входа Fanxona: ${code}\n\nДействует 5 минут. Никому его не сообщайте. Если вход начали не вы, просто проигнорируйте.`,
-  en: (code: string) => `Fanxona sign-in code: ${code}\n\nValid for 5 minutes. Never share it. If you did not ask for it, ignore this message.`,
+  uz: (code: string) => `3lab kirish kodi: ${code}\n\nKod 5 daqiqa ishlaydi. Uni hech kimga bermang. Kirishni o‘zingiz boshlamagan bo‘lsangiz, e’tibor bermang.`,
+  ru: (code: string) => `Код входа 3lab: ${code}\n\nДействует 5 минут. Никому его не сообщайте. Если вход начали не вы, просто проигнорируйте.`,
+  en: (code: string) => `3lab sign-in code: ${code}\n\nValid for 5 minutes. Never share it. If you did not ask for it, ignore this message.`,
 };
 
 /** Sends a new code if the number is known. The caller must not reveal which it was. */

@@ -8,7 +8,7 @@ import { SubstancesEncyclopediaTool } from "@/components/tools/substances-encycl
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("SecondaryPages.library");
   return {
-    title: `${t("title")} | Fanxona`,
+    title: `${t("title")}`,
     description: t("description"),
   };
 }

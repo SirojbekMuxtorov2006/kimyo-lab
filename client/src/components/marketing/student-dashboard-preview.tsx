@@ -165,7 +165,7 @@ export function StudentDashboardPreview() {
                     <FlaskConicalIcon className="size-4 text-white" aria-hidden="true" />
                   </span>
                   <span className="text-[16px] font-black tracking-tight">
-                    Fan<span className="text-[#b0d97a]">xona</span>
+                    3<span className="text-[#b0d97a]">lab</span>
                   </span>
                 </div>
 
@@ -280,7 +280,7 @@ export function StudentDashboardPreview() {
                       <span className="inline-flex items-center gap-1.5 font-semibold text-foreground">
                         {t("yourLevel")}
                         <StarIcon className="size-3.5 fill-amber-400 text-amber-400" aria-hidden="true" />
-                        <strong className="text-[#8bc540] dark:text-blue-400">Fanxona Explorer</strong>
+                        <strong className="text-[#8bc540] dark:text-blue-400">3lab Explorer</strong>
                       </span>
                       <span className="font-mono font-bold text-muted-foreground">
                         XP: {xpValue.toLocaleString()} / 2,500

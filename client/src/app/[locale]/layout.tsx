@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
     default: siteConfig.name,
-    template: "%s · kimyo-lab",
+    template: "%s · 3lab",
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,

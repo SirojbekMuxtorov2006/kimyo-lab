@@ -1,5 +1,5 @@
 export const siteConfig = {
-  name: "Fanxona",
+  name: "3lab",
   tagline: "Fanni ko‘r, tajriba qil va tushun!",
   description:
     "Fizika, kimyo va biologiya bo‘yicha virtual laboratoriya — O‘zbekiston maktablari uchun.",

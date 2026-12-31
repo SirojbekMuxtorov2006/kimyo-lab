@@ -64,7 +64,7 @@ export function AiPreviewSection() {
                     <BotIcon className="size-4" aria-hidden="true" />
                   </span>
                   <span className="font-display text-[13px] font-bold text-white">
-                    Fan<span className="text-blue-300">xona</span>
+                    3<span className="text-blue-300">lab</span>
                   </span>
                 </div>
                 <Badge variant="demo">{t("badge")}</Badge>

@@ -6,7 +6,7 @@ import { PanelShell } from "@/components/account/panel-shell";
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("DashboardMenu");
   return {
-    title: `${t("dashboard")} | Fanxona`,
+    title: `${t("dashboard")}`,
     description: t("readySubtitle"),
   };
 }

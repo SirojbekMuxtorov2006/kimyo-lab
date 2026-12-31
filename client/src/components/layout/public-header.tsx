@@ -65,14 +65,14 @@ export function PublicHeader() {
     { href: "/", label: th("home"), icon: HomeIcon },
     { href: "/courses", label: th("courses"), icon: BookOpenIcon },
     { href: "/ai-tutor", label: th("aiTutor"), icon: BotIcon },
-    { href: "/labs", label: th("lab"), icon: FlaskConicalIcon },
+    { href: "/virtual-lab", label: th("lab"), icon: FlaskConicalIcon },
     { href: "/quizzes", label: th("quizzes"), icon: CheckSquareIcon },
     { href: "/library", label: th("library"), icon: LibraryIcon },
     { href: "/leaderboard", label: th("leaderboard"), icon: TrophyIcon },
     { href: "/contact", label: th("contact"), icon: MessageCircleIcon },
   ] as const;
 
-  const desktopItems = navItems.filter((item) => ["/labs", "/quizzes", "/courses", "/ai-tutor"].includes(item.href));
+  const desktopItems = navItems.filter((item) => ["/virtual-lab", "/quizzes", "/courses", "/ai-tutor"].includes(item.href));
 
   const quickSearchLinks: { title: string; subtitle: string; href: string; icon: LucideIcon }[] = [
     ...(locale === "ru"
@@ -119,12 +119,12 @@ export function PublicHeader() {
             <Link
               href="/"
               className="group flex shrink-0 items-center gap-2.5 rounded-2xl focus-visible:outline-2 focus-visible:outline-ring"
-              aria-label={`Fanxona — ${th("home")}`}
+              aria-label={`3lab — ${th("home")}`}
             >
               <LogoMark className="size-10 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105" />
               <span className="flex flex-col leading-none">
                 <span className="whitespace-nowrap text-[18px] font-black tracking-tight text-foreground">
-                  Fan<span className="text-primary">xona</span>
+                  3<span className="text-primary">lab</span>
                 </span>
                 <span className="mt-1 hidden whitespace-nowrap text-[9.5px] font-semibold uppercase tracking-[0.12em] text-muted-foreground min-[420px]:block 2xl:hidden xl:block">
                   {th("subtitle")}
@@ -214,7 +214,7 @@ export function PublicHeader() {
                     <SheetHeader className="px-5 pb-2 pt-5">
                       <SheetTitle className="flex items-center gap-2.5 text-left text-lg font-black text-foreground">
                         <LogoMark className="size-9" />
-                        Fan<span className="-ml-1 text-primary">xona</span>
+                        3<span className="-ml-1 text-primary">lab</span>
                       </SheetTitle>
                       <SheetDescription className="text-left text-xs text-muted-foreground">
                         {th("subtitle")}

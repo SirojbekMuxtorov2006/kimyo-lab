@@ -201,7 +201,7 @@ export function ChemistryQuizTool() {
         <div className="rounded-2xl border border-primary/25 bg-primary/10 p-4 flex items-start gap-3">
           <SwordsIcon className="size-6 text-primary shrink-0 mt-0.5" />
           <div className="text-xs space-y-1">
-            <span className="font-bold text-foreground block">Fanxona Battle & Xatolar Nazorati</span>
+            <span className="font-bold text-foreground block">3lab Battle & Xatolar Nazorati</span>
             <p className="text-muted-foreground">
               Har bir noto‘g‘ri javob avtomatik ravishda pastdagi <b>Kimyo Xatolar Daftari</b>ga tushadi va AI izohi bilan saqlanadi.
             </p>

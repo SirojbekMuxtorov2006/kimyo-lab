@@ -1,8 +1,9 @@
-import { ArrowRightIcon, AtomIcon, BookOpenIcon, Clock3Icon, DnaIcon, FlaskConicalIcon, SparklesIcon, StarIcon } from "lucide-react";
+import { ArrowRightIcon, BookOpenIcon, Clock3Icon, SparklesIcon, StarIcon } from "lucide-react";
 import { getLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { asLang } from "@/lib/science/i18n";
 import { LAB_CARDS, labHref } from "@/lib/science/sims";
+import { SubjectIcon } from "@/components/shared/subject-icon";
 import { SubjectArt } from "@/components/marketing/subject-art";
 
 const TEXT = {
@@ -14,7 +15,6 @@ const TEXT = {
 const SUBJECTS = [
   {
     id: "physics",
-    icon: AtomIcon,
     tone: "tone-physics",
     gradient: "from-blue-600 via-blue-500 to-indigo-500",
     glow: "shadow-[0_28px_60px_-30px_rgba(59,130,246,0.7)]",
@@ -25,7 +25,6 @@ const SUBJECTS = [
   },
   {
     id: "chemistry",
-    icon: FlaskConicalIcon,
     tone: "tone-chemistry",
     gradient: "from-violet-600 via-purple-500 to-fuchsia-500",
     glow: "shadow-[0_28px_60px_-30px_rgba(139,92,246,0.7)]",
@@ -36,7 +35,6 @@ const SUBJECTS = [
   },
   {
     id: "biology",
-    icon: DnaIcon,
     tone: "tone-biology",
     gradient: "from-rose-500 via-pink-500 to-orange-400",
     glow: "shadow-[0_28px_60px_-30px_rgba(244,63,94,0.7)]",
@@ -53,7 +51,7 @@ export async function SubjectCards() {
   const t = TEXT[lang];
   return (
     <div className="mt-10 grid gap-6 md:grid-cols-3">
-      {SUBJECTS.map(({ id, icon: Icon, tone, gradient, glow, button, chip, row, arrow }) => {
+      {SUBJECTS.map(({ id, tone, gradient, glow, button, chip, row, arrow }) => {
         const cards = LAB_CARDS.filter((card) => card.subject === id);
         return (
           <article
@@ -68,9 +66,7 @@ export async function SubjectCards() {
                 <SubjectArt subject={id} />
               </div>
               <div className="relative flex items-start justify-between p-5">
-                <span className="grid size-14 place-items-center rounded-2xl border border-white/25 bg-white/20 text-white shadow-lg backdrop-blur-md transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105">
-                  <Icon className="size-7" aria-hidden="true" />
-                </span>
+                <SubjectIcon subject={id} className="size-16 drop-shadow-lg transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105" />
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-slate-950/25 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white backdrop-blur-md">
                   <SparklesIcon className="size-3" aria-hidden="true" />
                   {cards.length} {t.count}
@@ -113,7 +109,7 @@ export async function SubjectCards() {
               </ul>
 
               <Link
-                href={`/labs/${id}`}
+                href={`/virtual-lab/${id}`}
                 className={`mt-5 group/btn inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r ${button} py-3.5 text-sm font-black text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0`}
               >
                 {t.open}
@@ -125,7 +121,7 @@ export async function SubjectCards() {
                   <StarIcon className="size-3.5 text-amber-500" aria-hidden="true" />
                   {cardCountLabel(cards.length, lang, t)}
                 </span>
-                <Link href="/labs" className="font-bold text-foreground underline-offset-4 transition-colors hover:text-primary hover:underline">
+                <Link href={`/virtual-lab/${id}`} className="font-bold text-foreground underline-offset-4 transition-colors hover:text-primary hover:underline">
                   {t.topics} →
                 </Link>
               </div>
